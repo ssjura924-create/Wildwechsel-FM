@@ -17,6 +17,7 @@ def run():
     p.add_argument('--gameplay', required=True)
     p.add_argument('--voice')
     p.add_argument('--ralle', help='PNG or video with transparency')
+    p.add_argument('--ralle-bottom', type=float, default=520, help='Distance from bottom edge in px')
     p.add_argument('--subtitles', help='UTF-8 SRT')
     p.add_argument('--seconds', type=float, default=30)
     p.add_argument('--output', default='output/wildwechsel.mp4')
@@ -43,13 +44,13 @@ def run():
     f = ['[0:v]fps=30,split=2[bg][game]', '[bg]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=20:2,setsar=1[b]', '[game]scale=1080:1920:force_original_aspect_ratio=decrease,setsar=1[g]', '[b][g]overlay=(W-w)/2:(H-h)/2[base]']
     v = 'base'
     if avatar is not None:
-        f += [f'[{avatar}:v]scale=380:-2,format=rgba[r]', '[base][r]overlay=x=60+8*sin(t*2):y=H-h-300+5*sin(t*3):eof_action=repeat[withralle]']
+        f += [f'[{avatar}:v]scale=380:-2,format=rgba[r]', f'[base][r]overlay=x=60+8*sin(t*2):y=H-h-{int(a.ralle_bottom)}+5*sin(t*3):eof_action=repeat[withralle]']
         v = 'withralle'
     with tempfile.TemporaryDirectory(prefix='wildwechsel-') as tmp:
         if a.subtitles:
             sub = Path(tmp) / 'captions.srt'
             shutil.copyfile(a.subtitles,sub)
-            f.append(f"[{v}]subtitles={sub}:force_style='FontName=DejaVu Sans,FontSize=16,Outline=2,Alignment=2,MarginV=45'[captioned]")
+            f.append(f"[{v}]subtitles={sub}:force_style='FontName=DejaVu Sans,FontSize=11,Outline=2,Alignment=2,MarginV=25'[captioned]")
             v = 'captioned'
         if voice is not None and has_audio:
             f += ['[0:a]volume=0.18,aresample=48000[gameaudio]',f'[{voice}:a]aresample=48000,apad[voiceaudio]','[gameaudio][voiceaudio]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95,apad[audio]']

@@ -1,0 +1,11 @@
+# Large local model downloads (fetched by workflows, never committed)
+models/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Generated test intermediates; keep the final MP4 and SRT
+output/*
+!output/wildwechsel-ralle-test-15s.mp4
+!output/captions.srt
