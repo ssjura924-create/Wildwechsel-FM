@@ -51,7 +51,7 @@ jobs:
             args+=(--gameplay inputs/gameplay.mp4)
             if [[ -f inputs/ralle.webm ]]; then
               args+=(--ralle inputs/ralle.webm)
-            else
+            elif [[ -f inputs/ralle.png ]]; then
               args+=(--ralle inputs/ralle.png)
             fi
           fi
