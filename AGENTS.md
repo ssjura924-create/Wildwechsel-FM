@@ -21,6 +21,15 @@ python3 produce.py --script inputs/ralle-test-narration.txt \
   --model models/voice.onnx --ralle assets/ralle/reference/ralle-front.png \
   --preview --output output/wildwechsel.mp4
 
+# Render the 15-second couch scene (rig + lip-sync + TV)
+python3 tools/scene_couch.py
+
+# Preview one scene frame at T seconds
+python3 tools/scene_couch.py --frame 4.5
+
+# Rig state sheet (no audio needed)
+python3 tools/ralle_rig.py
+
 # Render a finished vertical short
 python3 render.py --gameplay inputs/test-background-9x16.mp4 \
   --voice output/voice.wav --subtitles output/captions.srt \
@@ -47,6 +56,8 @@ and is gitignored.
 ## Pipeline
 
 `produce.py` -> Piper voice + SRT -> `render.py` -> ffmpeg.
+`tools/ralle_rig.py` -> reusable 2D rig; `tools/lipsync_de.py` -> German
+viseme timeline; `tools/scene_couch.py` -> 15 s couch/TV scene.
 `produce.py` falls back to the canonical Ralle PNG in episode mode.
 `render.yml` / `produce.yml` do the same in CI.
 `Ralle Character Check` runs `tools/validate_ralle.py` on library changes.

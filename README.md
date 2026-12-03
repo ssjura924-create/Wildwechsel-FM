@@ -24,6 +24,21 @@ Vorrang. Der Workflow **Ralle Character Check** prüft Spec, Pflichtdateien und
 Manifest-Hashes bei Änderungen.
 
 
+## 2D-Rig und Animation
+
+- `tools/ralle_rig.py` – wiederverwendbares 2D-Rig mit Kopf, Armen (IK),
+  Beinen, Schwanz, Augen, Blinzeln und kontinuierlichem Mund.
+- `tools/lipsync_de.py` – automatische deutsche Lippensynchronisation aus
+  Piper-Audio und einer Graphem-zu-Visem-Zuordnung.
+- `tools/scene_couch.py` – 15-Sekunden-Szene: Ralle auf der Couch, TV,
+  Gesten, Gesichtsausdrücke und Untertitel.
+- Ergebnis: `output/wildwechsel-ralle-couch-15s.mp4` (1920x1080, 24 fps).
+
+```
+python3 tools/scene_couch.py --frame 4.5   # Vorschau
+python3 tools/scene_couch.py               # komplettes Video
+```
+
 ## Testvideo
 
 `output/wildwechsel-ralle-test-15s.mp4` – 15 Sekunden, 1080x1920, H.264/AAC.

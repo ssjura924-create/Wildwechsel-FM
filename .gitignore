@@ -8,4 +8,5 @@ __pycache__/
 # Generated test intermediates; keep the final MP4 and SRT
 output/*
 !output/wildwechsel-ralle-test-15s.mp4
+!output/wildwechsel-ralle-couch-15s.mp4
 !output/captions.srt
