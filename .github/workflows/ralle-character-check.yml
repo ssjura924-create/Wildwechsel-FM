@@ -5,12 +5,14 @@ on:
       - 'assets/ralle/**'
       - 'tools/ralle_library.py'
       - 'tools/validate_ralle.py'
+      - 'AGENTS.md'
       - '.github/workflows/ralle-character-check.yml'
   pull_request:
     paths:
       - 'assets/ralle/**'
       - 'tools/ralle_library.py'
       - 'tools/validate_ralle.py'
+      - 'AGENTS.md'
       - '.github/workflows/ralle-character-check.yml'
   workflow_dispatch:
 permissions:
