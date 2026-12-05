@@ -35,11 +35,11 @@ Alles läuft lokal; es gibt keine kostenpflichtigen APIs.
 python3 -m pip install -r requirements.txt
 python3 -m ralle_anim.web --host 0.0.0.0 --port 12000
 
-# 6-Sekunden-Layer-Import-Test direkt erzeugen
+# 15-Sekunden-Layer-Import-Test direkt erzeugen
 python3 - <<'PY'
 from ralle_anim.project import default_layer_project
 from ralle_anim.studio import produce
-print(produce(default_layer_project("layer-import-test", duration=6)))
+print(produce(default_layer_project("layer-import-test", duration=15)))
 PY
 
 # Tests
@@ -47,7 +47,7 @@ python3 -m unittest discover -s tests -v
 ```
 
 Ergebnis: `productions/layer-import-test/final.mp4` (1080 × 1920, 24 fps,
-H.264/AAC, 6 s) und `final-branded.mp4` mit Intro und Abspann. Der Test
+H.264/AAC, 15 s) und `final-branded.mp4` mit Intro und Abspann. Der Test
 verwendet die gesperrte Ralle-Referenz, kein Couch-Set und keinen Dialog.
 Keine eingebrannten Untertitel. Details: `docs/layer-rig.md`, Fortschritt:
 `docs/studio-progress.md`.

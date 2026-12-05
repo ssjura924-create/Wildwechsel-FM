@@ -15,7 +15,7 @@ from ralle_anim.studio import produce  # noqa: E402
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--seconds", type=float, default=6.0)
+    parser.add_argument("--seconds", type=float, default=15.0)
     parser.add_argument("--id", default="layer-import-test")
     args = parser.parse_args()
     project = default_layer_project(args.id, duration=args.seconds)

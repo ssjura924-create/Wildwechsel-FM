@@ -120,12 +120,12 @@ Direkt:
 python3 - <<'PY'
 from ralle_anim.project import default_layer_project
 from ralle_anim.studio import produce
-print(produce(default_layer_project("layer-import-test", duration=6)))
+print(produce(default_layer_project("layer-import-test", duration=15)))
 PY
 ```
 
 Erwartet: `productions/layer-import-test/final.mp4`, 1080 × 1920, 24 fps,
-H.264 + AAC, 6 s, ohne eingebrannte Untertitel.
+H.264 + AAC, 15 s, ohne eingebrannte Untertitel.
 
 ## Offene Punkte
 

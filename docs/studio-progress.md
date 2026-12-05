@@ -25,10 +25,10 @@ technische Basis bleibt erhalten. Neu ist ein Raster-Layer-Rig in
 - Keine eingebrannten Untertitel. Das MP4 enthält nur Bild und Ton.
 - Importdetails und `rig.json`: `docs/layer-rig.md`.
 
-Kleiner Test: `productions/layer-import-test/` mit 6 Sekunden, originaler
+Kleiner Test: `productions/layer-import-test/` mit 15 Sekunden, originaler
 Ralle-Referenz, Radio-Studio-Hintergrund, vier Kameraeinstellungen und
 synthetischem Testton. Ergebnis: `final.mp4` (1080 × 1920, 24 fps, H.264/AAC,
-6,000 s) und `final-branded.mp4` (11,333 s mit Intro/Abspann). Beide wurden
+15,000 s) und `final-branded.mp4` (20,333 s mit Intro/Abspann). Beide wurden
 mit `ffmpeg -f null -` fehlerfrei dekodiert. Der Test ist dialogfrei und
 enthält keine eingebrannten Untertitel.
 
@@ -225,7 +225,7 @@ Uploads zu prüfen.
 Der frühere Workflow `Ralle Animation Test` rief einen kostenpflichtigen
 Video-Dienst auf. Er wurde durch einen rein lokalen GitHub-Actions-Test
 ersetzt: Pillow, NumPy und FFmpeg werden installiert, die Unit-Tests
-laufen, anschließend wird der 6-Sekunden-Layer-Test gerendert und als
+laufen, anschließend wird der 15-Sekunden-Layer-Test gerendert und als
 Artefakt hochgeladen. Es werden dabei keine API-Schlüssel benötigt.
 
 ## Offene Aufgaben

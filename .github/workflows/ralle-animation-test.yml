@@ -45,7 +45,7 @@ jobs:
       - name: Unit tests
         run: python -m unittest discover -s tests -v
       - name: Render 6-second layer-import test
-        run: python tools/produce_layer_test.py --seconds 6 --id layer-import-test
+        run: python tools/produce_layer_test.py --seconds 15 --id layer-import-test
       - name: Verify MP4 streams and no subtitle stream
         run: |
           ffprobe -v error -show_entries format=duration:stream=codec_name,codec_type,width,height,r_frame_rate \
