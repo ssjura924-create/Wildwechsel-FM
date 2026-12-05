@@ -282,3 +282,44 @@ erhalten, wird aber nicht mehr weiterentwickelt.
 Der Push scheiterte am abgelaufenen Credential-JWT (`aud:
 openhands:secret-lookup`, 401). Nach Erneuerung der Sitzung kann mit
 `git push origin feature/ralle-character-library` fortgesetzt werden.
+
+## 2026-12-05 – Umstellung auf freigegebene Originalzeichnungen (v2)
+
+Der Auftraggeber hat die neuen handgezeichneten Vorlagen freigegeben. Die
+frühere Vektorbibliothek und der daraus abgeleitete Cartoon-Entwurf sind
+abgelehnt und aus der aktiven Pipeline entfernt. Sie liegen nur noch unter
+`archive/rejected-vector-ralle/`.
+
+### Erledigt
+
+- `Wildwechsel_FM_Ralle_Vorlagen.zip` geprüft und entpackt.
+- `01_Cartoon_Original.jpg` als verbindliche Hauptvorlage übernommen;
+  `02–06` und `10` als Hilfsreferenzen; `07–09` separat als realistische Welt.
+- Neue Rasterbibliothek `assets/ralle/{source,realistic,reference,poses,
+  expressions,mouth-shapes,backgrounds}` angelegt.
+- Frontpose und neun Posen transparent aus `02` geschnitten, ohne die
+  Zeichnungen neu zu zeichnen.
+- Mimiktafel `03` und Mundtafel `03` unverändert eingebunden.
+- `ralle_anim/sheets.py` auf die neuen JPEG-Tafeln umgestellt.
+- `ralle_anim/project.py` auf neutrale Hintergründe und neue Pose-Namen
+  umgestellt.
+- Alte Vektoren und Generatoren archiviert.
+- `approval.json`, `character.json` und `manifest.json` mit SHA-256 angelegt.
+- `tools/validate_ralle.py` prüft Freigabe, Hashes und aktive Dateien.
+- Drei Kontrollstandbilder gerendert:
+  `output/kontrolle/ralle-idle.jpg`, `ralle-3q.jpg`, `ralle-side.jpg`.
+- 15-Sekunden-Techniktest neu gerendert:
+  `productions/ralle-techniktest-v2/final.mp4`.
+  Geprüft: H.264, 1080 × 1920, 24 fps, 15,000 s; AAC, 48 kHz, Stereo.
+  Zusätzlich `final-branded.mp4` mit Intro/Abspann (20,333 s).
+
+### Offen
+
+- Sichtfreigabe der drei Kontrollstandbilder durch den Auftraggeber.
+- Ganzkörper-Gesten aus `04` vollständig extrahieren; bei `02` sind bei
+  `wave`/`point` die Hände am Panelrand beschnitten.
+- Mimik-Köpfe der unteren `03`-Reihe größer zuschneiden.
+- Endgültige deutsche Ralle-Stimme festlegen und versionieren.
+- Fortlaufende Handlung / Episodenarchiv ausbauen.
+- TikTok-/YouTube-Profile und Untertitelprüfung ergänzen.
+- Realistischen Ralle (`07–09`) erst nach separater Freigabe einsetzen.

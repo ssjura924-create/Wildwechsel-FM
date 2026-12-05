@@ -1,107 +1,126 @@
 # Wildwechsel FM
 
-Produktionssoftware für die deutschsprachige Zeichentrickserie **Wildwechsel FM** mit Ralle, dem Waschbären. Ziel: Figuren, Mimik, Gestik, deutsche Stimmen, Szenen und MP4-Export lokal verbinden.
+Produktionssoftware für die deutschsprachige Zeichentrickserie **Wildwechsel FM**
+mit Ralle, dem Waschbären. Ziel: freigegebene Zeichnungen, Mimik, Gestik,
+deutsche Stimmen, Szenen und MP4-Export lokal verbinden.
 
-Status: Entwicklung. Keine automatische Veröffentlichung ohne geprüfte Inhalte und Nutzungsrechte.
+**Status:** technischer Stand 2026-12-05. Die neuen, vom Auftraggeber
+freigegebenen Originalzeichnungen sind die einzige aktive Ralle-Referenz.
+Keine kostenpflichtigen APIs, keine Cloud-Dienste, keine Abonnements.
 
-## Ralle ist fixiert
+## Aktuelle Ralle-Bibliothek (v2, freigegeben)
 
-Ralle ist ab Version 1.0.0 ein **gesperrter Charakter**. Es wird kein generischer
-Waschbär mehr verwendet. Die verbindliche Bibliothek liegt in
-`assets/ralle/` und wird aus `assets/ralle/character.json` plus
-`tools/ralle_library.py` erzeugt.
+Verbindlich ist `assets/ralle/source/01_Cartoon_Original.jpg`. Die Pipeline
+schneidet die vorhandenen Panels aus und bewegt diese Pixel; sie zeichnet Ralle
+nicht neu und verändert die Zeichnungen nicht.
 
-- Charakter-Bibel: `docs/ralle-character-bible.md`
-- Pipeline-Einbindung: `docs/pipeline-integration.md`
-- Prompt-Paket: `assets/ralle/prompts/ralle-prompts.md`
-- Prüfung: `python3 tools/validate_ralle.py`
-- Regeneration: `python3 tools/ralle_library.py` (kostenlos, lokal, ohne API)
+| Datei | Rolle |
+|---|---|
+| `source/01_Cartoon_Original.jpg` | verbindliche Hauptvorlage |
+| `source/02–06`, `source/10` | Ansichten, Mimik, Animation, Alter Egos, Couch, Orientierung |
+| `realistic/07–09` | realistische Welt, **separat** und nicht für Cartoon-Ralle freigegeben |
+| `reference/ralle-front.png` | transparente Frontpose aus `02` |
+| `poses/pose-*.png` | transparente Posen aus `02` |
+| `expressions/`, `mouth-shapes/` | unveränderte Mimik- und Mundtafeln |
 
-Im Episode-Modus nutzt `produce.py` automatisch
-`assets/ralle/reference/ralle-front.png`, wenn kein eigenes Ralle-Asset
-übergeben wird. Ein eigenes `inputs/ralle.webm` oder `inputs/ralle.png` hat
-Vorrang. Der Workflow **Ralle Character Check** prüft Spec, Pflichtdateien und
-Manifest-Hashes bei Änderungen.
+- Freigabe/Hashes: `assets/ralle/approval.json`
+- Aktive Dateien/Hashes: `assets/ralle/manifest.json`
+- Charakter-Spec: `assets/ralle/character.json`
+- Doku: `assets/ralle/README.md`, `docs/free-tooling.md`
 
+Die alte, abgelehnte Vektorfigur liegt ausschließlich unter
+`archive/rejected-vector-ralle/` und wird von der aktiven Pipeline nicht mehr
+geladen.
 
-## Lokales Ralle Studio
-
-Die eigenständige Produktionspipeline liegt in `ralle_anim/`. Sie importiert
-Originalzeichnungen und transparente PNG-Ebenen, animiert sie organisch,
-mischt eigene Stimme und Musik und exportiert MP4 für TikTok und YouTube.
-Alles läuft lokal; es gibt keine kostenpflichtigen APIs.
+## Prüfen und Kontrollbilder
 
 ```bash
 python3 -m pip install -r requirements.txt
-python3 -m ralle_anim.web --host 0.0.0.0 --port 12000
+python3 tools/validate_ralle.py
+python3 tools/render_reference_stills.py
+```
 
-# 15-Sekunden-Layer-Import-Test direkt erzeugen
+`render_reference_stills.py` erzeugt drei Kontrollstandbilder aus den
+freigegebenen Posen:
+
+- `output/kontrolle/ralle-idle.jpg` (Front / Idle)
+- `output/kontrolle/ralle-3q.jpg` (Dreiviertelansicht)
+- `output/kontrolle/ralle-side.jpg` (Seitenansicht)
+
+Die Standbilder sind reine Kompositionen der Originalzeichnungen. Sie dienen
+der Abnahme, nicht als neues Charakterdesign.
+
+## 15-Sekunden-Techniktest (v2)
+
+Der Test verwendet die neuen Originalzeichnungen, lokale Testtöne, die
+Raster-Layer-Animation und den MP4-Export:
+
+```bash
 python3 - <<'PY'
 from ralle_anim.project import default_layer_project
 from ralle_anim.studio import produce
-print(produce(default_layer_project("layer-import-test", duration=15)))
+print(produce(default_layer_project("ralle-techniktest-v2", duration=15)))
 PY
-
-# Tests
-python3 -m unittest discover -s tests -v
 ```
 
-Ergebnis: `productions/layer-import-test/final.mp4` (1080 × 1920, 24 fps,
-H.264/AAC, 15 s) und `final-branded.mp4` mit Intro und Abspann. Der Test
-verwendet die gesperrte Ralle-Referenz, kein Couch-Set und keinen Dialog.
-Keine eingebrannten Untertitel. Details: `docs/layer-rig.md`, Fortschritt:
-`docs/studio-progress.md`.
+Ergebnis:
 
-## Lippensynchronisation und deutsche Stimmen
+- `productions/ralle-techniktest-v2/final.mp4` – 1080 × 1920, 24 fps,
+  H.264/AAC, 15,000 s
+- `productions/ralle-techniktest-v2/final-branded.mp4` – mit vorhandenem
+  Intro/Abspann, 20,333 s
+- `productions/ralle-techniktest-v2/thumbnail.jpg`
+- `productions/ralle-techniktest-v2/production.json`
 
-Der aktuelle Techniktest verbindet die freigegebene Zeichenversion mit neun
-Mundformen und einer lokal erzeugten deutschen Piper-Stimme:
+Der Test enthält keinen Dialog und keine eingebrannten Untertitel. Geprüft mit
+`ffprobe`: Video H.264, 1080 × 1920, 24 fps; Audio AAC, 48 kHz, Stereo.
 
-- Video: `output/ralle-lipsync-test.mp4` (15,000 s)
-- Mit Intro/Abspann: `output/ralle-lipsync-test-branded.mp4` (20,312 s)
-- Kontaktabzug: `output/ralle-lipsync-test-contact.jpg`
-- Drei Stimmproben: `productions/voice-samples/sample-{1,2,3}-*.mp3`
-- Doku: `docs/lipsync.md`, `docs/voice-samples.md`
+## Mobile Oberfläche und lokales Studio
 
-In der mobilen Oberfläche: **Techniktest → Lipsync-Test starten** sowie die
-drei Hörproben. Offene Vokale werden als Mundebene überlagert; geschlossene
-Formen bleiben beim gezeichneten Kopfausdruck. Das ist eine dokumentierte
-Grenze, keine vollständige 3D-Animation. Die realistische Ralle-Version ist
-weiterhin nicht freigegeben.
+```bash
+python3 -m ralle_anim.web --host 0.0.0.0 --port 12000
+```
 
-Die Oberfläche veröffentlicht nichts. Bilder, Stimmen und Musik nur mit
+Die Oberfläche ist für das iPhone nutzbar. Sie startet Produktionen lokal und
+veröffentlicht nichts automatisch. Eigene Bilder, Stimmen und Musik nur mit
 geprüften Rechten hochladen.
 
-## 2D-Rig und Animation
+## Was bereits funktioniert
 
-- `ralle_anim/layers.py` – Raster-Layer-Rig für eigene Zeichnungen und
-  transparente PNG-Ebenen; organische Bewegung und filmische Kamera.
-- `tools/ralle_rig.py` – älteres Vektor-Rig; bleibt als technisches Archiv.
-- `tools/lipsync_de.py` – deutsches Visem-Werkzeug für eigene Aufnahmen.
-- `tools/scene_couch.py` – ältere Couch-Szene; künstlerisch abgelehnt und
-  nicht mehr weiterentwickelt. Ergebnis bleibt als Archiv erhalten.
+- gleichbleibende Figur über freigegebene Referenz und Posen
+- Raster-Layer-Rig (`ralle_anim/layers.py`) mit Atmung, Schwanken, Kamera und
+  Pose-Crossfades
+- Mimik-Köpfe und neun Mundformen (offene Vokale werden überlagert)
+- deutsche Piper-Stimme und Lipsync-Werkzeug (`tools/lipsync_de.py`)
+- Szenen aus Regieanweisungen (`SHOT`, `GESTURE`, `EXPRESSION`, `VISEME`)
+- Intro/Abspann über vorhandene MP4-Dateien
+- lokaler Schnitt, Musikbett, Sounddesign und MP4-Export
+- Produktionsspeicherung unter `productions/`
 
-```
-python3 tools/scene_couch.py --frame 4.5   # Vorschau
-python3 tools/scene_couch.py               # komplettes Video
-```
+## Offene Aufgaben
 
-## Testvideo
+1. Freigabe der drei Kontrollstandbilder durch den Auftraggeber abwarten.
+2. Mimik-Köpfe der unteren Reihe aus `03` bei Bedarf größer zuschneiden
+   (aktuell nur für Ausdrucks-Cues vorbereitet).
+3. Echte Piper-Stimme für Ralle aufnehmen/festlegen und dauerhaft als
+   Charakterstimme versionieren.
+4. Mehr Posen aus `04` als vollständige Ganzkörperposen extrahieren; bei
+   `wave`/`point` sind die Hände am Panelrand beschnitten.
+5. Fortlaufende Handlung und Figurengedächtnis als Episodenarchiv ausbauen.
+6. TikTok-/YouTube-Exportprofile und Untertitelprüfung ergänzen.
+7. Realistischen Ralle (`07–09`) erst nach ausdrücklicher Freigabe für einen
+   späteren Real→Cartoon-Übergang verwenden.
 
-`output/wildwechsel-ralle-test-15s.mp4` – 15 Sekunden, 1080x1920, H.264/AAC.
-Enthält den kanonischen Ralle als Overlay, die Piper-Stimme
-(`de_DE-thorsten-medium`) und deutsche Untertitel. Das Video wird aus
-`inputs/test-background-9x16.mp4`, `output/voice.wav` und
-`output/captions.srt` über `render.py` erzeugt.
+## Ältere Tests und Archive
 
-## Folge produzieren
+Ältere Tests mit der abgelehnten Vektorfigur bleiben als technische Historie
+erhalten, sind aber **nicht** die aktuelle Ralle-Referenz. Die alten Generatoren
+`tools/ralle_library.py`, `tools/ralle_rig.py` und `tools/scene_couch.py`
+liegen unter `archive/rejected-vector-ralle/`.
 
-In GitHub unter Actions den Workflow **Wildwechsel FM - Folge produzieren** öffnen.
-- **preview**: synthetisierte deutsche Stimme, exakt auf die Sprachabschnitte abgestimmte Untertitel, neutrale Testfläche.
-- **episode**: eigene bzw. lizenzierte Aufnahme als `inputs/gameplay.mp4` und transparenter Ralle als `inputs/ralle.png` (Standbild mit leichter Bewegung) oder `inputs/ralle.webm` (fertige Alpha-Animation).
-- Moderation in kurzen Sätzen eingeben, getrennt durch |. Maximal 60 Sekunden.
-- Unter Artefakte steht `wildwechsel-folge` mit MP4, WAV und SRT zum Download.
+## Repository-Regeln
 
-Die Stimme wird mit Piper und dem deutschen Modell Thorsten High ohne kostenpflichtige Sprach-API erzeugt. [Modellkarte](https://huggingface.co/rhasspy/piper-voices/blob/v1.0.0/de/de_DE/thorsten/high/MODEL_CARD).
-
-Das Repository ist öffentlich. Keine privaten Daten, Zugangsdaten oder Aufnahmen ohne Veröffentlichungsrechte hochladen. Der Workflow veröffentlicht nichts auf TikTok. Die Lippensynchronisation ist als lokaler 2D-Test vorhanden; eine echte 3D-Integration ist weiterhin nicht enthalten.
+Das Repository ist öffentlich. Keine privaten Daten, Zugangsdaten oder
+Aufnahmen ohne Veröffentlichungsrechte hochladen. Der Workflow veröffentlicht
+nichts auf TikTok oder YouTube. Die Lippensynchronisation ist ein lokaler
+2D-Test; eine echte 3D-Integration ist nicht enthalten.

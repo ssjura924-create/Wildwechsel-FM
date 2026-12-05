@@ -1,8 +1,8 @@
-"""Cut official Ralle sheet drawings into transparent animation layers.
+"""Cut the approved hand-drawn Ralle sheets into animation assets.
 
-This module does not draw a character. It removes the paper-coloured panel
-background from the existing locked sheet PNGs and keeps the original pixels
-inside the line art. The resulting PNGs are copies of the approved drawings.
+No character is drawn or redesigned here. The functions only remove the
+paper-coloured panel background and crop the existing line art. The source
+sheets live under ``assets/ralle/source`` and are never modified.
 """
 from __future__ import annotations
 
@@ -16,33 +16,45 @@ from .config import ASSETS
 from .errors import InvalidAssetError
 
 EXPRESSIONS = [
-    "neutral", "happy", "laugh", "surprised", "angry",
-    "skeptical", "sad", "scared", "thinking",
+    "neutral", "angry", "skeptical", "laugh", "surprised",
+    "smug", "sly", "sad", "thinking",
 ]
-POSES = ["idle", "wave", "thumbs-up", "point", "shrug", "walk", "run", "cheer"]
+POSES = ["idle", "3q", "side", "back34", "back", "couch", "wave", "run", "point"]
 VISEMES = ["rest", "a", "e", "i", "o", "u", "m", "f", "l"]
 
-# Panel grid in the generated sheets. The inner crop avoids the rounded frame
-# and the printed labels, so only the approved drawing remains.
-_EXPR_X = [22, 442, 862]
-_EXPR_Y = [98, 518, 938]
-_POSE_X = [22, 477, 932, 1387]
-_POSE_Y = [95, 610]
-_MOUTH_X = [235, 655, 1075]
-_MOUTH_Y = [305, 755, 1205]
+# Boxes are inside the printed panel borders of 02_Cartoon_Ansichten_Posen.jpg.
+_POSE_BOXES = {
+    "idle": (14, 12, 300, 430),
+    "3q": (312, 12, 600, 430),
+    "side": (608, 12, 875, 430),
+    "back34": (910, 12, 1198, 430),
+    "back": (1208, 12, 1524, 430),
+    "couch": (14, 670, 430, 1012),
+    "wave": (440, 670, 735, 1012),
+    "run": (742, 670, 1130, 1012),
+    "point": (1140, 670, 1524, 1012),
+}
 
+# Boxes inside 03_Cartoon_Mimik_Mundformen.jpg. The top row holds five heads;
+# the bottom row holds seven additional expressions.
+_EXPR_BOXES = {
+    "neutral": (8, 8, 300, 360),
+    "angry": (312, 8, 604, 360),
+    "skeptical": (616, 8, 908, 360),
+    "laugh": (920, 8, 1212, 360),
+    "surprised": (1224, 8, 1528, 360),
+    "smug": (8, 790, 220, 1020),
+    "sly": (222, 790, 434, 1020),
+    "sad": (436, 790, 648, 1020),
+    "thinking": (650, 790, 862, 1020),
+}
 
-def _head_box(x: int, y: int) -> tuple[int, int, int, int]:
-    return (x + 15, y + 8, x + 388, y + 380)
-
-
-def _pose_box(x: int, y: int) -> tuple[int, int, int, int]:
-    return (x + 15, y + 8, x + 388, y + 492)
+# Nine mouth cells in the third row of the expression sheet.
+_MOUTH_X = [85, 255, 425, 595, 765, 935, 1105, 1275, 1445]
+_MOUTH_Y = (670, 790)
 
 
 def _background_colour(rgb: np.ndarray) -> tuple[int, int, int]:
-    # The paper panel is the dominant flat colour. Corners may contain the
-    # rounded frame or the teal page background, so sample the whole panel.
     pixels = rgb[::4, ::4].reshape(-1, 3)
     counts = Counter(map(tuple, pixels))
     return counts.most_common(1)[0][0]
@@ -58,8 +70,6 @@ def cut_panel(image: Image.Image, box: tuple[int, int, int, int], tolerance: int
     bg = np.array(_background_colour(arr[:, :, :3]), dtype=np.int16)
     near = np.abs(arr[:, :, :3].astype(np.int16) - bg).max(axis=2) <= tolerance
 
-    # Flood fill only the connected paper region. Interior cream (muzzle,
-    # brow patches) is enclosed by the black line art and stays opaque.
     filled = np.zeros((h, w), dtype=bool)
     queue: deque[tuple[int, int]] = deque()
     for x in range(w):
@@ -68,7 +78,6 @@ def cut_panel(image: Image.Image, box: tuple[int, int, int, int], tolerance: int
     for y in range(h):
         queue.append((0, y))
         queue.append((w - 1, y))
-    # Seed points inside the panel, away from the rounded frame.
     for sx, sy in ((20, 20), (w - 21, 20), (20, h - 21), (w - 21, h - 21),
                    (w // 2, 20), (20, h // 2)):
         if near[sy, sx]:
@@ -80,10 +89,6 @@ def cut_panel(image: Image.Image, box: tuple[int, int, int, int], tolerance: int
         filled[y, x] = True
         queue.extend(((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)))
 
-    # The rounded frame can leave a thin paper-coloured strip at the crop
-    # edge. Remove paper colours connected to the edge as well. For a pose,
-    # a paper pocket can be enclosed by an arm; preserve only the face area
-    # and remove paper pockets elsewhere.
     paper = near.copy()
     if preserve_ellipses:
         yy, xx = np.ogrid[:h, :w]
@@ -123,18 +128,42 @@ def cut_panel(image: Image.Image, box: tuple[int, int, int, int], tolerance: int
 
 
 
-def _clean_pose_paper(image: Image.Image) -> Image.Image:
-    """Remove leftover paper outside the head area of a pose drawing."""
-    arr = np.asarray(image).copy()
+def _remove_edge_paper(image: Image.Image, tolerance: int = 35) -> Image.Image:
+    """Remove paper-coloured regions connected to the crop edge.
+
+    The source sheets contain small paper pockets around motion lines. This
+    only clears background connected to the outside; enclosed cream fur and
+    sneaker highlights stay untouched.
+    """
+    arr = np.asarray(image.convert("RGBA")).copy()
     h, w = arr.shape[:2]
-    paper = np.abs(arr[:, :, :3].astype(np.int16) - np.array([251, 245, 230], dtype=np.int16)).max(axis=2) <= 8
-    paper |= np.abs(arr[:, :, :3].astype(np.int16) - np.array([239, 230, 212], dtype=np.int16)).max(axis=2) <= 8
-    yy, xx = np.ogrid[:h, :w]
-    keep = ((xx - w / 2) / 92) ** 2 + ((yy - 105) / 112) ** 2 <= 1.0
-    arr[:, :, 3] = np.where(paper & ~keep, 0, arr[:, :, 3])
+    rgb = arr[:, :, :3].astype(np.int16)
+    paper = (rgb.min(axis=2) > 195) & ((rgb.max(axis=2) - rgb.min(axis=2)) < 55)
+    seen = np.zeros((h, w), dtype=bool)
+    queue: deque[tuple[int, int]] = deque()
+    for x in range(w):
+        queue.extend(((x, 0), (x, h - 1)))
+    for y in range(h):
+        queue.extend(((0, y), (w - 1, y)))
+    while queue:
+        x, y = queue.popleft()
+        if x < 0 or y < 0 or x >= w or y >= h or seen[y, x] or not paper[y, x]:
+            continue
+        seen[y, x] = True
+        queue.extend(((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)))
+    arr[:, :, 3] = np.where(seen, 0, arr[:, :, 3])
+    # The printed panel border leaves one light-grey row at the top edge.
+    arr[0, :, 3] = 0
     result = Image.fromarray(arr, "RGBA")
     bbox = result.getbbox()
     return result.crop(bbox) if bbox else result
+
+
+def _pad_center(image: Image.Image, size: tuple[int, int]) -> Image.Image:
+    out = Image.new("RGBA", size)
+    out.alpha_composite(image, ((size[0] - image.width) // 2, (size[1] - image.height) // 2))
+    return out
+
 
 def _badge_centroid(image: Image.Image) -> tuple[float, float]:
     arr = np.asarray(image.convert("RGBA"))
@@ -146,42 +175,27 @@ def _badge_centroid(image: Image.Image) -> tuple[float, float]:
     return float(xs.mean()), float(ys.mean())
 
 
-def _align_head(image: Image.Image, target: tuple[float, float]) -> Image.Image:
-    cx, cy = _badge_centroid(image)
-    dx, dy = round(target[0] - cx), round(target[1] - cy)
-    if abs(dx) <= 1 and abs(dy) <= 1:
-        return image
-    out = Image.new("RGBA", image.size)
-    out.alpha_composite(image, (dx, dy))
-    return out
-
-
 def expression_heads() -> dict[str, Image.Image]:
-    sheet_path = ASSETS / "expressions" / "ralle-expressions.png"
+    sheet_path = ASSETS / "expressions" / "ralle-expressions.jpg"
     if not sheet_path.is_file():
         raise InvalidAssetError(f"Expression sheet missing: {sheet_path}")
-    sheet = Image.open(sheet_path).convert("RGBA")
+    sheet = Image.open(sheet_path).convert("RGB")
     heads: dict[str, Image.Image] = {}
-    for index, name in enumerate(EXPRESSIONS):
-        col, row = index % 3, index // 3
-        x, y = _EXPR_X[col], _EXPR_Y[row]
-        heads[name] = cut_panel(sheet, _head_box(x, y), crop=False)
-    # The sheet's panels have slightly different margins. Align every head on
-    # the printed WF badge so face, hat and muzzle sit on the same anchor.
-    target = _badge_centroid(heads["neutral"])
-    return {name: _align_head(image, target) for name, image in heads.items()}
+    canvas = (360, 360)
+    for name in EXPRESSIONS:
+        image = cut_panel(sheet, _EXPR_BOXES[name], tolerance=10)
+        heads[name] = _pad_center(image, canvas)
+    return heads
 
 
 def pose_drawings() -> dict[str, Image.Image]:
-    sheet_path = ASSETS / "poses" / "ralle-poses.png"
+    sheet_path = ASSETS / "poses" / "ralle-poses.jpg"
     if not sheet_path.is_file():
         raise InvalidAssetError(f"Pose sheet missing: {sheet_path}")
-    sheet = Image.open(sheet_path).convert("RGBA")
+    sheet = Image.open(sheet_path).convert("RGB")
     poses: dict[str, Image.Image] = {}
-    for index, name in enumerate(POSES):
-        col, row = index % 4, index // 4
-        x, y = _POSE_X[col], _POSE_Y[row]
-        poses[name] = _clean_pose_paper(cut_panel(sheet, _pose_box(x, y), preserve_ellipses=[(135, 105, 78, 90), (65, 52, 16, 24), (230, 52, 16, 24)]))
+    for name in POSES:
+        poses[name] = _remove_edge_paper(cut_panel(sheet, _POSE_BOXES[name], tolerance=10))
     return poses
 
 
@@ -199,27 +213,25 @@ def export_derived_assets(target: Path) -> dict[str, Path]:
         written[f"pose:{name}"] = path
     return written
 
-def mouth_shapes() -> dict[str, Image.Image]:
-    """Cut only the mouth from the approved viseme sheet.
 
-    The cream muzzle around the mouth is removed. Nose, eyes and head are
-    never touched; the returned pixels are the approved mouth drawing.
-    """
-    sheet_path = ASSETS / "mouth-shapes" / "ralle-visemes.png"
+def mouth_shapes() -> dict[str, Image.Image]:
+    """Cut only the mouth pixels from the approved nine-mouth row."""
+    sheet_path = ASSETS / "mouth-shapes" / "ralle-visemes.jpg"
     if not sheet_path.is_file():
         raise InvalidAssetError(f"Viseme sheet missing: {sheet_path}")
     sheet = Image.open(sheet_path).convert("RGBA")
     shapes: dict[str, Image.Image] = {}
     for index, name in enumerate(VISEMES):
-        col, row = index % 3, index // 3
-        cx, cy = _MOUTH_X[col], _MOUTH_Y[row]
-        panel = sheet.crop((cx - 75, cy - 5, cx + 75, cy + 90))
+        cx = _MOUTH_X[index]
+        panel = sheet.crop((cx - 75, _MOUTH_Y[0], cx + 75, _MOUTH_Y[1]))
         arr = np.asarray(panel).copy()
         rgb = arr[:, :, :3].astype(np.int16)
         dark = rgb.max(axis=2) < 120
         red = (rgb[:, :, 0] > 115) & ((rgb[:, :, 0] - rgb[:, :, 1]) > 35)
         white = rgb.min(axis=2) > 235
         keep = dark | red | white
+        # The nose sits at the top of every cell; keep only the mouth below it.
+        keep[:28, :] = False
         arr[:, :, 3] = np.where(keep, 255, 0)
         image = Image.fromarray(arr, "RGBA")
         bbox = image.getbbox()
@@ -230,7 +242,6 @@ def mouth_shapes() -> dict[str, Image.Image]:
 
 
 def export_mouth_assets(target: Path) -> dict[str, Path]:
-    """Write transparent mouth layers for the approved viseme sheet."""
     target.mkdir(parents=True, exist_ok=True)
     written: dict[str, Path] = {}
     for name, image in mouth_shapes().items():
@@ -238,4 +249,3 @@ def export_mouth_assets(target: Path) -> dict[str, Path]:
         image.save(path)
         written[name] = path
     return written
-

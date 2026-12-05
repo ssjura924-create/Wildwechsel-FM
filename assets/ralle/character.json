@@ -1,95 +1,87 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "2.0.0",
   "status": "locked",
-  "change_control": "Ralle is a locked character. Changes require a pull request, a version bump here, and regenerated assets via tools/ralle_library.py. Never replace Ralle with a generic raccoon.",
+  "source_of_truth": "source/01_Cartoon_Original.jpg",
+  "change_control": "Only the client-approved hand-drawn source files may be used. The pipeline crops and moves those pixels; it never redraws or restyles Ralle.",
   "character": {
     "id": "ralle",
     "name": "Ralle",
     "show": "Wildwechsel FM",
-    "species": "anthropomorphic raccoon (Waschbär)",
-    "gender": "male",
-    "age": "adult",
-    "role": "radio host and street reporter",
-    "catchphrase": "Hier ist Ralle, Wildwechsel FM.",
-    "personality": "self-confident, cheeky, warm, slightly chaotic, talks first and thinks later"
+    "species": "anthropomorphic raccoon",
+    "role": "radio host and street reporter"
   },
   "canon": {
-    "face": "Broad, friendly raccoon face with rounded cheeks. A black bandit mask runs across both eyes with a thin cream border. Above the mask sit two cream eyebrow patches. The lower face is cream/light grey. The nose is a rounded black triangle. The mouth is wide and expressive, with visible upper teeth when laughing. Three short whiskers per side.",
-    "fur": "Medium cool grey base (#8B9099). Darker grey (#5D636D) on the outer ears, back and tail base. Cream/off-white (#EFE6D4) on the muzzle, brow patches, inner ears and chest. Charcoal mask (#22232A) around the eyes. Five to six alternating dark and light rings on a thick, bushy tail.",
-    "body": "Stocky, pear-shaped cartoon body. Broad shoulders, short thick legs, large plantigrade feet, humanoid five-fingered paws with small dark claws. Bushy ringed tail. Head is oversized relative to the body.",
-    "proportions": "About 4.5 heads tall. Head width is roughly one third of total height. Shoulders wider than the hips. Arms reach mid-thigh. Feet are large and rounded. Hands are oversized and expressive.",
-    "ears": "Rounded triangular raccoon ears set high and wide on the head. Grey outer ear, cream inner fur, thin black outline. Ears must stay visible and never become cat-like points.",
-    "eyes": "Large expressive cartoon eyes. White sclera, warm dark-brown iris (#3A2A1E), black pupil, two white highlights. Thick black eyebrows above the mask. Eyes carry the acting; keep the mask shape identical in every expression.",
-    "muzzle": "Cream, rounded muzzle with a black nose and a wide expressive mouth. The muzzle is short, not a dog snout. Upper jaw and lower jaw separate cleanly for lip-sync.",
-    "clothing": "Signature outfit: teal/turquoise track jacket (#18B7B0) with purple (#6D3FA4) and yellow (#F6C945) sleeve and chest stripes, purple collar, silver zipper, matching teal track pants, white sneakers with purple and yellow accents, and a purple baseball cap with a lighter purple brim and a yellow 'WF' badge. Cap sits slightly tilted.",
-    "style": "1980s/1990s Saturday-morning cartoon. Thick clean black outlines, flat cel shading with two or three tones, saturated retro palette, exaggerated comic acting, anthropomorphic anatomy. No photorealism in the animation canon. The photoreal render is a separate 'real-world' style reference, not the animation model."
+    "face": "Grey raccoon face with dark bandit mask, cream muzzle and cheek areas, large expressive eyes and a wide mouth.",
+    "fur": "Warm grey fur with a dark mask; cream muzzle, brow patches and inner ears; bushy ringed tail.",
+    "body": "Compact cartoon body, large head, short legs, oversized sneakers and expressive hands.",
+    "clothing": "Blue tracksuit with pink/magenta and turquoise stripes, yellow zipper, purple cap with pink brim, white sneakers.",
+    "style": "Hand-drawn 1980s/1990s Saturday-morning cartoon; thick ink outlines and flat cel shading.",
+    "headwear": "Purple cap with a pink brim, worn slightly tilted.",
+    "tail": "Thick bushy tail with dark and light rings."
   },
   "palette": {
-    "ink": "#1B1B1F",
-    "fur_grey": "#8B9099",
-    "fur_dark": "#5D636D",
-    "fur_light": "#C7CCD3",
-    "cream": "#EFE6D4",
-    "mask": "#22232A",
-    "white": "#FFFFFF",
-    "nose": "#16161A",
-    "teal": "#18B7B0",
-    "teal_dark": "#0E8F8A",
-    "purple": "#6D3FA4",
-    "purple_dark": "#4E2A78",
-    "purple_light": "#8F5CC4",
-    "yellow": "#F6C945",
-    "denim": "#3D5F9E",
-    "sneaker": "#F4F4F2",
-    "mouth": "#7A2230",
-    "tongue": "#D95C6A",
-    "iris": "#3A2A1E",
-    "blush": "#E58A8A"
-  },
-  "signature_outfit": {
-    "id": "track-suit-80s",
-    "jacket": "teal track jacket with purple and yellow stripes, purple collar, silver zipper",
-    "pants": "teal track pants with a thin purple side stripe",
-    "shoes": "white sneakers with purple swoosh and yellow laces",
-    "headwear": "purple baseball cap, lighter purple brim, yellow WF badge, slightly tilted",
-    "must_keep": ["teal jacket", "purple/yellow stripes", "purple cap", "white sneakers", "ringed tail"]
-  },
-  "prompt": {
-    "positive": "Ralle, the official Wildwechsel FM mascot: an adult male anthropomorphic raccoon in a 1980s/1990s Saturday-morning cartoon style, thick clean black outlines, flat cel shading. Medium cool-grey fur, cream muzzle and brow patches, black bandit eye mask with cream border, large expressive brown eyes, rounded triangular ears with cream inner fur, black nose, wide expressive mouth, bushy tail with five to six dark and light rings. Stocky 4.5-head-tall body, broad shoulders, short legs, big paws. Signature outfit: teal track jacket with purple and yellow stripes, purple collar, silver zipper, teal track pants, white sneakers, slightly tilted purple baseball cap with yellow WF badge. Consistent character model, front view, neutral background.",
-    "negative": "generic raccoon, different fur color, red panda, cat ears, dog snout, photorealistic, 3D render, anime, manga, realistic fur, extra fingers, missing tail rings, wrong jacket colors, blue jacket, no cap, text, watermark, logo, deformed hands, inconsistent face, different eye mask",
-    "consistency_tokens": [
-      "Ralle",
-      "Wildwechsel FM",
-      "teal purple yellow tracksuit",
-      "purple baseball cap",
-      "black bandit mask with cream border",
-      "ringed bushy tail",
-      "4.5 heads tall stocky raccoon",
-      "90s Saturday-morning cartoon, thick black outlines, flat cel shading"
-    ],
-    "usage": "Prepend the positive prompt to every generation. Always include the consistency tokens. Use the negative prompt unchanged. Feed reference/ralle-front.png as image reference when the tool supports it."
-  },
-  "lip_sync": {
-    "fps": 24,
-    "viseme_set": ["REST", "A", "E", "I", "O", "U", "M", "F", "L"],
-    "notes": "Mouth-shapes/ralle-visemes.svg maps German phonemes to nine mouth shapes. Drive the lower jaw and mouth layer only; the eye mask and head silhouette stay fixed. Cross-fade 2 frames between visemes at 24 fps. See docs/ralle-character-bible.md for the mapping table."
+    "ink": "#241E24",
+    "fur_grey": "#8A7B72",
+    "fur_dark": "#4A3F3D",
+    "cream": "#F5E6C8",
+    "mask": "#2B2528",
+    "blue": "#2546B8",
+    "pink": "#E23D7A",
+    "turquoise": "#18B8C4",
+    "purple": "#8B2E9E",
+    "cap_brim": "#D95A9A",
+    "yellow": "#F4C542",
+    "sneaker": "#F2EBDD",
+    "mouth": "#8C2632",
+    "tongue": "#E05B63"
   },
   "assets": {
+    "source": "assets/ralle/source/",
+    "realistic": "assets/ralle/realistic/",
     "reference": "assets/ralle/reference/",
+    "poses": "assets/ralle/poses/",
     "expressions": "assets/ralle/expressions/",
     "mouth_shapes": "assets/ralle/mouth-shapes/",
-    "poses": "assets/ralle/poses/",
-    "outfits": "assets/ralle/outfits/",
-    "backgrounds": "assets/ralle/backgrounds/",
-    "alter_egos": "assets/ralle/alter-egos/",
-    "prompts": "assets/ralle/prompts/"
+    "backgrounds": "assets/ralle/backgrounds/"
+  },
+  "pipeline": {
+    "reference": "reference/ralle-front.png",
+    "poses": "poses/pose-*.png",
+    "expressions": "expressions/ralle-expressions.jpg",
+    "mouth_shapes": "mouth-shapes/ralle-visemes.jpg",
+    "derived": "productions/<id>/derived/ (per production)",
+    "no_redraw": true
   },
   "alter_egos": [
-    {"id": "ralle", "name": "Ralle", "role": "default host", "signature": "teal track suit, purple cap"},
-    {"id": "dr-waschinsti", "name": "Dr. Waschinsti", "role": "mad scientist", "signature": "white lab coat, round glasses, wild grey hair, bow tie"},
-    {"id": "ralf-dieter", "name": "Ralf Dieter", "role": "handyman", "signature": "blue overalls, red cap, tool belt, work gloves"},
-    {"id": "rallinho", "name": "Rallinho", "role": "smooth talker", "signature": "cream suit, tropical shirt, sunglasses, gold chain"},
-    {"id": "der-kommissar", "name": "Der Kommissar", "role": "noir detective", "signature": "tan trench coat, fedora, moustache, cigar"},
-    {"id": "hannibal", "name": "Hannibal", "role": "wild card", "signature": "white wrap straps, wide eyes, messy fur"}
+    {
+      "id": "ralle",
+      "name": "Ralle",
+      "reference": "source/05_Cartoon_Alter_Egos.jpg"
+    },
+    {
+      "id": "dr-waschinsti",
+      "name": "Dr. Waschinsti",
+      "reference": "source/05_Cartoon_Alter_Egos.jpg"
+    },
+    {
+      "id": "ralf-dieter",
+      "name": "Ralf Dieter",
+      "reference": "source/05_Cartoon_Alter_Egos.jpg"
+    },
+    {
+      "id": "rallinho",
+      "name": "Rallinho",
+      "reference": "source/05_Cartoon_Alter_Egos.jpg"
+    },
+    {
+      "id": "der-kommissar",
+      "name": "Der Kommissar",
+      "reference": "source/05_Cartoon_Alter_Egos.jpg"
+    },
+    {
+      "id": "hannibal",
+      "name": "Hannibal",
+      "reference": "source/05_Cartoon_Alter_Egos.jpg"
+    }
   ]
 }

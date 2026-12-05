@@ -1,3 +1,8 @@
+> **Archivhinweis (2026-12-05):** Dieses Dokument beschreibt die alte,
+> abgelehnte Vektorpipeline. Aktiv sind ausschließlich die freigegebenen
+> Originalzeichnungen und die Rasterpipeline. Maßgeblich ist `README.md`
+> sowie `assets/ralle/README.md`.
+
 # Ralle – verbindliche Charakter-Bibel
 
 **Status:** `locked` · **Version:** 1.0.0 · **Quelle der Wahrheit:** `assets/ralle/character.json`

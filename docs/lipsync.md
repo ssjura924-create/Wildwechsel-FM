@@ -6,7 +6,7 @@ Stand: funktionierender 15-Sekunden-Techniktest, Branch
 ## Ergebnis
 
 Getestet mit der gesperrten Zeichenversion von Ralle, den offiziellen
-Mundformen aus `assets/ralle/mouth-shapes/ralle-visemes.png` und einer lokal
+Mundformen aus `assets/ralle/mouth-shapes/ralle-visemes.jpg` und einer lokal
 erzeugten deutschen Piper-Stimme.
 
 - Hauptfilm: `output/ralle-lipsync-test.mp4`

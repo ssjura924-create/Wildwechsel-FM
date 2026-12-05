@@ -1,6 +1,6 @@
 # Freigegebene Referenzen für Wildwechsel FM
 
-Stand: 2026-12-03 · Status: **verbindlich**
+Stand: 2026-12-05 · Status: **verbindlich (v2, handgezeichnet)**
 
 Die Zeichentrickversion von Ralle ist optisch freigegeben. Die folgenden
 Dateien sind die einzigen Referenzen für alle Szenen. Gesicht, Körperbau,
@@ -11,18 +11,23 @@ Entwürfen gemischt.
 
 | Zweck | Datei |
 |---|---|
+| Verbindliche Hauptvorlage | `assets/ralle/source/01_Cartoon_Original.jpg` |
+| Ansichten / Posen | `assets/ralle/source/02_Cartoon_Ansichten_Posen.jpg` |
+| Mimik / Mundformen | `assets/ralle/source/03_Cartoon_Mimik_Mundformen.jpg` |
+| Animation | `assets/ralle/source/04_Cartoon_Animation.jpg` |
+| Alter Egos | `assets/ralle/source/05_Cartoon_Alter_Egos.jpg` |
+| Couchszene | `assets/ralle/source/06_Cartoon_Couchszene.jpg` |
+| Orientierung | `assets/ralle/source/10_Referenztafel.jpg` |
 | Frontansicht / Pipeline-Referenz | `assets/ralle/reference/ralle-front.png` |
-| Modellblatt | `assets/ralle/reference/ralle-model-sheet.png` |
-| Turnaround | `assets/ralle/reference/ralle-turnaround.png` |
-| Mimik | `assets/ralle/expressions/ralle-expressions.png` |
-| Gestik / Posen | `assets/ralle/poses/ralle-poses.png` |
-| Mundformen / Viseme | `assets/ralle/mouth-shapes/ralle-visemes.png` |
+| Mimik (unverändert) | `assets/ralle/expressions/ralle-expressions.jpg` |
+| Gestik / Posen (unverändert) | `assets/ralle/poses/ralle-poses.jpg` |
+| Mundformen / Viseme (unverändert) | `assets/ralle/mouth-shapes/ralle-visemes.jpg` |
 | Intro 9:16 | `assets/intro/intro-9x16-v7.mp4` |
 | Abspann 9:16 | `assets/intro/outro-9x16-v7.mp4` |
 | Intro 16:9 | `assets/intro/intro-16x9-v7.mp4` |
 | Abspann 16:9 | `assets/intro/outro-16x9-v7.mp4` |
 
-Die SHA-256-Hashes stehen in `assets/ralle/approval.json`. Ändert sich eine
+Die SHA-256-Hashes der freigegebenen Quellen stehen in `assets/ralle/approval.json`; die aktiven Derivate in `assets/ralle/manifest.json`. Ändert sich eine
 Referenz, muss die Freigabe erneut geprüft werden.
 
 ## Regeln
@@ -42,5 +47,5 @@ Referenz, muss die Freigabe erneut geprüft werden.
 `ralle_anim/project.py` verwendet für die gesperrte Bibliothek ausschließlich
 `assets/ralle/reference/ralle-front.png` und die daraus abgeleiteten
 Original-Posen und -Köpfe. Der Lipsync-Test nutzt zusätzlich die Mundformen
-aus `assets/ralle/mouth-shapes/ralle-visemes.png`. Die Videovorlagen werden
+aus `assets/ralle/mouth-shapes/ralle-visemes.jpg`. Die Videovorlagen werden
 unverändert über `assets/intro/*-v7.mp4` eingebunden.

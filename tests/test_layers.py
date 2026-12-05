@@ -64,12 +64,7 @@ class LayerImportTests(unittest.TestCase):
 class LayerRenderTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        path = Path("productions/layer-import-test/project.json")
-        if not path.is_file():
-            cls.project = default_layer_project()
-        else:
-            from ralle_anim.project import load_project
-            cls.project = load_project(path.parent)
+        cls.project = default_layer_project("layer-import-test-v2")
 
     def test_layer_frame_is_vertical_hd_and_changes_over_time(self):
         first = render_frame(self.project, 0.5)
@@ -90,7 +85,7 @@ class LayerUploadTests(unittest.TestCase):
 
     def test_mobile_upload_builds_a_layer_project(self):
         reference = ASSETS / "reference" / "ralle-front.png"
-        background = ASSETS / "backgrounds" / "radio-studio.png"
+        background = ASSETS / "backgrounds" / "neutral-paper.png"
         files = {
             "background": [Upload("background.png", background.read_bytes())],
             "reference": [Upload("ralle-front.png", reference.read_bytes())],

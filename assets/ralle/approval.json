@@ -1,76 +1,65 @@
 {
-  "schema": 1,
-  "character": "ralle",
+  "schema_version": "2.0.0",
+  "approved_at": "2026-12-05",
   "cartoon_status": "approved",
   "realistic_status": "not-approved",
-  "approved_at": "2026-12-03",
-  "source": "Vom Nutzer freigegebene Zeichentrickvorlagen und Video-Vorlagen im Repository",
-  "rules": {
-    "use_only_listed_files": true,
-    "never_redesign_face": true,
-    "never_redesign_body": true,
-    "never_redesign_clothing": true,
-    "never_mix_older_designs": true,
-    "no_generated_dialogue": true,
-    "no_burned_in_subtitles": true,
-    "realistic_version_separate": true,
-    "ask_if_reference_missing": true
-  },
+  "main_reference": "assets/ralle/source/01_Cartoon_Original.jpg",
+  "note": "Vom Auftraggeber am 2026-12-05 freigegeben. 01 ist verbindlich; 02-06 und 10 sind Hilfsreferenzen. 07-09 sind separat als realistische Welt gespeichert und nicht fuer Cartoon-Ralle freigegeben.",
   "files": [
     {
-      "path": "assets/ralle/reference/ralle-front.png",
-      "bytes": 129456,
-      "sha256": "1436d397b737a5e6414d79cb3b4263950adfe3e2976e09c327263f2dcea071a4"
+      "path": "assets/ralle/source/01_Cartoon_Original.jpg",
+      "sha256": "6fe8e58930941f679d47abf0162aa322b7e53c923ca125b03a6e104a5c17d471",
+      "bytes": 187686
     },
     {
-      "path": "assets/ralle/reference/ralle-model-sheet.png",
-      "bytes": 316686,
-      "sha256": "833312fddd569e0c771037378399dd4914bb6160d3557814477a90cec0c7951f"
+      "path": "assets/ralle/source/02_Cartoon_Ansichten_Posen.jpg",
+      "sha256": "05cd8d16b57f69a4f66dcc5e2a67ca13a869dcdb15016caebafc38b249fa5d4b",
+      "bytes": 315360
     },
     {
-      "path": "assets/ralle/reference/ralle-turnaround.png",
-      "bytes": 118159,
-      "sha256": "82f02202cb210dbcb2b15718924c9f3a769c1e3a09f52d8f384ed89b6d10d1f6"
+      "path": "assets/ralle/source/03_Cartoon_Mimik_Mundformen.jpg",
+      "sha256": "a63c27c100b1a13d9eb4715668bd754adc61957686fbca6628e7ec8c9fa73238",
+      "bytes": 312185
     },
     {
-      "path": "assets/ralle/expressions/ralle-expressions.png",
-      "bytes": 227005,
-      "sha256": "5aa81309e701a6a1984334469b7e38015a5c8e7ae4a06ac1245ddcf72a38fca0"
+      "path": "assets/ralle/source/04_Cartoon_Animation.jpg",
+      "sha256": "48cf5b224077157f00543febb7ebbbcd20c297610309ec558a113296cf74494e",
+      "bytes": 320333
     },
     {
-      "path": "assets/ralle/poses/ralle-poses.png",
-      "bytes": 236501,
-      "sha256": "e8f7c89107b2bb6507570e1025203f9381b9cca0f6611193e17240de949ef108"
+      "path": "assets/ralle/source/05_Cartoon_Alter_Egos.jpg",
+      "sha256": "e4628c19eae4d792dad66f4c871cfb628c79e5c5fb621ba310993fe469929004",
+      "bytes": 385746
     },
     {
-      "path": "assets/ralle/mouth-shapes/ralle-visemes.png",
-      "bytes": 129010,
-      "sha256": "96e3769046b84f3a52e5cc172497b0f460839250e77e3bf0d53675f27c3248b6"
+      "path": "assets/ralle/source/06_Cartoon_Couchszene.jpg",
+      "sha256": "a9cfd9ebc12e3e2f91e27975b3cc4eaa14c624c2a540f900a8dfee56ae669dee",
+      "bytes": 317203
     },
     {
-      "path": "assets/intro/intro-9x16-v7.mp4",
-      "bytes": 1390329,
-      "sha256": "22474320eb8e9e595d7d0c2819ff4f594f0118a9fc150d3d321cc6c063b2a910"
+      "path": "assets/ralle/source/10_Referenztafel.jpg",
+      "sha256": "068aaabf90b5e7fa73594d855d59463305db347aa6dbae068ff43b2d2f3e82f0",
+      "bytes": 433218
     },
     {
-      "path": "assets/intro/outro-9x16-v7.mp4",
-      "bytes": 1033499,
-      "sha256": "df4af69425013bcd58cc9f2a185f8a0f8b9ba351b445e3ff475f340e65a84069"
+      "path": "assets/ralle/source/00_BITTE_ZUERST_LESEN.txt",
+      "sha256": "d9fa622c04a1444ef3e679660a33a0b4ce470c52beeb4ef4ee48cbea01ea27fc",
+      "bytes": 807
     },
     {
-      "path": "assets/intro/intro-16x9-v7.mp4",
-      "bytes": 1450047,
-      "sha256": "5fa88888abd9eeadfe4dc4f306070c48fccd02e4409af1b9f3d0c127169258cd"
+      "path": "assets/ralle/realistic/07_Realistisch_Couch_Original.jpg",
+      "sha256": "590e64cd69904f69da5e1049d84d875c2269709a5ceed0ab030df69db9b21403",
+      "bytes": 105643
     },
     {
-      "path": "assets/intro/outro-16x9-v7.mp4",
-      "bytes": 803665,
-      "sha256": "57960366ae119cb48c77f1e1af4c3751090176a3e35483cb10aabfa53378e6f4"
+      "path": "assets/ralle/realistic/08_Realistisch_Portrait.jpg",
+      "sha256": "21a9578db8929c041e49315e839b6fee014442b9d1183653d5101fe0954da67f",
+      "bytes": 134928
     },
     {
-      "path": "assets/ralle/backgrounds/night-skyline.png",
-      "bytes": 23394,
-      "sha256": "8c9e20c6b024615ead6876cf4ddd2dd9ce0fb732f31dc307aa1da838c08433bb"
+      "path": "assets/ralle/realistic/09_Realistisch_Ansichten_Mimik.jpg",
+      "sha256": "2f8c3d0613afd23609a861341758ffc37f6d64caebd097fb65e14771a2aabf00",
+      "bytes": 216728
     }
   ]
 }

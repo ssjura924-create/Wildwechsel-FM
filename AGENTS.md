@@ -4,78 +4,78 @@ Repository memory for *Wildwechsel FM*.
 
 ## Project
 
-German-language GTA short videos with Ralle the raccoon. Python + ffmpeg +
-Piper. Public repository. No paid APIs.
+German-language animated shorts with Ralle the raccoon. Python + Pillow +
+NumPy + ffmpeg + Piper. Public repository. No paid APIs and no cloud services.
 
-## Local studio (ralle_anim)
+## Ralle rules (v2, binding)
 
-- Layer import: `ralle_anim/layers.py`; canonical PNG names and `rig.json`
-  are documented in `docs/layer-rig.md`.
-- Import test: `python3 tools/produce_layer_test.py --seconds 6`
-  -> `productions/layer-import-test/final.mp4`.
+- Ralle is a **locked** character. The only binding source is
+  `assets/ralle/source/01_Cartoon_Original.jpg`; `02–06` and `10` are approved
+  auxiliary references. `07–09` are the realistic world and are **not**
+  approved for cartoon Ralle.
+- Never draw, redraw, restyle or substitute Ralle. The pipeline only crops and
+  moves the approved pixels.
+- Never reintroduce the old vector library. It is archived under
+  `archive/rejected-vector-ralle/` and must not be imported by active code.
+- Approval hashes: `assets/ralle/approval.json`; active hashes:
+  `assets/ralle/manifest.json`; spec: `assets/ralle/character.json`.
+- Details: `assets/ralle/README.md`, `README.md`.
+
+## Local studio (`ralle_anim`)
+
+- Layer rig: `ralle_anim/layers.py`; sheet cutting: `ralle_anim/sheets.py`.
+- Approved front pose: `assets/ralle/reference/ralle-front.png`.
+- Poses: `assets/ralle/poses/pose-*.png`.
+- UI: `python3 -m ralle_anim.web --host 0.0.0.0 --port 12000`
+- Control stills: `python3 tools/render_reference_stills.py`
+  -> `output/kontrolle/ralle-{idle,3q,side}.jpg`
+- 15 s technical test:
+  `productions/ralle-techniktest-v2/final.mp4`,
+  `final-branded.mp4`, `thumbnail.jpg`, `production.json`
 - Never use a replacement character. A layer project without `base.png` or
   `body.png` must fail validation.
-- No burned subtitles and no generated dialogue in this pipeline.
-
-- UI: `python3 -m ralle_anim.web --host 0.0.0.0 --port 12000`
-- Layer test: `productions/layer-import-test/` (`final.mp4`, `final-branded.mp4`)
-- Legacy technical test: `productions/technik-test-15s/` (archive)
-- Progress/open tasks: `docs/studio-progress.md`
-- Tests: `python3 -m unittest discover -s tests -v`
-- Rendering is CPU-only; `studio.render_video` uses up to 4 processes.
-- Never add a generic raccoon. Imported characters use the user's own drawings.
+- No burned subtitles and no generated dialogue in the layer test.
 
 ## Commands
 
 ```bash
-# Regenerate the locked Ralle library (SVG + PNG + manifest)
-python3 tools/ralle_library.py
-
-# Validate spec, required files, alpha PNG and manifest hashes
+# Validate approval hashes and active raster files
 python3 tools/validate_ralle.py
 
-# Produce a narrated preview (needs models/voice.onnx)
+# Render three control stills from approved poses
+python3 tools/render_reference_stills.py
+
+# Build and export the v2 15 s technical test
+python3 - <<'PY'
+from ralle_anim.project import default_layer_project
+from ralle_anim.studio import produce
+print(produce(default_layer_project("ralle-techniktest-v2", duration=15)))
+PY
+
+# Tests
+python3 -m unittest tests.test_lipsync tests.test_layers -v
+
+# Legacy episode pipeline (still available, uses Piper/ffmpeg)
 python3 produce.py --script inputs/ralle-test-narration.txt \
   --model models/voice.onnx --ralle assets/ralle/reference/ralle-front.png \
   --preview --output output/wildwechsel.mp4
-
-# Legacy: render the 15-second couch scene (archive, not the current style)
-python3 tools/scene_couch.py
-
-# Preview one scene frame at T seconds
-python3 tools/scene_couch.py --frame 4.5
-
-# Rig state sheet (no audio needed)
-python3 tools/ralle_rig.py
-
-# Render a finished vertical short
-python3 render.py --gameplay inputs/test-background-9x16.mp4 \
-  --voice output/voice.wav --subtitles output/captions.srt \
-  --ralle assets/ralle/reference/ralle-front.png --seconds 15 \
-  --output output/wildwechsel-ralle-test-15s.mp4
 ```
 
-Dependencies: `ffmpeg`, `rsvg-convert` (`librsvg2-bin`), `fonts-dejavu-core`,
-`piper-tts`. The voice model is downloaded by the workflows into `models/`
-and is gitignored.
-
-## Ralle rules
-
-- Ralle is a **locked** character. Source of truth:
-  `assets/ralle/character.json` plus `tools/ralle_library.py`.
-- Never use a generic raccoon. Use `reference/ralle-front.png` as image
-  reference and the prompt pack in `assets/ralle/prompts/`.
-- Signature look: teal track jacket with purple/yellow stripes, purple WF cap,
-  white sneakers, black bandit mask, 5–6 tail rings, 4.5 heads tall.
-- Changes require a PR, a version bump in `character.json`, regenerated assets
-  and an updated `manifest.json`.
-- Details: `docs/ralle-character-bible.md`.
+Dependencies: `ffmpeg`, `fonts-dejavu-core`, `piper-tts`, Python `Pillow` and
+`NumPy`. The voice model is downloaded into `models/` and is gitignored.
+`rsvg-convert` is only needed by archived vector tools, not by v2.
 
 ## Pipeline
 
 `produce.py` -> Piper voice + SRT -> `render.py` -> ffmpeg.
-`tools/ralle_rig.py` -> reusable 2D rig; `tools/lipsync_de.py` -> German
-viseme timeline; `tools/scene_couch.py` -> 15 s couch/TV scene.
-`produce.py` falls back to the canonical Ralle PNG in episode mode.
-`render.yml` / `produce.yml` do the same in CI.
-`Ralle Character Check` runs `tools/validate_ralle.py` on library changes.
+`ralle_anim/` -> approved raster layers -> camera/layer animation -> local mix
+-> MP4.
+`tools/lipsync_de.py` -> German viseme timeline.
+`Ralle Character Check` runs `tools/validate_ralle.py`, the control stills and
+the layer tests on library changes.
+
+## Open work
+
+See `README.md` section "Offene Aufgaben". Biggest gaps: client approval of the
+three control stills, a fixed German character voice, more complete full-body
+gesture poses from `04`, and episodic continuity storage.

@@ -41,7 +41,7 @@ def main():
         p.error(f'Ralle asset not found: {a.ralle}')
     if not a.preview and a.ralle is None:
         if not CANONICAL_RALLE.is_file() or not RALLE_SPEC.is_file():
-            p.error('Canonical Ralle library is missing. Run tools/ralle_library.py.')
+            p.error('Canonical Ralle library is missing. Run python3 tools/validate_ralle.py and check assets/ralle/reference/ralle-front.png.')
         if json.loads(RALLE_SPEC.read_text(encoding='utf-8')).get('status') != 'locked':
             p.error('Canonical Ralle library is not locked; refusing to render.')
         a.ralle = CANONICAL_RALLE

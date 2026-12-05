@@ -1,170 +1,120 @@
 #!/usr/bin/env python3
-"""Validate the locked Ralle character library.
+"""Validate the approved hand-drawn Ralle library.
 
-Checks the canonical spec, required assets, palette and manifest hashes.
-Exit code 1 on any problem. Uses only the Python standard library.
+Checks the client approval hashes, the derived manifest and the active files.
+It never regenerates or alters the drawings.
 """
 from __future__ import annotations
 
 import hashlib
 import json
-import struct
 import sys
 from pathlib import Path
+
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets" / "ralle"
 
-REQUIRED = [
-    "character.json",
-    "manifest.json",
-    "reference/ralle-front.svg",
+SOURCES = [
+    "01_Cartoon_Original.jpg",
+    "02_Cartoon_Ansichten_Posen.jpg",
+    "03_Cartoon_Mimik_Mundformen.jpg",
+    "04_Cartoon_Animation.jpg",
+    "05_Cartoon_Alter_Egos.jpg",
+    "06_Cartoon_Couchszene.jpg",
+    "10_Referenztafel.jpg",
+    "00_BITTE_ZUERST_LESEN.txt",
+]
+ACTIVE = [
     "reference/ralle-front.png",
-    "reference/ralle-model-sheet.svg",
-    "reference/ralle-model-sheet.png",
-    "reference/ralle-turnaround.svg",
-    "reference/ralle-palette.svg",
-    "expressions/ralle-expressions.svg",
-    "expressions/ralle-expressions.png",
-    "mouth-shapes/ralle-visemes.svg",
-    "mouth-shapes/ralle-visemes.png",
-    "poses/ralle-poses.svg",
-    "poses/ralle-poses.png",
-    "outfits/ralle-outfits.svg",
-    "outfits/ralle-outfits.png",
-    "alter-egos/ralle-alter-egos.svg",
-    "alter-egos/ralle-alter-egos.png",
-    "backgrounds/radio-studio.svg",
-    "backgrounds/city-street.svg",
-    "backgrounds/retro-couch-room.svg",
-    "backgrounds/night-skyline.svg",
-    "backgrounds/forest.svg",
-    "prompts/ralle-prompts.md",
+    "poses/ralle-poses.jpg",
+    "expressions/ralle-expressions.jpg",
+    "mouth-shapes/ralle-visemes.jpg",
+    "backgrounds/neutral-paper.png",
+    "backgrounds/couch-scene.jpg",
 ]
-
-CANON_KEYS = [
-    "face", "fur", "body", "proportions", "ears",
-    "eyes", "muzzle", "clothing", "style",
-]
-PALETTE_KEYS = [
-    "ink", "fur_grey", "fur_dark", "cream", "mask", "white", "nose",
-    "teal", "purple", "purple_light", "yellow", "denim", "sneaker",
-    "mouth", "tongue", "iris",
-]
-
+POSES = ["idle", "3q", "side", "back34", "back", "couch", "wave", "run", "point"]
 errors: list[str] = []
 
 
-def fail(msg: str) -> None:
-    errors.append(msg)
-    print(f"FAIL  {msg}")
+def fail(message: str) -> None:
+    errors.append(message)
 
 
-def ok(msg: str) -> None:
-    print(f"OK    {msg}")
+def sha(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def sha256(path: Path) -> str:
-    h = hashlib.sha256()
-    with path.open("rb") as fh:
-        for chunk in iter(lambda: fh.read(65536), b""):
-            h.update(chunk)
-    return h.hexdigest()
-
-
-def png_info(path: Path) -> tuple[int, int, int]:
-    data = path.read_bytes()
-    if data[:8] != b"\x89PNG\r\n\x1a\n":
-        raise ValueError("not a PNG")
-    width, height = struct.unpack(">II", data[16:24])
-    color_type = data[25]
-    return width, height, color_type
+def check_hashes(record: dict, root: Path, label: str) -> None:
+    for entry in record.get("files", []):
+        path = Path(entry["path"])
+        if not path.is_absolute():
+            path = root / path
+        if not path.is_file():
+            fail(f"{label}: fehlt {path}")
+            continue
+        if sha(path) != entry["sha256"]:
+            fail(f"{label}: Hash geaendert: {path}")
 
 
 def main() -> int:
-    spec_path = ASSETS / "character.json"
-    if not spec_path.is_file():
-        fail("character.json fehlt")
-        return 1
-    spec = json.loads(spec_path.read_text(encoding="utf-8"))
-
-    if spec.get("status") != "locked":
-        fail("character.json: status muss 'locked' sein")
-    else:
-        ok("Status locked")
-
-    if not spec.get("change_control"):
-        fail("character.json: change_control fehlt")
-    canon = spec.get("canon", {})
-    missing = [k for k in CANON_KEYS if not canon.get(k)]
-    if missing:
-        fail(f"canon fehlt: {', '.join(missing)}")
-    else:
-        ok("Alle 9 Kanon-Merkmale definiert")
-
-    palette = spec.get("palette", {})
-    missing = [k for k in PALETTE_KEYS if not palette.get(k)]
-    if missing:
-        fail(f"palette fehlt: {', '.join(missing)}")
-    else:
-        ok("Palette vollstaendig")
-
-    prompt = spec.get("prompt", {})
-    if not prompt.get("positive") or not prompt.get("negative"):
-        fail("prompt.positive/negative fehlt")
-    if len(prompt.get("consistency_tokens", [])) < 5:
-        fail("mindestens 5 consistency_tokens erforderlich")
-    if not spec.get("alter_egos"):
-        fail("alter_egos fehlt")
-    else:
-        ok(f"{len(spec['alter_egos'])} Alter-Egos definiert")
-
-    for rel in REQUIRED:
-        path = ASSETS / rel
-        if not path.is_file() or path.stat().st_size == 0:
-            fail(f"Pflichtdatei fehlt oder ist leer: {rel}")
-    if not any(e.startswith("Pflichtdatei") for e in errors):
-        ok(f"{len(REQUIRED)} Pflichtdateien vorhanden")
-
-    front = ASSETS / "reference/ralle-front.png"
-    if front.is_file():
-        w, h, ct = png_info(front)
-        if ct != 6:
-            fail(f"ralle-front.png hat keinen Alpha-Kanal (color_type={ct})")
-        elif (w, h) != (860, 1100):
-            fail(f"ralle-front.png unerwartete Groesse {w}x{h}")
-        else:
-            ok(f"Hero-PNG {w}x{h} RGBA")
-
+    approval_path = ASSETS / "approval.json"
     manifest_path = ASSETS / "manifest.json"
-    if manifest_path.is_file():
-        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-        files = manifest.get("files", [])
-        if not files:
-            fail("manifest.json enthaelt keine Dateien")
-        for entry in files:
-            path = ASSETS / entry["path"]
-            if not path.is_file():
-                fail(f"Manifest-Datei fehlt: {entry['path']}")
-            elif sha256(path) != entry["sha256"]:
-                fail(f"Hash veraltet: {entry['path']} (tools/ralle_library.py ausfuehren)")
-        if files and not any(e.startswith("Hash veraltet") for e in errors):
-            ok(f"{len(files)} Manifest-Hashes stimmen")
+    spec_path = ASSETS / "character.json"
+    for path in (approval_path, manifest_path, spec_path):
+        if not path.is_file():
+            fail(f"fehlt: {path}")
+    if errors:
+        print("\n".join(errors))
+        return 1
 
-    # Core colours must be present in the generated SVG.
-    svg = (ASSETS / "reference/ralle-front.svg").read_text(encoding="utf-8")
-    for key in ("teal", "purple", "yellow", "fur_grey", "mask"):
-        if palette[key].upper() not in svg.upper():
-            fail(f"Farbe {key} ({palette[key]}) fehlt im Hero-SVG")
-    if not any(e.startswith("Farbe ") for e in errors):
-        ok("Kernfarben im Hero-SVG")
+    approval = json.loads(approval_path.read_text(encoding="utf-8"))
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    spec = json.loads(spec_path.read_text(encoding="utf-8"))
+    if approval.get("cartoon_status") != "approved":
+        fail("Cartoon-Ralle ist in approval.json nicht freigegeben.")
+    if approval.get("realistic_status") != "not-approved":
+        fail("Realistischer Ralle muss separat und nicht freigegeben bleiben.")
+    if spec.get("status") != "locked":
+        fail("character.json ist nicht gesperrt.")
+    if (ASSETS / spec.get("source_of_truth", "missing")).resolve() != (ASSETS / "source/01_Cartoon_Original.jpg").resolve():
+        fail("source_of_truth zeigt nicht auf 01_Cartoon_Original.jpg.")
+
+    check_hashes(approval, ROOT, "approval")
+    check_hashes(manifest, ASSETS, "manifest")
+
+    for name in SOURCES:
+        if not (ASSETS / "source" / name).is_file():
+            fail(f"Quelle fehlt: source/{name}")
+    for name in ACTIVE:
+        path = ASSETS / name
+        if not path.is_file():
+            fail(f"aktive Datei fehlt: {name}")
+    for name in POSES:
+        path = ASSETS / "poses" / f"pose-{name}.png"
+        if not path.is_file():
+            fail(f"Pose fehlt: {path.name}")
+
+    front = ASSETS / "reference" / "ralle-front.png"
+    if front.is_file():
+        with Image.open(front) as image:
+            if image.mode != "RGBA" or image.getbbox() is None:
+                fail("ralle-front.png ist nicht transparent geschnitten.")
+    old = list((ASSETS / "source").glob("*.svg"))
+    if old:
+        fail(f"Alte Vektoren liegen noch in der aktiven Bibliothek: {old}")
+    if (ASSETS / "source" / "07_Realistisch_Couch_Original.jpg").exists():
+        fail("Realistische Datei darf nicht im Cartoon-Quellordner liegen.")
 
     if errors:
-        print(f"\n{len(errors)} Fehler gefunden.")
+        print("FEHLER:")
+        print("\n".join(f"- {item}" for item in errors))
         return 1
-    print("\nRalle-Bibliothek ist konsistent.")
+    print(f"OK: {len(SOURCES)} freigegebene Quellen, {len(ACTIVE)} aktive Dateien, {len(POSES)} Posen.")
+    print("Freigabe: Cartoon approved; realistisch not-approved/separat.")
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    raise SystemExit(main())

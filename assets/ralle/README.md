@@ -1,46 +1,37 @@
-# Ralle – Charakterbibliothek
+# Ralle – freigegebene Originalzeichnungen (v2)
 
-Feste, versionierte Bibliothek für Ralle, den Waschbären aus *Wildwechsel FM*.
-**Status: locked.** Kein generischer Waschbär, keine Neuerfindung pro Szene.
+Diese Bibliothek enthält **ausschließlich die vom Auftraggeber freigegebenen
+Zeichnungen**. Die aktive Pipeline schneidet die vorhandenen Panels aus und
+animiert diese Pixel; sie zeichnet Ralle nicht neu.
 
-## Schnellstart
+## Quellen
 
-```bash
-# Assets neu erzeugen (SVG + PNG + manifest.json)
-python3 tools/ralle_library.py
-
-# Bibliothek prüfen
-python3 tools/validate_ralle.py
-
-# Testvideo mit kanonischem Ralle rendern
-python3 produce.py --script inputs/narration.txt --model models/voice.onnx \
-  --ralle assets/ralle/reference/ralle-front.png --preview \
-  --output output/wildwechsel-ralle-test.mp4
-```
-
-## Ordner
-
-| Ordner | Inhalt |
+| Datei | Rolle |
 |---|---|
-| `reference/` | Modellblatt, transparentes Front-PNG, Turnaround, Palette |
-| `expressions/` | 9 Gesichtsausdrücke |
-| `mouth-shapes/` | 9 Visemes für Lip-Sync |
-| `poses/` | 8 Posen |
-| `outfits/` | Signature-Outfit und freigegebene Varianten |
-| `backgrounds/` | 5 Hintergrund-Sets |
-| `alter-egos/` | 6 freigegebene Rollen/Costumes |
-| `prompts/` | Prompt-Paket für konsistente Generierung |
+| `source/01_Cartoon_Original.jpg` | verbindliche Hauptvorlage |
+| `source/02_Cartoon_Ansichten_Posen.jpg` | Ansichten und Posen |
+| `source/03_Cartoon_Mimik_Mundformen.jpg` | Mimik und Mundformen |
+| `source/04_Cartoon_Animation.jpg` | Animations- und Gelenkvorlage |
+| `source/05_Cartoon_Alter_Egos.jpg` | Alter Egos |
+| `source/06_Cartoon_Couchszene.jpg` | Couch-/Umgebungsreferenz |
+| `source/10_Referenztafel.jpg` | Orientierung |
+| `source/00_Original_Upload.zip` | unveränderte Originaldatei des Auftraggebers |
+| `realistic/07–09` | realistische Welt, **nicht** für Cartoon-Ralle freigegeben |
 
-## Dateien
+## Aktive, abgeleitete Dateien
 
-- `character.json` – verbindliche Spezifikation, Palette, Prompt-Tokens, Visemes.
-- `manifest.json` – SHA-256-Hashes aller Bibliotheksdateien.
-- `reference/ralle-front.png` – Standard-Overlay für die Pipeline.
+- `reference/ralle-front.png` – transparente Frontpose, direkt aus `02` geschnitten
+- `poses/pose-*.png` – transparente Posen aus `02`
+- `expressions/ralle-expressions.jpg` – unveränderte Mimiktafel
+- `mouth-shapes/ralle-visemes.jpg` – unveränderte Mundtafel
+- `backgrounds/neutral-paper.png` – neutraler Kontrollhintergrund
+- `backgrounds/couch-scene.jpg` – unveränderte Szenenreferenz
 
-## Regeln
+Die SHA-256-Werte der freigegebenen Quelldateien stehen in `approval.json`;
+die aktiven Dateien sind in `manifest.json` gelistet.
 
-1. Ralle nur mit diesen Assets darstellen.
-2. Änderungen über Branch + Pull Request, Versionsbump und Regeneration.
-3. Für KI-Szenen immer `reference/ralle-front.png` als Referenz mitgeben und
-   das Prompt-Paket verwenden.
-4. Details: `docs/ralle-character-bible.md`.
+## Alte Vektoren
+
+Die frühere, abgelehnte Vektorbibliothek und ihre Generatoren liegen nur noch
+unter `archive/rejected-vector-ralle/`. Sie werden von der aktiven Pipeline
+nicht mehr verwendet.

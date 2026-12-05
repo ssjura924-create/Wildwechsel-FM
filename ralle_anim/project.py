@@ -261,14 +261,13 @@ def default_test_project(project_id: str = "import-test", duration: float = 15.0
     reference = ASSETS / "reference" / "ralle-front.png"
     if not reference.is_file():
         raise ProjectError("Original Ralle drawing is missing; refusing to build a substitute.")
-    background_src = ASSETS / "backgrounds" / "night-skyline.png"
+    background_src = ASSETS / "backgrounds" / "neutral-paper.png"
     if not background_src.is_file():
         raise ProjectError(f"Background missing: {background_src}")
     background = layers / "background.png"
     from PIL import Image
     image = Image.open(background_src).convert("RGB")
-    # Remove the printed sheet header from the background; keep the artwork.
-    image.crop((0, 78, image.width, image.height)).save(background)
+    image.save(background)
 
     from .sheets import export_derived_assets, export_mouth_assets
     derived = export_derived_assets(base / "derived")
@@ -307,8 +306,8 @@ def default_test_project(project_id: str = "import-test", duration: float = 15.0
         expression_cues=[
             Expression(0.0, "neutral", 0.0),
             Expression(d * 0.56, "surprised", 0.35),
-            Expression(d * 0.68, "happy", 0.35),
-            Expression(d * 0.80, "happy", 0.4),
+            Expression(d * 0.68, "laugh", 0.35),
+            Expression(d * 0.80, "laugh", 0.4),
         ],
         voice=voice,
         music=music,
@@ -346,7 +345,7 @@ def default_layer_project(project_id: str = "layer-import-test", duration: float
     reference = ASSETS / "reference" / "ralle-front.png"
     if not reference.is_file():
         raise ProjectError("Original Ralle reference is missing; refusing to build a substitute.")
-    background_src = ASSETS / "backgrounds" / "radio-studio.png"
+    background_src = ASSETS / "backgrounds" / "neutral-paper.png"
     if not background_src.is_file():
         raise ProjectError(f"Background missing: {background_src}")
 
@@ -354,7 +353,7 @@ def default_layer_project(project_id: str = "layer-import-test", duration: float
     source = Image.open(reference).convert("RGBA")
     source.save(rig_dir / "base.png")
     background = Image.open(background_src).convert("RGB")
-    background.crop((0, 78, background.width, background.height)).save(base / "layers" / "background.png")
+    background.save(base / "layers" / "background.png")
 
     derived = export_derived_assets(base / "derived")
     for key, path in derived.items():
@@ -364,7 +363,7 @@ def default_layer_project(project_id: str = "layer-import-test", duration: float
                 Image.open(path).convert("RGBA").save(rig_dir / f"pose-{name}.png")
         elif key.startswith("head:"):
             name = key.split(":", 1)[1]
-            if name in {"neutral", "happy", "surprised", "thinking"}:
+            if name in {"neutral", "laugh", "surprised", "thinking"}:
                 Image.open(path).convert("RGBA").save(rig_dir / f"head-{name}.png")
 
     export_mouth_assets(rig_dir)
@@ -406,7 +405,7 @@ def default_layer_project(project_id: str = "layer-import-test", duration: float
         ],
         expression_cues=[
             Expression(d * 0.55, "surprised", 0.35),
-            Expression(d * 0.66, "happy", 0.35),
+            Expression(d * 0.66, "laugh", 0.35),
         ],
         layer_dir=rig_dir,
         layer_meta={"source": "locked-ralle-reference", "mode": "layer-rig"},
@@ -442,11 +441,10 @@ def default_lipsync_project(project_id: str = "ralle-lipsync-test",
     from .config import ROOT
     project = default_layer_project(project_id, duration=duration)
     from PIL import Image
-    backdrop = ASSETS / "backgrounds" / "night-skyline.png"
+    backdrop = ASSETS / "backgrounds" / "neutral-paper.png"
     if backdrop.is_file():
         target = project.base / "layers" / "background.png"
         image = Image.open(backdrop).convert("RGBA")
-        image = image.crop((0, 78, image.width, image.height))
         image.save(target)
         project.background = target
     if voice_path is None:
@@ -486,14 +484,14 @@ def default_lipsync_project(project_id: str = "ralle-lipsync-test",
         Gesture(0.0, "idle", 0.0),
         Gesture(d * 0.10, "wave", 0.50),
         Gesture(d * 0.38, "point", 0.50),
-        Gesture(d * 0.72, "thumbs-up", 0.45),
+        Gesture(d * 0.72, "point", 0.45),
         Gesture(d * 0.90, "idle", 0.40),
     ]
     project.expression_cues = [
         Expression(0.0, "neutral", 0.0),
-        Expression(d * 0.22, "happy", 0.45),
+        Expression(d * 0.22, "laugh", 0.45),
         Expression(d * 0.48, "surprised", 0.40),
-        Expression(d * 0.62, "happy", 0.45),
+        Expression(d * 0.62, "laugh", 0.45),
         Expression(d * 0.86, "neutral", 0.40),
     ]
     project.direction = (
