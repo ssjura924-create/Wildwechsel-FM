@@ -33,6 +33,9 @@ DEFAULT_Z = {
     "tail": -5, "body": 0, "base": 0, "arm-left": 5, "arm-right": 5,
     "head": 10, "eyes-open": 11, "eyes-closed": 11, "mouth-rest": 12,
 }
+MOUTH_ANCHOR = (0.56, 0.75)
+MOUTH_WIDTH = 0.25
+OPEN_MOUTHS = frozenset({"a", "e", "i", "o", "u"})
 DEFAULT_PIVOT = {
     "head": (0.50, 0.90),
     "arm-left": (0.18, 0.38),
@@ -88,13 +91,18 @@ def _rotate(image: Image.Image, angle: float, pivot: tuple[float, float]) -> Ima
     return image.rotate(angle, resample=Image.Resampling.BICUBIC, center=(px, py), expand=False)
 
 
-def _crossfade(a: Image.Image, b: Image.Image, p: float) -> Image.Image:
+def _crossfade(a: Image.Image, b: Image.Image, p: float,
+               align: str = "bottom") -> Image.Image:
     p = max(0.0, min(1.0, p))
     p = p * p * (3.0 - 2.0 * p)
     size = (max(a.width, b.width), max(a.height, b.height))
     ca, cb = Image.new("RGBA", size), Image.new("RGBA", size)
-    ca.alpha_composite(a, ((size[0] - a.width) // 2, size[1] - a.height))
-    cb.alpha_composite(b, ((size[0] - b.width) // 2, size[1] - b.height))
+    if align == "center":
+        ca.alpha_composite(a, ((size[0] - a.width) // 2, (size[1] - a.height) // 2))
+        cb.alpha_composite(b, ((size[0] - b.width) // 2, (size[1] - b.height) // 2))
+    else:
+        ca.alpha_composite(a, ((size[0] - a.width) // 2, size[1] - a.height))
+        cb.alpha_composite(b, ((size[0] - b.width) // 2, size[1] - b.height))
     return Image.blend(ca, cb, p)
 
 
@@ -251,8 +259,54 @@ class LayerRig:
             p = (t - current.time) / max(0.001, current.blend)
             old = self.heads.get(previous.name)
             if p < 1.0 and old is not None:
-                return _crossfade(old.image, target.image, p)
+                # Head crops have slightly different transparent margins.
+                # Center alignment keeps eyes and muzzle on top of each other.
+                return _crossfade(old.image, target.image, p, align="center")
         return target.image
+
+    def _mouth_at(self, project: Any, t: float) -> Image.Image | None:
+        if not self.mouths:
+            return None
+        cues = sorted(getattr(project, "mouth_cues", []), key=lambda cue: cue.time)
+        if not cues:
+            return None
+        current, previous = cues[0], None
+        for cue in cues:
+            if cue.time <= t:
+                previous, current = current, cue
+            else:
+                break
+        name = current.name.lower()
+        # Closed/consonant shapes are drawn by the expression head. Only open
+        # vowels are overlaid, so the approved mouth in the head stays intact.
+        if name not in OPEN_MOUTHS:
+            return None
+        target = self.mouths.get(name)
+        if target is None:
+            return None
+        if previous and current.blend > 0:
+            prev_name = previous.name.lower()
+            if prev_name in OPEN_MOUTHS:
+                p = (t - current.time) / max(0.001, current.blend)
+                old = self.mouths.get(prev_name)
+                if p < 1.0 and old is not None:
+                    return _crossfade(old.image, target.image, p)
+        return target.image
+
+    def _apply_mouth(self, head: Image.Image, project: Any, t: float) -> Image.Image:
+        mouth = self._mouth_at(project, t)
+        if mouth is None:
+            return head
+        anchor = tuple(self.meta.get("mouth_anchor", MOUTH_ANCHOR))
+        width_frac = float(self.meta.get("mouth_width", MOUTH_WIDTH))
+        width = max(1, round(head.width * width_frac))
+        height = max(1, round(mouth.height * width / max(1, mouth.width)))
+        mouth = mouth.resize((width, height), Image.Resampling.LANCZOS)
+        out = head.copy()
+        x = round(head.width * anchor[0]) - mouth.width // 2
+        y = round(head.height * anchor[1]) - mouth.height // 2
+        out.alpha_composite(mouth, (x, y))
+        return out
 
     def _closeup(self, project: Any, t: float) -> Image.Image | None:
         head = self._expression_at(project, t)
@@ -268,6 +322,7 @@ class LayerRig:
         head = head.copy()
         head = head.resize((target_w, max(1, round(head.height * target_w / max(1, head.width)))),
                            Image.Resampling.LANCZOS)
+        head = self._apply_mouth(head, project, t)
         torso = torso.resize((max(1, round(target_w * 1.05)),
                               max(1, round(torso.height * target_w * 1.05 / max(1, torso.width)))),
                              Image.Resampling.LANCZOS)

@@ -20,6 +20,7 @@ EXPRESSIONS = [
     "skeptical", "sad", "scared", "thinking",
 ]
 POSES = ["idle", "wave", "thumbs-up", "point", "shrug", "walk", "run", "cheer"]
+VISEMES = ["rest", "a", "e", "i", "o", "u", "m", "f", "l"]
 
 # Panel grid in the generated sheets. The inner crop avoids the rounded frame
 # and the printed labels, so only the approved drawing remains.
@@ -27,6 +28,8 @@ _EXPR_X = [22, 442, 862]
 _EXPR_Y = [98, 518, 938]
 _POSE_X = [22, 477, 932, 1387]
 _POSE_Y = [95, 610]
+_MOUTH_X = [235, 655, 1075]
+_MOUTH_Y = [305, 755, 1205]
 
 
 def _head_box(x: int, y: int) -> tuple[int, int, int, int]:
@@ -46,7 +49,8 @@ def _background_colour(rgb: np.ndarray) -> tuple[int, int, int]:
 
 
 def cut_panel(image: Image.Image, box: tuple[int, int, int, int], tolerance: int = 8,
-              preserve_ellipses: list[tuple[float, float, float, float]] | None = None) -> Image.Image:
+              preserve_ellipses: list[tuple[float, float, float, float]] | None = None,
+              crop: bool = True) -> Image.Image:
     """Remove the connected paper background from one sheet panel."""
     panel = image.crop(box).convert("RGBA")
     arr = np.asarray(panel).copy()
@@ -115,7 +119,7 @@ def cut_panel(image: Image.Image, box: tuple[int, int, int, int], tolerance: int
     bbox = result.getbbox()
     if not bbox:
         raise InvalidAssetError(f"Sheet panel {box} contains no drawing.")
-    return result.crop(bbox)
+    return result.crop(bbox) if crop else result
 
 
 
@@ -132,6 +136,26 @@ def _clean_pose_paper(image: Image.Image) -> Image.Image:
     bbox = result.getbbox()
     return result.crop(bbox) if bbox else result
 
+def _badge_centroid(image: Image.Image) -> tuple[float, float]:
+    arr = np.asarray(image.convert("RGBA"))
+    r, g, b = arr[:, :, 0].astype(np.int16), arr[:, :, 1].astype(np.int16), arr[:, :, 2].astype(np.int16)
+    mask = (r > 180) & (g > 130) & (b < 140) & (arr[:, :, 3] > 200)
+    ys, xs = np.nonzero(mask)
+    if len(xs) == 0:
+        return image.width / 2, image.height / 2
+    return float(xs.mean()), float(ys.mean())
+
+
+def _align_head(image: Image.Image, target: tuple[float, float]) -> Image.Image:
+    cx, cy = _badge_centroid(image)
+    dx, dy = round(target[0] - cx), round(target[1] - cy)
+    if abs(dx) <= 1 and abs(dy) <= 1:
+        return image
+    out = Image.new("RGBA", image.size)
+    out.alpha_composite(image, (dx, dy))
+    return out
+
+
 def expression_heads() -> dict[str, Image.Image]:
     sheet_path = ASSETS / "expressions" / "ralle-expressions.png"
     if not sheet_path.is_file():
@@ -141,8 +165,11 @@ def expression_heads() -> dict[str, Image.Image]:
     for index, name in enumerate(EXPRESSIONS):
         col, row = index % 3, index // 3
         x, y = _EXPR_X[col], _EXPR_Y[row]
-        heads[name] = cut_panel(sheet, _head_box(x, y))
-    return heads
+        heads[name] = cut_panel(sheet, _head_box(x, y), crop=False)
+    # The sheet's panels have slightly different margins. Align every head on
+    # the printed WF badge so face, hat and muzzle sit on the same anchor.
+    target = _badge_centroid(heads["neutral"])
+    return {name: _align_head(image, target) for name, image in heads.items()}
 
 
 def pose_drawings() -> dict[str, Image.Image]:
@@ -171,3 +198,44 @@ def export_derived_assets(target: Path) -> dict[str, Path]:
         image.save(path)
         written[f"pose:{name}"] = path
     return written
+
+def mouth_shapes() -> dict[str, Image.Image]:
+    """Cut only the mouth from the approved viseme sheet.
+
+    The cream muzzle around the mouth is removed. Nose, eyes and head are
+    never touched; the returned pixels are the approved mouth drawing.
+    """
+    sheet_path = ASSETS / "mouth-shapes" / "ralle-visemes.png"
+    if not sheet_path.is_file():
+        raise InvalidAssetError(f"Viseme sheet missing: {sheet_path}")
+    sheet = Image.open(sheet_path).convert("RGBA")
+    shapes: dict[str, Image.Image] = {}
+    for index, name in enumerate(VISEMES):
+        col, row = index % 3, index // 3
+        cx, cy = _MOUTH_X[col], _MOUTH_Y[row]
+        panel = sheet.crop((cx - 75, cy - 5, cx + 75, cy + 90))
+        arr = np.asarray(panel).copy()
+        rgb = arr[:, :, :3].astype(np.int16)
+        dark = rgb.max(axis=2) < 120
+        red = (rgb[:, :, 0] > 115) & ((rgb[:, :, 0] - rgb[:, :, 1]) > 35)
+        white = rgb.min(axis=2) > 235
+        keep = dark | red | white
+        arr[:, :, 3] = np.where(keep, 255, 0)
+        image = Image.fromarray(arr, "RGBA")
+        bbox = image.getbbox()
+        if not bbox:
+            raise InvalidAssetError(f"Viseme panel {name} contains no mouth.")
+        shapes[name] = image.crop(bbox)
+    return shapes
+
+
+def export_mouth_assets(target: Path) -> dict[str, Path]:
+    """Write transparent mouth layers for the approved viseme sheet."""
+    target.mkdir(parents=True, exist_ok=True)
+    written: dict[str, Path] = {}
+    for name, image in mouth_shapes().items():
+        path = target / f"mouth-{name}.png"
+        image.save(path)
+        written[name] = path
+    return written
+

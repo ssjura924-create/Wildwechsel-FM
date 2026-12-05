@@ -97,7 +97,9 @@ VISEME 4.5 M
 - `GESTURE`: nur ein vorhandener Pose-Keyframe wird verwendet; sonst `idle`.
 - `EXPRESSION`: nur ein vorhandener Kopf-Keyframe wird verwendet.
 - `VISEME`: schaltet eine vorhandene Mundebene (`mouth-a` usw.) zu einem
-  Zeitpunkt ein. Ohne Cue bleibt `mouth-rest` sichtbar.
+  Zeitpunkt ein. Im Ralle-Test werden nur offene Vokale (`a`, `e`, `i`,
+  `o`, `u`) als Overlay verwendet; geschlossene Formen bleiben beim
+  gezeichneten Kopfausdruck. Details: `docs/lipsync.md`.
 
 Es gibt keine automatische Dialoggenerierung. Stimme und Musik werden als
 Datei hochgeladen. Untertitel werden nicht ins Bild gebrannt; das fertige
@@ -129,7 +131,8 @@ H.264 + AAC, 15 s, ohne eingebrannte Untertitel.
 
 ## Offene Punkte
 
-- Exakte Mundanker pro eigenem Kopf müssen noch über `rig.json` gesetzt
-  werden; der Test nutzt Pose-Keyframes.
+- Mundanker sind für den Ralle-Test gesetzt; bei eigenen Köpfen müssen sie
+  über `rig.json` feinjustiert werden.
+- Geschlossene Viseme (`m`, `f`, `l`) sind noch nicht sauber abgedeckt.
 - Mehrere Figuren pro Szene sind noch nicht modelliert.
 - Musik- und SFX-Katalog sowie eine Kontinuitätsdatenbank fehlen weiterhin.

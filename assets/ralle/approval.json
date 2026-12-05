@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "character": "ralle",
+  "cartoon_status": "approved",
+  "realistic_status": "not-approved",
+  "approved_at": "2026-12-05",
+  "source": "Vom Nutzer freigegebene Zeichentrickvorlagen und Video-Vorlagen im Repository",
+  "rules": {
+    "use_only_listed_files": true,
+    "never_redesign_face": true,
+    "never_redesign_body": true,
+    "never_redesign_clothing": true,
+    "never_mix_older_designs": true,
+    "no_generated_dialogue": true,
+    "no_burned_in_subtitles": true,
+    "realistic_version_separate": true,
+    "ask_if_reference_missing": true
+  },
+  "files": [
+    {
+      "path": "assets/ralle/reference/ralle-front.png",
+      "bytes": 129456,
+      "sha256": "1436d397b737a5e6414d79cb3b4263950adfe3e2976e09c327263f2dcea071a4"
+    },
+    {
+      "path": "assets/ralle/reference/ralle-model-sheet.png",
+      "bytes": 316686,
+      "sha256": "833312fddd569e0c771037378399dd4914bb6160d3557814477a90cec0c7951f"
+    },
+    {
+      "path": "assets/ralle/reference/ralle-turnaround.png",
+      "bytes": 118159,
+      "sha256": "82f02202cb210dbcb2b15718924c9f3a769c1e3a09f52d8f384ed89b6d10d1f6"
+    },
+    {
+      "path": "assets/ralle/expressions/ralle-expressions.png",
+      "bytes": 227005,
+      "sha256": "5aa81309e701a6a1984334469b7e38015a5c8e7ae4a06ac1245ddcf72a38fca0"
+    },
+    {
+      "path": "assets/ralle/poses/ralle-poses.png",
+      "bytes": 236501,
+      "sha256": "e8f7c89107b2bb6507570e1025203f9381b9cca0f6611193e17240de949ef108"
+    },
+    {
+      "path": "assets/ralle/mouth-shapes/ralle-visemes.png",
+      "bytes": 129010,
+      "sha256": "96e3769046b84f3a52e5cc172497b0f460839250e77e3bf0d53675f27c3248b6"
+    },
+    {
+      "path": "assets/intro/intro-9x16-v7.mp4",
+      "bytes": 1390329,
+      "sha256": "22474320eb8e9e595d7d0c2819ff4f594f0118a9fc150d3d321cc6c063b2a910"
+    },
+    {
+      "path": "assets/intro/outro-9x16-v7.mp4",
+      "bytes": 1033499,
+      "sha256": "df4af69425013bcd58cc9f2a185f8a0f8b9ba351b445e3ff475f340e65a84069"
+    },
+    {
+      "path": "assets/intro/intro-16x9-v7.mp4",
+      "bytes": 1450047,
+      "sha256": "5fa88888abd9eeadfe4dc4f306070c48fccd02e4409af1b9f3d0c127169258cd"
+    },
+    {
+      "path": "assets/intro/outro-16x9-v7.mp4",
+      "bytes": 803665,
+      "sha256": "57960366ae119cb48c77f1e1af4c3751090176a3e35483cb10aabfa53378e6f4"
+    },
+    {
+      "path": "assets/ralle/backgrounds/night-skyline.png",
+      "bytes": 23394,
+      "sha256": "8c9e20c6b024615ead6876cf4ddd2dd9ce0fb732f31dc307aa1da838c08433bb"
+    }
+  ]
+}

@@ -167,7 +167,22 @@
       <div class="note">Erwartet: 1080 × 1920, 24 fps, H.264 + AAC. Das Ergebnis erscheint unten und unter „Folgen“.</div>
       <div class="actions"><button class="primary" id="test-button" type="button">Layer-Test starten</button></div>
     </div>
-    <div class="card"><h2>Was der Test nicht ist</h2><p class="hint">Kein fertiger Sketch und keine Lipsync-Demo. Die Stimme ist ein Formant-Testsignal, damit die Tonspur nachweisbar ist. Echte Folgen brauchen eine von dir aufgenommene Stimme und ein geprüftes Drehbuch.</p></div>
+    <div class="card">
+      <h2>Lippensynchronisation</h2>
+      <p class="hint">15-Sekunden-Test mit der freigegebenen Zeichenversion, den offiziellen Mundformen und einer lokalen deutschen Piper-Stimme. Der Text ist vorhanden, nicht neu erfunden. Keine eingebrannten Untertitel.</p>
+      <div class="actions"><button class="primary" id="lipsync-button" type="button">Lipsync-Test starten</button></div>
+    </div>
+    <div class="card">
+      <h2>Drei Stimmproben</h2>
+      <p class="hint">Dieselben freigegebenen Zeilen, lokal erzeugt. Bitte anhören und eine Richtung wählen; die Auswahl wird noch nicht automatisch gesperrt.</p>
+      <p><strong>1 · Warm &amp; rau</strong></p>
+      <audio controls preload="metadata" src="/media/voice-samples/sample-1-warm.mp3"></audio>
+      <p><strong>2 · Trocken &amp; schnoddrig</strong></p>
+      <audio controls preload="metadata" src="/media/voice-samples/sample-2-schnoddrig.mp3"></audio>
+      <p><strong>3 · Hell &amp; frech</strong></p>
+      <audio controls preload="metadata" src="/media/voice-samples/sample-3-frech.mp3"></audio>
+    </div>
+    <div class="card"><h2>Was der Test nicht ist</h2><p class="hint">Kein fertiger Sketch. Die Stimme ist eine lokale Teststimme, keine endgültige Besetzung. Echte Folgen brauchen eine freigegebene Stimme und ein geprüftes Drehbuch.</p></div>
   </section>
 </main>
 
@@ -286,6 +301,15 @@ $('#test-button').addEventListener('click', async () => {
     showTab('test');
   } catch (e) { toast(e.message); }
   finally { b.disabled = false; b.textContent = 'Layer-Test starten'; }
+});
+$('#lipsync-button').addEventListener('click', async () => {
+  const b = $('#lipsync-button'); b.disabled = true; b.textContent = 'Lipsync-Test startet…';
+  try {
+    const res = await api('/api/test-lipsync', {method:'POST'});
+    watchJob(res.job);
+    showTab('test');
+  } catch (e) { toast(e.message); }
+  finally { b.disabled = false; b.textContent = 'Lipsync-Test starten'; }
 });
 refreshHealth(); refreshProjects();
 </script>

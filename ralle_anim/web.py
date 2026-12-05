@@ -33,6 +33,7 @@ from .project import (
     Project,
     Shot,
     default_layer_project,
+    default_lipsync_project,
     default_test_project,
     load_project,
 )
@@ -505,6 +506,14 @@ class StudioHandler(BaseHTTPRequestHandler):
                 duration = float(query.get("duration", ["6"])[0])
                 duration = max(4.0, min(20.0, duration))
                 project = default_layer_project("layer-import-test", duration=duration)
+                job = _start_job(project.id)
+                self._json({"id": project.id, "job": job}, 201)
+                return
+            if path == "/api/test-lipsync":
+                voice = ROOT / "productions" / "voice-samples" / "sample-1-warm.mp3"
+                timeline = ROOT / "productions" / "voice-samples" / "timeline" / "lipsync.json"
+                project = default_lipsync_project("ralle-lipsync-test", voice_path=voice,
+                                                  timeline_path=timeline, duration=15.0)
                 job = _start_job(project.id)
                 self._json({"id": project.id, "job": job}, 201)
                 return

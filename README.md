@@ -1,6 +1,6 @@
 # Wildwechsel FM
 
-Produktionssoftware für deutschsprachige GTA-Kurzvideos mit Ralle, dem Waschbären. Ziel: Gameplay, Moderation, Untertitel und MP4-Export verbinden.
+Produktionssoftware für die deutschsprachige Zeichentrickserie **Wildwechsel FM** mit Ralle, dem Waschbären. Ziel: Figuren, Mimik, Gestik, deutsche Stimmen, Szenen und MP4-Export lokal verbinden.
 
 Status: Entwicklung. Keine automatische Veröffentlichung ohne geprüfte Inhalte und Nutzungsrechte.
 
@@ -52,6 +52,23 @@ verwendet die gesperrte Ralle-Referenz, kein Couch-Set und keinen Dialog.
 Keine eingebrannten Untertitel. Details: `docs/layer-rig.md`, Fortschritt:
 `docs/studio-progress.md`.
 
+## Lippensynchronisation und deutsche Stimmen
+
+Der aktuelle Techniktest verbindet die freigegebene Zeichenversion mit neun
+Mundformen und einer lokal erzeugten deutschen Piper-Stimme:
+
+- Video: `output/ralle-lipsync-test.mp4` (15,000 s)
+- Mit Intro/Abspann: `output/ralle-lipsync-test-branded.mp4` (20,312 s)
+- Kontaktabzug: `output/ralle-lipsync-test-contact.jpg`
+- Drei Stimmproben: `productions/voice-samples/sample-{1,2,3}-*.mp3`
+- Doku: `docs/lipsync.md`, `docs/voice-samples.md`
+
+In der mobilen Oberfläche: **Techniktest → Lipsync-Test starten** sowie die
+drei Hörproben. Offene Vokale werden als Mundebene überlagert; geschlossene
+Formen bleiben beim gezeichneten Kopfausdruck. Das ist eine dokumentierte
+Grenze, keine vollständige 3D-Animation. Die realistische Ralle-Version ist
+weiterhin nicht freigegeben.
+
 Die Oberfläche veröffentlicht nichts. Bilder, Stimmen und Musik nur mit
 geprüften Rechten hochladen.
 
@@ -87,4 +104,4 @@ In GitHub unter Actions den Workflow **Wildwechsel FM - Folge produzieren** öff
 
 Die Stimme wird mit Piper und dem deutschen Modell Thorsten High ohne kostenpflichtige Sprach-API erzeugt. [Modellkarte](https://huggingface.co/rhasspy/piper-voices/blob/v1.0.0/de/de_DE/thorsten/high/MODEL_CARD).
 
-Das Repository ist öffentlich. Keine privaten Daten, Zugangsdaten oder Aufnahmen ohne Veröffentlichungsrechte hochladen. Der Workflow veröffentlicht nichts auf TikTok. Ein transparentes Overlay ersetzt keine echte 3D-Integration oder Lippensynchronisation.
+Das Repository ist öffentlich. Keine privaten Daten, Zugangsdaten oder Aufnahmen ohne Veröffentlichungsrechte hochladen. Der Workflow veröffentlicht nichts auf TikTok. Die Lippensynchronisation ist als lokaler 2D-Test vorhanden; eine echte 3D-Integration ist weiterhin nicht enthalten.

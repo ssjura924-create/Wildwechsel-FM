@@ -1,7 +1,20 @@
 # Wildwechsel FM – Studio-Fortschritt
 
-Stand: Layer-Import- und Animationstest im Branch
+Stand: Lippensynchronisation und lokale Stimmproben im Branch
 `feature/ralle-character-library`.
+
+## Update: Lipsync und deutsche Stimmproben
+
+- 15-Sekunden-Lipsync-Test mit der freigegebenen Zeichenversion, neun
+  Mundformen und einer lokalen Piper-Stimme gerendert.
+- Ergebnis: `output/ralle-lipsync-test.mp4` (15,000 s) und
+  `output/ralle-lipsync-test-branded.mp4` (20,312 s mit Intro/Abspann).
+- Drei lokale Stimmrichtungen als MP3: warm, schnoddrig, frech.
+- Mobile Oberfläche: eigener Lipsync-Test-Button und drei Hörproben.
+- Tests für Mundformen, Kopf-Anker, Vokal-Overlay und den
+  Zeichnungs-Freigabeschlüssel.
+- Offen: geschlossene Viseme, Koartikulation, Kiefer-Ebene und eine echte
+  Besetzung. Details: `docs/lipsync.md`, `docs/voice-samples.md`.
 
 ## Aktueller Stand: Layer-Rig statt Couch-Set
 
@@ -70,10 +83,12 @@ Zeichnungen verwendet.
 - Close-up mit Referenz-Oberkörper, damit der Kopf nicht schwebt.
 - Kontaktschatten aus der Alpha-Maske der Zeichnung.
 
-Die Lippenbewegung ist noch nicht in den Renderer eingebaut. Die
-Visem-Daten und das deutsche Lipsync-Werkzeug sind vorhanden, aber die
-Mundformen müssen erst exakt auf die ausgeschnittenen Köpfe ausgerichtet
-werden. Das ist eine offene Aufgabe, keine behauptete Funktion.
+Die Lippenbewegung ist inzwischen im Renderer: Offene Vokale (`a`, `e`,
+`i`, `o`, `u`) werden als freigegebene Mundebene auf den Kopf gelegt.
+Geschlossene Formen (`rest`, `m`, `f`, `l`) bleiben beim gezeichneten
+Kopfausdruck, weil eine kleine Overlay-Linie den Originalmund nicht sauber
+abdecken würde. Die Köpfe werden über das gedruckte WF-Abzeichen auf einen
+gemeinsamen Anker ausgerichtet. Details und Grenzen: `docs/lipsync.md`.
 
 ### 3. Szenen aus dem Drehbuch
 
@@ -230,12 +245,12 @@ Artefakt hochgeladen. Es werden dabei keine API-Schlüssel benötigt.
 
 ## Offene Aufgaben
 
-1. **Lipsync verbinden**: `VISEME`-Cues und Mundebenen sind im Renderer
-   vorhanden. Für eigene Köpfe fehlen noch exakte Mundanker in `rig.json`;
-   der aktuelle Test nutzt Pose-Keyframes statt Lippensynchronisation.
-2. **Deutsche Stimme lokal**: Piper-Modell `de_DE-thorsten` einbinden,
-   Modelldatei nicht ins Repository legen. Ohne Modell bleibt der Import
-   von aufgenommenen Stimmen der Standard.
+1. **Lipsync verfeinern**: Offene Vokale funktionieren; geschlossene Viseme
+   (`m`, `f`, `l`) brauchen noch eine saubere Abdeckung des Originalmunds.
+   Für eigene Köpfe können Mundanker in `rig.json` überschrieben werden.
+2. **Deutsche Stimme lokal**: Piper-Modell `de_DE-thorsten` ist eingebunden,
+   die Modelldatei bleibt außerhalb des Repositorys. Die drei Proben sind
+   Klangrichtungen, noch keine endgültige Besetzung.
 3. **Untertitel**: bewusst keine eingebrannten Untertitel im MP4. Falls
    später barrierefreie Fassungen nötig sind, werden SRT-Dateien separat
    angeboten und nicht ins Bild gerendert.

@@ -10,6 +10,10 @@ output/*
 !output/wildwechsel-ralle-test-15s.mp4
 !output/wildwechsel-ralle-couch-15s.mp4
 !output/captions.srt
+!output/ralle-lipsync-test.mp4
+!output/ralle-lipsync-test-branded.mp4
+!output/ralle-lipsync-test.jpg
+!output/ralle-lipsync-test-contact.jpg
 
 # Local studio productions (large, machine-specific; UI/API keeps them)
 productions/*
@@ -21,3 +25,13 @@ productions/layer-import-test/*
 !productions/layer-import-test/thumbnail.jpg
 output/000-techniktest/
 output/web-jobs/
+
+# Local voice samples: keep small previews and metadata, not raw model/WAVs
+!productions/voice-samples/
+productions/voice-samples/*
+!productions/voice-samples/*.mp3
+!productions/voice-samples/samples.json
+!productions/voice-samples/README.md
+!productions/voice-samples/timeline/
+productions/voice-samples/timeline/*
+!productions/voice-samples/timeline/lipsync.json

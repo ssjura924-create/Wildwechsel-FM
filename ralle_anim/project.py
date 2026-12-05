@@ -270,7 +270,7 @@ def default_test_project(project_id: str = "import-test", duration: float = 15.0
     # Remove the printed sheet header from the background; keep the artwork.
     image.crop((0, 78, image.width, image.height)).save(background)
 
-    from .sheets import export_derived_assets
+    from .sheets import export_derived_assets, export_mouth_assets
     derived = export_derived_assets(base / "derived")
     poses = {key.split(":", 1)[1]: path for key, path in derived.items() if key.startswith("pose:")}
     expressions = {key.split(":", 1)[1]: path for key, path in derived.items() if key.startswith("head:")}
@@ -333,7 +333,7 @@ def default_layer_project(project_id: str = "layer-import-test", duration: float
     subtitles. The background is an existing library drawing, not a generated
     geometric scene.
     """
-    from .sheets import export_derived_assets
+    from .sheets import export_derived_assets, export_mouth_assets
     from .testassets import make_test_audio
 
     ensure_dirs()
@@ -367,9 +367,12 @@ def default_layer_project(project_id: str = "layer-import-test", duration: float
             if name in {"neutral", "happy", "surprised", "thinking"}:
                 Image.open(path).convert("RGBA").save(rig_dir / f"head-{name}.png")
 
+    export_mouth_assets(rig_dir)
     (rig_dir / "rig.json").write_text(
         json.dumps({
             "canvas": list(source.size),
+            "mouth_anchor": [0.56, 0.75],
+            "mouth_width": 0.25,
             "layers": {"base": {"file": "base.png", "z": 0}},
         }, ensure_ascii=False, indent=2),
         encoding="utf-8",
@@ -425,3 +428,78 @@ def default_layer_project(project_id: str = "layer-import-test", duration: float
     project.validate()
     project.save()
     return project
+
+def default_lipsync_project(project_id: str = "ralle-lipsync-test",
+                            voice_path: str | Path | None = None,
+                            timeline_path: str | Path | None = None,
+                            duration: float = 15.0) -> Project:
+    """Build a calm lip-sync test from approved drawings and a timed voice.
+
+    ``timeline_path`` must be the JSON produced by ``tools/lipsync_de.py``.
+    The text itself is not stored or generated here; only the existing voice
+    file and its viseme timing are used.
+    """
+    from .config import ROOT
+    project = default_layer_project(project_id, duration=duration)
+    from PIL import Image
+    backdrop = ASSETS / "backgrounds" / "night-skyline.png"
+    if backdrop.is_file():
+        target = project.base / "layers" / "background.png"
+        image = Image.open(backdrop).convert("RGBA")
+        image = image.crop((0, 78, image.width, image.height))
+        image.save(target)
+        project.background = target
+    if voice_path is None:
+        voice_path = ROOT / "productions" / "voice-samples" / "sample-1-warm.mp3"
+    if timeline_path is None:
+        timeline_path = project.base / "audio" / "lipsync.json"
+    voice_path = Path(voice_path)
+    timeline_path = Path(timeline_path)
+    if not voice_path.is_file():
+        raise ProjectError(f"Voice sample missing: {voice_path}")
+    if not timeline_path.is_file():
+        raise ProjectError(f"Lipsync timeline missing: {timeline_path}")
+    data = json.loads(timeline_path.read_text(encoding="utf-8"))
+    project.voice = voice_path
+    project.music = None
+    # The local mix applies a gentle compressor; compensate so the voice
+    # stays clearly audible on phone speakers without clipping.
+    project.voice_gain = 3.0
+    project.music_gain = 0.0
+    project.mouth_cues = [
+        MouthCue(float(row["start"]), str(row["viseme"]).lower(), 0.10)
+        for row in data.get("visemes", [])
+    ]
+    project.title = "Ralle – Lippensynchronisation (freigegebene Zeichenversion)"
+    project.notes = (
+        "Lokaler Lipsync-Test mit freigegebenen Ralle-Zeichnungen, "
+        "bestehendem Text und Piper-Stimme. Keine Untertitel im Bild."
+    )
+    d = float(duration)
+    project.shots = [
+        Shot(0.0, d * 0.20, "wide", 1.02, 1.07, (0.50, 0.54), 0.0, 0.0, 0.08),
+        Shot(d * 0.20, d * 0.47, "medium", 1.14, 1.20, (0.50, 0.48), -0.7, 2.0, 0.10),
+        Shot(d * 0.47, d * 0.87, "close", 1.48, 1.58, (0.50, 0.39), 0.8, 4.0, 0.12),
+        Shot(d * 0.87, d, "medium", 1.18, 1.10, (0.50, 0.48), -0.4, 1.0, 0.08),
+    ]
+    project.gestures = [
+        Gesture(0.0, "idle", 0.0),
+        Gesture(d * 0.10, "wave", 0.50),
+        Gesture(d * 0.38, "point", 0.50),
+        Gesture(d * 0.72, "thumbs-up", 0.45),
+        Gesture(d * 0.90, "idle", 0.40),
+    ]
+    project.expression_cues = [
+        Expression(0.0, "neutral", 0.0),
+        Expression(d * 0.22, "happy", 0.45),
+        Expression(d * 0.48, "surprised", 0.40),
+        Expression(d * 0.62, "happy", 0.45),
+        Expression(d * 0.86, "neutral", 0.40),
+    ]
+    project.direction = (
+        "Ruhige Kamera, weiche Push-ins, natürliche Mimik, keine Untertitel."
+    )
+    project.validate()
+    project.save()
+    return project
+
