@@ -1,0 +1,229 @@
+# Wildwechsel FM – Studio-Fortschritt
+
+Stand: technischer Test der lokalen Produktionspipeline.
+
+## Ziel und Grenzen
+
+Wildwechsel FM soll auf einem normalen Rechner ohne kostenpflichtige APIs,
+ohne Cloud-Abo und ohne zusätzliche Dienste produzieren. Die aktuelle
+Pipeline läuft lokal mit Python, Pillow, NumPy und FFmpeg. Das iPhone dient
+nur als Browser-Oberfläche; die eigentliche Arbeit bleibt auf dem Rechner.
+
+Nicht enthalten: automatische Veröffentlichung, kostenpflichtige
+Sprachsynthese, kostenpflichtige Musik und fremde Charaktere. Jede Produktion
+muss vor einer Veröffentlichung inhaltlich und rechtlich geprüft werden.
+
+## Was jetzt funktioniert
+
+### 1. Figuren aus Referenzzeichnungen
+
+`ralle_anim/sheets.py` zerlegt die vorhandenen Zeichenbögen in einzelne
+Posen und Kopf-Ausdrücke. Der Papierhintergrund wird von den Rändern aus
+entfernt; Gesicht und weiße Schuhe bleiben erhalten. Die abgeleiteten
+Dateien liegen unter `productions/<id>/derived/`.
+
+Wichtig: Es wird keine generische Figur erzeugt. Die gesperrte
+Ralle-Referenz `assets/ralle/reference/ralle-front.png` bleibt die
+verbindliche Quelle. Eigene Figuren werden nur aus hochgeladenen
+Zeichnungen verwendet.
+
+### 2. Bewegung, Mimik und Gestik
+
+`ralle_anim/renderer.py` animiert die extrahierten Ebenen:
+
+- Mesh-Warp für ruhiges Atmen, Gewichtsverlagerung und Kamera-Perspektive.
+- Harte Schnitte zwischen Posen (`wave`, `point`, `idle`, `cheer`).
+- Weiche Überblendung zwischen Kopf-Ausdrücken.
+- Kamerafahrt mit Zoom, Neigung, leichter Handkamera und Filmkorn.
+- Close-up mit Referenz-Oberkörper, damit der Kopf nicht schwebt.
+- Kontaktschatten aus der Alpha-Maske der Zeichnung.
+
+Die Lippenbewegung ist noch nicht in den Renderer eingebaut. Die
+Visem-Daten und das deutsche Lipsync-Werkzeug sind vorhanden, aber die
+Mundformen müssen erst exakt auf die ausgeschnittenen Köpfe ausgerichtet
+werden. Das ist eine offene Aufgabe, keine behauptete Funktion.
+
+### 3. Szenen aus dem Drehbuch
+
+`ralle_anim/web.py` liest ein einfaches Regieformat:
+
+```text
+SHOT 0-4 wide
+SHOT 4-8 medium
+SHOT 8-12 close
+GESTURE 4 wave
+EXPRESSION 9 surprised
+SHOT 12-15 wide
+```
+
+Ohne Regieanweisung werden vier Standardshots aus der Länge berechnet.
+Posen und Ausdrücke, die nicht als Bild vorliegen, werden nicht erfunden;
+sie fallen auf `idle` beziehungsweise die Referenz zurück.
+
+### 4. Ton
+
+`ralle_anim/studio.py` mischt Stimme und Musik mit FFmpeg:
+
+- Hochpass, Tiefpass und Kompressor für die Stimme.
+- Musik leiser unter der Stimme.
+- Fade-in der Musik und Loudness-Normalisierung.
+- 48 kHz, Stereo, AAC im fertigen MP4.
+
+Für den Techniktest erzeugt `ralle_anim/testassets.py` ein synthetisches
+Sprachsignal und eine einfache Musikspur. Das ist ausdrücklich kein Dialog
+und keine echte deutsche Stimme.
+
+### 5. Intro und Abspann
+
+Die vorhandenen Clips unter `assets/intro/` werden automatisch an den
+Anfang und das Ende gehängt. Das Ergebnis heißt `final-branded.mp4`. Die
+Clips werden auf das Zielformat skaliert und auf 24 fps gebracht. Ohne
+vorhandene Intro-/Outro-Dateien wird nur `final.mp4` erzeugt.
+
+### 6. Export und Bibliothek
+
+`produce()` erzeugt:
+
+- `productions/<id>/final.mp4` – Hauptfilm, H.264/AAC, `+faststart`.
+- `productions/<id>/final-branded.mp4` – mit Intro und Abspann.
+- `productions/<id>/thumbnail.jpg` – Vorschaubild.
+- `productions/<id>/production.json` – technische Metadaten.
+
+Jede Folge bleibt als Projektordner mit `project.json`, Ebenen und Audio
+erhalten. Die Oberfläche listet alte Folgen und verlinkt MP4 und Vorschau.
+Eine echte fortlaufende Handlungsdatenbank ist noch offen; aktuell werden
+Folgennummer und Notizen im Projekt gespeichert.
+
+### 7. Mobile Oberfläche
+
+`python3 -m ralle_anim.web --host 0.0.0.0 --port 12000`
+
+Die Oberfläche ist für das iPhone gebaut:
+
+- Neue Folge anlegen, Länge und Format wählen.
+- Hintergrund, Charakterzeichnung, Posen, Mimik, Stimme und Musik hochladen.
+- Drehbuch/Regie als Text eingeben.
+- Vorschaubild rendern.
+- Produktion starten und Fortschritt verfolgen.
+- Fertige MP4s ansehen oder herunterladen.
+
+Die Oberfläche veröffentlicht nichts. Sie speichert nur lokal.
+
+## Technischer Test
+
+Getestet wurde ein 15-Sekunden-Test mit:
+
+- gesperrter Ralle-Referenz,
+- extrahierten Posen und Kopf-Ausdrücken,
+- Hintergrund `assets/ralle/backgrounds/night-skyline.png`,
+- synthetischem Testton und Testmusik,
+- vier Kameraeinstellungen.
+
+Ergebnis nach erfolgreichem Lauf (gemessen mit `ffprobe` und `ffmpeg`):
+
+```text
+Datei:      productions/technik-test-15s/final.mp4
+Auflösung:  1080 × 1920
+Bildrate:   24 fps
+Video:      H.264, yuv420p
+Audio:      AAC, 48 kHz, Stereo
+Dauer:      15,000 s
+Größe:      25,9 MB (13,8 Mbit/s)
+Loudness:   -16,6 LUFS, 6,1 LU
+Decode:     ffmpeg -f null - ohne Fehler
+Branded:    20,333 s mit Intro und Abspann
+```
+
+Die Parallelverarbeitung mit vier Kernen hat 360 Bilder in rund 206 s
+gerendert und kodiert. Zusätzlich entsteht `final-branded.mp4` mit dem
+vorhandenen 9:16-Intro und Abspann. Der Test ist dialogfrei. Er belegt
+Extraktion, Mesh-Animation, Kamera, Tonmischung, Schnitt und MP4-Export,
+nicht die Qualität einer fertigen Folge.
+
+Die Sichtprüfung des Kontaktabzugs zeigt: ganzer Körper sichtbar, Schuhe
+nicht abgeschnitten, Wave- und Point-Geste funktionieren, Close-up mit
+Oberkörper und wechselnden Kopf-Ausdrücken. Verbleibende Schönheitsfehler:
+eine helle Papierkante am linken Kopf-/Schulterrand und eine horizontale
+Stadtlinie im Close-up-Hintergrund. Beides ist dokumentiert, nicht
+versteckt.
+
+Wiederholen:
+
+```bash
+python3 -m ralle_anim.web --host 0.0.0.0 --port 12000
+# im Browser: Techniktest -> Techniktest starten
+```
+
+Oder direkt:
+
+```bash
+python3 - <<'PY'
+from ralle_anim.project import default_test_project
+from ralle_anim.studio import produce
+p = default_test_project("technik-test-15s", duration=15)
+print(produce(p))
+PY
+```
+
+Prüfung:
+
+```bash
+ffprobe -v error -show_entries format=duration,size:stream=codec_type,codec_name,width,height,r_frame_rate -of json \
+  productions/technik-test-15s/final.mp4
+ffmpeg -v error -i productions/technik-test-15s/final.mp4 -f null -
+```
+
+## Freie und offene Werkzeuge
+
+| Zweck | Werkzeug | Lizenz/Hinweis |
+| --- | --- | --- |
+| Bildverarbeitung | Pillow | MIT-CMU, lokal |
+| Numerik | NumPy | BSD, lokal |
+| Schnitt/Export | FFmpeg | LGPL/GPL je nach Build, lokal |
+| Schrift | DejaVu Sans | freie Lizenz |
+| Oberfläche | Python-Standardbibliothek | PSF |
+| Stimme (geplant) | Piper + de_DE-thorsten | MIT, lokal, Modell separat laden |
+| Lipsync (vorhanden) | `tools/lipsync_de.py` | eigenes Werkzeug im Repo |
+
+Es werden keine kostenpflichtigen APIs aufgerufen. Die vorhandenen
+Ralle-Zeichnungen und Intro-/Outro-Clips stammen aus diesem Repository.
+Vor einer Veröffentlichung sind Rechte an Stimme, Musik und weiteren
+Uploads zu prüfen.
+
+Der frühere Workflow `Ralle Animation Test` rief einen kostenpflichtigen
+Video-Dienst auf. Er wurde durch einen rein lokalen GitHub-Actions-Test
+ersetzt: Pillow, NumPy und FFmpeg werden installiert, die Unit-Tests
+laufen, anschließend wird ein 4-Sekunden-MP4 gerendert und als Artefakt
+hochgeladen. Es werden dabei keine API-Schlüssel benötigt.
+
+## Offene Aufgaben
+
+1. **Lipsync verbinden**: Mundformen aus `assets/ralle/mouth-shapes/` auf
+   die extrahierten Köpfe ausrichten und aus einem Visem-Zeitplan im
+   Renderer einblenden. Dafür fehlen noch Ankerpunkte pro Kopf.
+2. **Deutsche Stimme lokal**: Piper-Modell `de_DE-thorsten` einbinden,
+   Modelldatei nicht ins Repository legen. Ohne Modell bleibt der Import
+   von aufgenommenen Stimmen der Standard.
+3. **Untertitel**: SRT aus dem Drehbuch erzeugen oder hochladen und mit
+   FFmpeg einbrennen. Noch nicht im MP4-Export enthalten.
+4. **Soundeffekte**: Katalog mit freien Sounds, Lautstärke pro Cue und
+   zeitliche Steuerung.
+5. **Fortlaufende Handlung**: Figuren-, Folgen- und Kontinuitätsdatenbank
+   statt nur Notizen im Projekt.
+6. **Mehrere Charaktere und Szenen**: aktuell eine Figur pro Projekt.
+7. **Sicherheit der mobilen Oberfläche**: Zugangsschutz, Upload-Limits und
+   Aufräumen alter Uploads. Die aktuelle Oberfläche ist für ein privates
+   lokales Netz gedacht.
+8. **Performance**: Der Renderer nutzt jetzt mehrere Kerne. Weitere
+   Optimierung: zwischengespeicherte Skalierungen und vorberechnete
+   Hintergründe pro Kamera.
+9. **Horizontale Fassung**: 16:9 ist vorgesehen, aber der Bildaufbau ist
+   noch auf 9:16 optimiert.
+10. **Rechteprüfung**: Vor Veröffentlichung muss ein Mensch Bilder, Stimme,
+    Musik und Inhalte freigeben.
+
+## Git
+
+Die Änderungen liegen bewusst nicht auf `main`. Der Arbeitsbranch ist
+`feature/ralle-studio-pipeline`. Vor dem Zusammenführen sind Tests,
+Rechteprüfung und eine Sichtprüfung der 15-Sekunden-Fassung nötig.

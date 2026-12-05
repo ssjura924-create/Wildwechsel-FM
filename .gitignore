@@ -10,3 +10,8 @@ output/*
 !output/wildwechsel-ralle-test-15s.mp4
 !output/wildwechsel-ralle-couch-15s.mp4
 !output/captions.srt
+
+# Local studio productions (large, machine-specific; UI/API keeps them)
+productions/
+output/000-techniktest/
+output/web-jobs/

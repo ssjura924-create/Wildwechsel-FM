@@ -7,6 +7,15 @@ Repository memory for *Wildwechsel FM*.
 German-language GTA short videos with Ralle the raccoon. Python + ffmpeg +
 Piper. Public repository. No paid APIs.
 
+## Local studio (ralle_anim)
+
+- UI: `python3 -m ralle_anim.web --host 0.0.0.0 --port 12000`
+- Technical test: `productions/technik-test-15s/` (`final.mp4`, `final-branded.mp4`)
+- Progress/open tasks: `docs/studio-progress.md`
+- Tests: `python3 -m unittest discover -s tests -v`
+- Rendering is CPU-only; `studio.render_video` uses up to 4 processes.
+- Never add a generic raccoon. Imported characters use the user's own drawings.
+
 ## Commands
 
 ```bash
