@@ -96,3 +96,9 @@ gesture poses from `04`, and episodic continuity storage.
 - Tests: `python3 -m unittest discover -s tests -v` (25 tests, one slow MP4
   export skipped by default).
 - Do not commit `productions/*/frames/` or `models/`.
+
+## Git state
+
+`feature/ralle-character-library` is pushed to origin. Do not merge into
+`main` without client approval. The final MP4 deliverables are kept out of Git
+because of size; see `docs/studio-progress.md`.
