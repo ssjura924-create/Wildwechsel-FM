@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 """Prepare a narrated short from approved footage, a script and optional Ralle overlay."""
 import argparse
-import os
+import json
 import subprocess as sp
 import sys
 import tempfile
 import textwrap
 import wave
 from pathlib import Path
+
+CANONICAL_RALLE = Path(__file__).resolve().parent / 'assets' / 'ralle' / 'reference' / 'ralle-front.png'
+RALLE_SPEC = Path(__file__).resolve().parent / 'assets' / 'ralle' / 'character.json'
 
 def execute(*args, **kwargs):
     sp.run([str(x) for x in args], check=True, **kwargs)
@@ -34,6 +37,14 @@ def main():
     lines = [x.strip() for x in a.script.read_text(encoding='utf-8').splitlines() if x.strip()]
     if not lines or sum(map(len,lines)) > 1300 or any(len(x)>180 for x in lines):
         p.error('Write short caption-length lines, max 1300 characters total.')
+    if a.ralle is not None and not a.ralle.is_file():
+        p.error(f'Ralle asset not found: {a.ralle}')
+    if not a.preview and a.ralle is None:
+        if not CANONICAL_RALLE.is_file() or not RALLE_SPEC.is_file():
+            p.error('Canonical Ralle library is missing. Run python3 tools/validate_ralle.py and check assets/ralle/reference/ralle-front.png.')
+        if json.loads(RALLE_SPEC.read_text(encoding='utf-8')).get('status') != 'locked':
+            p.error('Canonical Ralle library is not locked; refusing to render.')
+        a.ralle = CANONICAL_RALLE
     if not a.preview and (not a.gameplay or not a.gameplay.is_file()):
         p.error('Real episode requires approved gameplay footage.')
     if not a.preview and (not a.ralle or not a.ralle.is_file()):
@@ -70,7 +81,7 @@ def main():
         if a.preview:
             gameplay = d/'preview.mp4'
             execute('ffmpeg','-v','error','-y','-f','lavfi','-i','color=c=0x182536:s=1280x720:r=30',
-              '-vf',"drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='WILDWECHSEL FM':fontsize=65:fontcolor=white:x=(w-tw)/2:y=(h-th)/2-50,drawtext=text='STIMMEN- UND UNTERTITELTEST':fontsize=30:fontcolor=white:x=(w-tw)/2:y=(h-th)/2+50",
+              '-vf',"drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='WILDWECHSEL FM':fontsize=65:fontcolor=white:x=(w-tw)/2:y=150,drawtext=text='STIMMEN- UND UNTERTITELTEST':fontsize=30:fontcolor=white:x=(w-tw)/2:y=230",
               '-t',str(total+.2),'-c:v','libx264','-pix_fmt','yuv420p',gameplay)
         if duration(gameplay) + .05 < total:
             p.error(f'Gameplay is too short: need {total:.1f} seconds. Provide a longer clip.')

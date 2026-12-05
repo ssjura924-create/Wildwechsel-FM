@@ -1,0 +1,162 @@
+{
+  "character": "ralle",
+  "version": "1.0.0",
+  "generator": "tools/ralle_library.py",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 1538,
+      "sha256": "5784fc01fd4ee8dc577987bcbb81bfc3ef1c97831d5d38b7ee804c988cc71cb6"
+    },
+    {
+      "path": "alter-egos/ralle-alter-egos.png",
+      "bytes": 259838,
+      "sha256": "a3341c95c78060cd113c0ff6df0da67f6900e045a765ec0b048ee5e218867da7"
+    },
+    {
+      "path": "alter-egos/ralle-alter-egos.svg",
+      "bytes": 65549,
+      "sha256": "4a1e89a756f449c0595f621d3f6af948c2978ad3e4d94eff16c1f9c4c246d038"
+    },
+    {
+      "path": "backgrounds/city-street.png",
+      "bytes": 24854,
+      "sha256": "ac42c187fdcaab9af924542c1c53a0125ac5b9a54fadc04e42c71e7084c75b0b"
+    },
+    {
+      "path": "backgrounds/city-street.svg",
+      "bytes": 6762,
+      "sha256": "e4c2f2b4876f66758a4d75510d288bfae0779ff9d0d42382e237dd42e504bd5d"
+    },
+    {
+      "path": "backgrounds/forest.png",
+      "bytes": 36173,
+      "sha256": "0e6f513262a79abdeb73d6c46cab534ca561a7d698f3fb8a7e8063bd82054690"
+    },
+    {
+      "path": "backgrounds/forest.svg",
+      "bytes": 2966,
+      "sha256": "41f2b56606e43286ab06d51da752b6a8e5321a29ee09f3e329ba328f90c5526c"
+    },
+    {
+      "path": "backgrounds/night-skyline.png",
+      "bytes": 23394,
+      "sha256": "8c9e20c6b024615ead6876cf4ddd2dd9ce0fb732f31dc307aa1da838c08433bb"
+    },
+    {
+      "path": "backgrounds/night-skyline.svg",
+      "bytes": 10149,
+      "sha256": "627d604be17c1e85033be02ea57d183819803d186f5eefea4e68e2aa197e301b"
+    },
+    {
+      "path": "backgrounds/radio-studio.png",
+      "bytes": 38734,
+      "sha256": "07fe2fe305648c80b3b64cc6d039ca27612f5b2e423fe7cbf9cab99b907fe02a"
+    },
+    {
+      "path": "backgrounds/radio-studio.svg",
+      "bytes": 5646,
+      "sha256": "6ea33bb8edd2daaca2e1966edaaf6987b7aec45bb418df2243fbbf0d3a9ba104"
+    },
+    {
+      "path": "backgrounds/retro-couch-room.png",
+      "bytes": 29415,
+      "sha256": "b3fbd8878d32f04a683427fc335d15994e2c750b93eac161aadd08f64939bfc4"
+    },
+    {
+      "path": "backgrounds/retro-couch-room.svg",
+      "bytes": 1331,
+      "sha256": "7057011561b8db81884253c0782cea5ffaf809c10ec90f57b0e2171c8e34680e"
+    },
+    {
+      "path": "character.json",
+      "bytes": 7221,
+      "sha256": "d9b50ba32ca3bce17e8a16979c9ec40ed63ee123d6d9e8ab6738497b0144a6f7"
+    },
+    {
+      "path": "expressions/ralle-expressions.png",
+      "bytes": 227005,
+      "sha256": "5aa81309e701a6a1984334469b7e38015a5c8e7ae4a06ac1245ddcf72a38fca0"
+    },
+    {
+      "path": "expressions/ralle-expressions.svg",
+      "bytes": 42591,
+      "sha256": "1c283810c3f1d9758494dded77a83302d78d1b2f2f5ae268ef0f5f34d133109f"
+    },
+    {
+      "path": "mouth-shapes/ralle-visemes.png",
+      "bytes": 129010,
+      "sha256": "96e3769046b84f3a52e5cc172497b0f460839250e77e3bf0d53675f27c3248b6"
+    },
+    {
+      "path": "mouth-shapes/ralle-visemes.svg",
+      "bytes": 12106,
+      "sha256": "051f86e3cea8854ac1f8b7b01157119a7b2975b14dd0ceb9e31001863dec984f"
+    },
+    {
+      "path": "outfits/ralle-outfits.png",
+      "bytes": 253023,
+      "sha256": "3a3d569d70ea1d67b1a914cdf81ca08a444522c857af12b5b2e654e3cfb9715d"
+    },
+    {
+      "path": "outfits/ralle-outfits.svg",
+      "bytes": 63996,
+      "sha256": "54fb07508a7ad387bd0ff291896461570558bf6bfa4ca34e9d1e3d719b640a23"
+    },
+    {
+      "path": "poses/ralle-poses.png",
+      "bytes": 236501,
+      "sha256": "e8f7c89107b2bb6507570e1025203f9381b9cca0f6611193e17240de949ef108"
+    },
+    {
+      "path": "poses/ralle-poses.svg",
+      "bytes": 89926,
+      "sha256": "045e23b96c7c56049c191f392e6c74c854877badec918cb439c6c81d0fbd5799"
+    },
+    {
+      "path": "prompts/ralle-prompts.md",
+      "bytes": 5155,
+      "sha256": "8d005007a97bc9de240e21405b9077aab70e5dcdd876c7bd57b97f1bbb80855e"
+    },
+    {
+      "path": "reference/ralle-front.png",
+      "bytes": 129456,
+      "sha256": "1436d397b737a5e6414d79cb3b4263950adfe3e2976e09c327263f2dcea071a4"
+    },
+    {
+      "path": "reference/ralle-front.svg",
+      "bytes": 10939,
+      "sha256": "ed28dae94b0b7e8339bb9dc7b9d32f93ebb4df19944ced80a365f765e3d5f8eb"
+    },
+    {
+      "path": "reference/ralle-model-sheet.png",
+      "bytes": 316686,
+      "sha256": "833312fddd569e0c771037378399dd4914bb6160d3557814477a90cec0c7951f"
+    },
+    {
+      "path": "reference/ralle-model-sheet.svg",
+      "bytes": 44834,
+      "sha256": "41de16ae79354c86da1f18dd8b0633d5633b5b654d7b6d359d8a6cb38648d779"
+    },
+    {
+      "path": "reference/ralle-palette.png",
+      "bytes": 84833,
+      "sha256": "ce76b1e8a814ec53e4036851427cb84e309ec2b2b454f7443af21e1b9fba5d12"
+    },
+    {
+      "path": "reference/ralle-palette.svg",
+      "bytes": 8691,
+      "sha256": "abee952a31e18582b75a11f1d34f0e76bc485fa63f242d7f96da1e4620a7b79f"
+    },
+    {
+      "path": "reference/ralle-turnaround.png",
+      "bytes": 118159,
+      "sha256": "82f02202cb210dbcb2b15718924c9f3a769c1e3a09f52d8f384ed89b6d10d1f6"
+    },
+    {
+      "path": "reference/ralle-turnaround.svg",
+      "bytes": 32856,
+      "sha256": "930fb9104b938617d102667759e4be2a9418272ab8c5226d3c7114c598e316f3"
+    }
+  ]
+}

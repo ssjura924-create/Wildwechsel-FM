@@ -1,0 +1,104 @@
+# AGENTS.md
+
+Repository memory for *Wildwechsel FM*.
+
+## Project
+
+German-language animated shorts with Ralle the raccoon. Python + Pillow +
+NumPy + ffmpeg + Piper. Public repository. No paid APIs and no cloud services.
+
+## Ralle rules (v2, binding)
+
+- Ralle is a **locked** character. The only binding source is
+  `assets/ralle/source/01_Cartoon_Original.jpg`; `02–06` and `10` are approved
+  auxiliary references. `07–09` are the realistic world and are **not**
+  approved for cartoon Ralle.
+- Never draw, redraw, restyle or substitute Ralle. The pipeline only crops and
+  moves the approved pixels.
+- Never reintroduce the old vector library. It is archived under
+  `archive/rejected-vector-ralle/` and must not be imported by active code.
+- Approval hashes: `assets/ralle/approval.json`; active hashes:
+  `assets/ralle/manifest.json`; spec: `assets/ralle/character.json`.
+- Details: `assets/ralle/README.md`, `README.md`.
+
+## Local studio (`ralle_anim`)
+
+- Layer rig: `ralle_anim/layers.py`; sheet cutting: `ralle_anim/sheets.py`.
+- Approved front pose: `assets/ralle/reference/ralle-front.png`.
+- Poses: `assets/ralle/poses/pose-*.png`.
+- UI: `python3 -m ralle_anim.web --host 0.0.0.0 --port 12000`
+- Control stills: `python3 tools/render_reference_stills.py`
+  -> `output/kontrolle/ralle-{idle,3q,side}.jpg`
+- 15 s technical test:
+  `productions/ralle-techniktest-v2/final.mp4`,
+  `final-branded.mp4`, `thumbnail.jpg`, `production.json`
+- Never use a replacement character. A layer project without `base.png` or
+  `body.png` must fail validation.
+- No burned subtitles and no generated dialogue in the layer test.
+
+## Commands
+
+```bash
+# Validate approval hashes and active raster files
+python3 tools/validate_ralle.py
+
+# Render three control stills from approved poses
+python3 tools/render_reference_stills.py
+
+# Build and export the v2 15 s technical test
+python3 - <<'PY'
+from ralle_anim.project import default_layer_project
+from ralle_anim.studio import produce
+print(produce(default_layer_project("ralle-techniktest-v2", duration=15)))
+PY
+
+# Tests
+python3 -m unittest tests.test_lipsync tests.test_layers -v
+
+# Legacy episode pipeline (still available, uses Piper/ffmpeg)
+python3 produce.py --script inputs/ralle-test-narration.txt \
+  --model models/voice.onnx --ralle assets/ralle/reference/ralle-front.png \
+  --preview --output output/wildwechsel.mp4
+```
+
+Dependencies: `ffmpeg`, `fonts-dejavu-core`, `piper-tts`, Python `Pillow` and
+`NumPy`. The voice model is downloaded into `models/` and is gitignored.
+`rsvg-convert` is only needed by archived vector tools, not by v2.
+
+## Pipeline
+
+`produce.py` -> Piper voice + SRT -> `render.py` -> ffmpeg.
+`ralle_anim/` -> approved raster layers -> camera/layer animation -> local mix
+-> MP4.
+`tools/lipsync_de.py` -> German viseme timeline.
+`Ralle Character Check` runs `tools/validate_ralle.py`, the control stills and
+the layer tests on library changes.
+
+## Open work
+
+See `README.md` section "Offene Aufgaben". Biggest gaps: client approval of the
+three control stills, a fixed German character voice, more complete full-body
+gesture poses from `04`, and episodic continuity storage.
+
+## Couch scene v3 (2026-12-05)
+
+- Active scene: `ralle_anim/couch_scene.py`.
+  - `python3 -m ralle_anim.couch_scene --still 8.0`
+  - `python3 -m ralle_anim.couch_scene --contact`
+  - `python3 -m ralle_anim.couch_scene --render --workers 4`
+  - Output: `output/wildwechsel-ralle-couch-episode-01-15s.mp4`
+- Motion prep: `ralle_anim/motion.py`; no new walk keyframes yet.
+- Real→cartoon technical test: `ralle_anim/world_transition.py`
+  (realistic plates 07–09 are still not approved for the series).
+- Voice samples: `productions/voice-samples-v2/`; local Piper CC0, no dialogue.
+- Alter-ego inventory: `tools/prepare_alter_egos.py`; only crops existing
+  panels, no new designs.
+- Tests: `python3 -m unittest discover -s tests -v` (25 tests, one slow MP4
+  export skipped by default).
+- Do not commit `productions/*/frames/` or `models/`.
+
+## Git state
+
+`feature/ralle-character-library` is pushed to origin. Do not merge into
+`main` without client approval. The final MP4 deliverables are kept out of Git
+because of size; see `docs/studio-progress.md`.

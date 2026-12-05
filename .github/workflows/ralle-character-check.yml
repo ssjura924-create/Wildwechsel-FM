@@ -1,0 +1,44 @@
+name: Ralle Character Check
+on:
+  push:
+    paths:
+      - 'assets/ralle/**'
+      - 'ralle_anim/**'
+      - 'tools/validate_ralle.py'
+      - 'tools/render_reference_stills.py'
+      - 'tools/lipsync_de.py'
+      - 'tests/**'
+      - 'AGENTS.md'
+      - '.github/workflows/ralle-character-check.yml'
+  pull_request:
+    paths:
+      - 'assets/ralle/**'
+      - 'ralle_anim/**'
+      - 'tools/validate_ralle.py'
+      - 'tools/render_reference_stills.py'
+      - 'tools/lipsync_de.py'
+      - 'tests/**'
+      - 'AGENTS.md'
+      - '.github/workflows/ralle-character-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install image dependencies
+        run: python3 -m pip install pillow numpy
+      - name: Validate approved hand-drawn library
+        run: python3 tools/validate_ralle.py
+      - name: Compile animation modules
+        run: python3 -m compileall -q ralle_anim tools/lipsync_de.py tools/render_reference_stills.py
+      - name: Smoke-test the approved poses
+        run: python3 tools/render_reference_stills.py
+      - name: Run asset and layer tests
+        run: python3 -m unittest tests.test_lipsync tests.test_layers -v

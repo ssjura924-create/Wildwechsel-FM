@@ -1,0 +1,65 @@
+{
+  "schema_version": "2.0.0",
+  "approved_at": "2026-12-05",
+  "cartoon_status": "approved",
+  "realistic_status": "not-approved",
+  "main_reference": "assets/ralle/source/01_Cartoon_Original.jpg",
+  "note": "Vom Auftraggeber am 2026-12-05 freigegeben. 01 ist verbindlich; 02-06 und 10 sind Hilfsreferenzen. 07-09 sind separat als realistische Welt gespeichert und nicht fuer Cartoon-Ralle freigegeben.",
+  "files": [
+    {
+      "path": "assets/ralle/source/01_Cartoon_Original.jpg",
+      "sha256": "6fe8e58930941f679d47abf0162aa322b7e53c923ca125b03a6e104a5c17d471",
+      "bytes": 187686
+    },
+    {
+      "path": "assets/ralle/source/02_Cartoon_Ansichten_Posen.jpg",
+      "sha256": "05cd8d16b57f69a4f66dcc5e2a67ca13a869dcdb15016caebafc38b249fa5d4b",
+      "bytes": 315360
+    },
+    {
+      "path": "assets/ralle/source/03_Cartoon_Mimik_Mundformen.jpg",
+      "sha256": "a63c27c100b1a13d9eb4715668bd754adc61957686fbca6628e7ec8c9fa73238",
+      "bytes": 312185
+    },
+    {
+      "path": "assets/ralle/source/04_Cartoon_Animation.jpg",
+      "sha256": "48cf5b224077157f00543febb7ebbbcd20c297610309ec558a113296cf74494e",
+      "bytes": 320333
+    },
+    {
+      "path": "assets/ralle/source/05_Cartoon_Alter_Egos.jpg",
+      "sha256": "e4628c19eae4d792dad66f4c871cfb628c79e5c5fb621ba310993fe469929004",
+      "bytes": 385746
+    },
+    {
+      "path": "assets/ralle/source/06_Cartoon_Couchszene.jpg",
+      "sha256": "a9cfd9ebc12e3e2f91e27975b3cc4eaa14c624c2a540f900a8dfee56ae669dee",
+      "bytes": 317203
+    },
+    {
+      "path": "assets/ralle/source/10_Referenztafel.jpg",
+      "sha256": "068aaabf90b5e7fa73594d855d59463305db347aa6dbae068ff43b2d2f3e82f0",
+      "bytes": 433218
+    },
+    {
+      "path": "assets/ralle/source/00_BITTE_ZUERST_LESEN.txt",
+      "sha256": "d9fa622c04a1444ef3e679660a33a0b4ce470c52beeb4ef4ee48cbea01ea27fc",
+      "bytes": 807
+    },
+    {
+      "path": "assets/ralle/realistic/07_Realistisch_Couch_Original.jpg",
+      "sha256": "590e64cd69904f69da5e1049d84d875c2269709a5ceed0ab030df69db9b21403",
+      "bytes": 105643
+    },
+    {
+      "path": "assets/ralle/realistic/08_Realistisch_Portrait.jpg",
+      "sha256": "21a9578db8929c041e49315e839b6fee014442b9d1183653d5101fe0954da67f",
+      "bytes": 134928
+    },
+    {
+      "path": "assets/ralle/realistic/09_Realistisch_Ansichten_Mimik.jpg",
+      "sha256": "2f8c3d0613afd23609a861341758ffc37f6d64caebd097fb65e14771a2aabf00",
+      "bytes": 216728
+    }
+  ]
+}
