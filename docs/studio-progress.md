@@ -258,7 +258,7 @@ Artefakt hochgeladen. Es werden dabei keine API-Schlüssel benötigt.
 ## Git
 
 Die Änderungen liegen bewusst nicht auf `main`. Der Arbeitsbranch ist
-`feature/ralle-character-library`, lokaler Commit `add0f8d`. Vor dem
+`feature/ralle-character-library`, lokaler Commit auf dem Branch. Vor dem
 Zusammenführen sind Tests, Rechteprüfung und eine Sichtprüfung des
 Layer-Import-Tests nötig. Der alte Couch-Test bleibt als technisches Archiv
 erhalten, wird aber nicht mehr weiterentwickelt.
