@@ -1,28 +1,21 @@
 # Ralle – lokale Lippensynchronisation
 
-Stand: funktionierender 15-Sekunden-Techniktest, Branch
-`feature/ralle-character-library`.
+Stand: Werkzeug vorhanden; finaler Test mit freigegebener Stimme offen.
+Branch: `feature/ralle-character-library`.
 
-## Ergebnis
+## Status
 
-Getestet mit der gesperrten Zeichenversion von Ralle, den offiziellen
-Mundformen aus `assets/ralle/mouth-shapes/ralle-visemes.jpg` und einer lokal
-erzeugten deutschen Piper-Stimme.
+Das Werkzeug ist vorhanden und getestet. Die frühere 15-Sekunden-Demo mit der
+abgelehnten Figur und dem alten Text wurde aus `output/` entfernt; sie liegt
+nur unter `/tmp/wildwechsel-old-output/` und ist **nicht** die aktuelle
+Ralle-Referenz.
 
-- Hauptfilm: `output/ralle-lipsync-test.mp4`
-- Fassung mit Intro und Abspann: `output/ralle-lipsync-test-branded.mp4`
-- Kontaktabzug: `output/ralle-lipsync-test-contact.jpg`
-- Vorschaubild: `output/ralle-lipsync-test.jpg`
-- Projekt (lokal, nicht im Git): `productions/ralle-lipsync-test/`
+Eine endgültige deutsche Ralle-Stimme ist noch nicht festgelegt. Deshalb wird
+keine neue Demo mit erfundenem Dialog veröffentlicht. Offen ist ein neuer
+15-Sekunden-Test mit einer vom Auftraggeber freigegebenen Stimme.
 
-Gemessen:
-
-```text
-Hauptfilm     1080 × 1920, 24 fps, H.264 + AAC, 15,000 s
-Branded       20,312 s
-Audio         48 kHz, Stereo, max. -3,0 dB
-Untertitel    keine eingebrannten Untertitel
-```
+Aktuell aktive Referenzen: `assets/ralle/reference/ralle-front.png`,
+`assets/ralle/poses/pose-*.png`, `assets/ralle/mouth-shapes/ralle-visemes.jpg`.
 
 ## Was tatsächlich passiert
 

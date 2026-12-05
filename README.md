@@ -85,6 +85,15 @@ Die Oberfläche ist für das iPhone nutzbar. Sie startet Produktionen lokal und
 veröffentlicht nichts automatisch. Eigene Bilder, Stimmen und Musik nur mit
 geprüften Rechten hochladen.
 
+## Lippensynchronisation
+
+`tools/lipsync_de.py` erzeugt aus einer vorhandenen deutschen Aufnahme eine
+Visem-Zeitliste; `ralle_anim/layers.py` überlagert die neun freigegebenen
+Mundformen. Die alte Lipsync-Demo mit der abgelehnten Figur und dem alten Text
+wurde aus `output/` entfernt und liegt nur unter `/tmp/wildwechsel-old-output/`.
+Eine endgültige Ralle-Stimme ist noch nicht festgelegt; deshalb gibt es
+bewusst keine neue Demo mit erfundenem Dialog. Details: `docs/lipsync.md`.
+
 ## Was bereits funktioniert
 
 - gleichbleibende Figur über freigegebene Referenz und Posen
