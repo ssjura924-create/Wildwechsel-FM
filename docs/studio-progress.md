@@ -225,14 +225,14 @@ Uploads zu prüfen.
 Der frühere Workflow `Ralle Animation Test` rief einen kostenpflichtigen
 Video-Dienst auf. Er wurde durch einen rein lokalen GitHub-Actions-Test
 ersetzt: Pillow, NumPy und FFmpeg werden installiert, die Unit-Tests
-laufen, anschließend wird ein 4-Sekunden-MP4 gerendert und als Artefakt
-hochgeladen. Es werden dabei keine API-Schlüssel benötigt.
+laufen, anschließend wird der 6-Sekunden-Layer-Test gerendert und als
+Artefakt hochgeladen. Es werden dabei keine API-Schlüssel benötigt.
 
 ## Offene Aufgaben
 
-1. **Lipsync verbinden**: Mundformen aus `assets/ralle/mouth-shapes/` auf
-   die extrahierten Köpfe ausrichten und aus einem Visem-Zeitplan im
-   Renderer einblenden. Dafür fehlen noch Ankerpunkte pro Kopf.
+1. **Lipsync verbinden**: `VISEME`-Cues und Mundebenen sind im Renderer
+   vorhanden. Für eigene Köpfe fehlen noch exakte Mundanker in `rig.json`;
+   der aktuelle Test nutzt Pose-Keyframes statt Lippensynchronisation.
 2. **Deutsche Stimme lokal**: Piper-Modell `de_DE-thorsten` einbinden,
    Modelldatei nicht ins Repository legen. Ohne Modell bleibt der Import
    von aufgenommenen Stimmen der Standard.
@@ -258,7 +258,12 @@ hochgeladen. Es werden dabei keine API-Schlüssel benötigt.
 ## Git
 
 Die Änderungen liegen bewusst nicht auf `main`. Der Arbeitsbranch ist
-`feature/ralle-character-library`. Vor dem Zusammenführen sind Tests,
-Rechteprüfung und eine Sichtprüfung des Layer-Import-Tests nötig. Der alte
-Couch-Test bleibt als technisches Archiv erhalten, wird aber nicht mehr
-weiterentwickelt.
+`feature/ralle-character-library`, lokaler Commit `add0f8d`. Vor dem
+Zusammenführen sind Tests, Rechteprüfung und eine Sichtprüfung des
+Layer-Import-Tests nötig. Der alte Couch-Test bleibt als technisches Archiv
+erhalten, wird aber nicht mehr weiterentwickelt.
+
+**Push-Status:** Der Branch ist lokal committed, aber noch nicht auf GitHub.
+Der Push scheiterte am abgelaufenen Credential-JWT (`aud:
+openhands:secret-lookup`, 401). Nach Erneuerung der Sitzung kann mit
+`git push origin feature/ralle-character-library` fortgesetzt werden.
