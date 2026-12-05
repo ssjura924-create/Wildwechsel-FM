@@ -465,3 +465,11 @@ Verwendet werden ausschließlich lokale Open-Source-Werkzeuge: Python,
 Pillow, NumPy, FFmpeg und Piper. Das Piper-Modell ist CC0. Es gibt keine
 kostenpflichtige API, kein Abonnement und keinen Cloud-Zwang. Musik und
 Soundeffekte der Couch-Szene werden lokal synthetisiert.
+
+### Nachtrag Git-Stand (2026-12-05)
+
+Der Branch `feature/ralle-character-library` ist mit Commit `def02da`
+(`Add Couch-Szene v3, Stimmen, Bewegungsgrundlage und Serienarchiv`) zu
+GitHub gepusht. `main` wurde nicht verändert, es wurde kein Pull Request
+angelegt und nichts veröffentlicht. Die MP4-Dateien bleiben wegen ihrer Größe
+außerhalb von Git und werden separat geliefert.
