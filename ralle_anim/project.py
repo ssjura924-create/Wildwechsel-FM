@@ -77,6 +77,17 @@ class Expression:
 
 
 @dataclass
+class MouthCue:
+    time: float
+    name: str
+    blend: float = 0.15
+
+    @classmethod
+    def from_dict(cls, row: dict[str, Any]) -> "MouthCue":
+        return cls(float(row.get("time", 0)), str(row.get("name", "rest")), float(row.get("blend", 0.15)))
+
+
+@dataclass
 class Project:
     id: str
     title: str
@@ -91,6 +102,9 @@ class Project:
     shots: list[Shot] = field(default_factory=list)
     gestures: list[Gesture] = field(default_factory=list)
     expression_cues: list[Expression] = field(default_factory=list)
+    mouth_cues: list[MouthCue] = field(default_factory=list)
+    layer_dir: Path | None = None
+    layer_meta: dict[str, Any] = field(default_factory=dict)
     voice: Path | None = None
     music: Path | None = None
     voice_gain: float = 1.0
@@ -112,7 +126,13 @@ class Project:
             raise ProjectError(f"Duration must be between 1 and {MAX_DURATION:.0f} seconds.")
         if self.background is None or not self.path(self.background).is_file():  # type: ignore[union-attr]
             raise ProjectError("A background image is required.")
-        if self.character_reference is None or not self.path(self.character_reference).is_file():  # type: ignore[union-attr]
+        if self.layer_dir is not None:
+            if not self.path(self.layer_dir).is_dir():  # type: ignore[union-attr]
+                raise ProjectError("Layer directory missing. No substitute will be used.")
+            from .layers import LayerRig
+            rig = LayerRig.load(self.path(self.layer_dir))
+            rig.base  # raises when no original body/base drawing exists
+        elif self.character_reference is None or not self.path(self.character_reference).is_file():  # type: ignore[union-attr]
             raise ProjectError("An original character drawing is required. No substitute will be used.")
         for shot in self.shots:
             if shot.end <= shot.start:
@@ -132,6 +152,10 @@ class Project:
                 "poses": {k: str(v) for k, v in self.poses.items()},
                 "expressions": {k: str(v) for k, v in self.expressions.items()},
             },
+            "layer_rig": {
+                "directory": str(self.layer_dir) if self.layer_dir else None,
+                "meta": self.layer_meta,
+            },
             "shots": [
                 {
                     "start": s.start, "end": s.end, "camera": s.camera,
@@ -143,6 +167,7 @@ class Project:
             ],
             "gestures": [{"time": g.time, "pose": g.pose, "blend": g.blend} for g in self.gestures],
             "expressions": [{"time": e.time, "name": e.name, "blend": e.blend} for e in self.expression_cues],
+            "visemes": [{"time": m.time, "name": m.name, "blend": m.blend} for m in self.mouth_cues],
             "audio": {
                 "voice": str(self.voice) if self.voice else None,
                 "music": str(self.music) if self.music else None,
@@ -183,6 +208,9 @@ def load_project(project_or_dir: str | Path) -> Project:
         shots=[Shot.from_dict(row) for row in data.get("shots", [])],
         gestures=[Gesture.from_dict(row) for row in data.get("gestures", [])],
         expression_cues=[Expression.from_dict(row) for row in data.get("expressions", [])],
+        mouth_cues=[MouthCue.from_dict(row) for row in data.get("visemes", [])],
+        layer_dir=Path(data["layer_rig"]["directory"]) if data.get("layer_rig", {}).get("directory") else None,
+        layer_meta=dict(data.get("layer_rig", {}).get("meta", {})),
         voice=Path(data["audio"]["voice"]) if data.get("audio", {}).get("voice") else None,
         music=Path(data["audio"]["music"]) if data.get("audio", {}).get("music") else None,
         voice_gain=float(data.get("audio", {}).get("voice_gain", 1.0)),
@@ -291,6 +319,108 @@ def default_test_project(project_id: str = "import-test", duration: float = 15.0
             "GESTURE 4 wave\nEXPRESSION 9 surprised\nSHOT 12-15 wide"
         ),
         notes="Technischer Import- und Animationstest. Kein Dialog, keine Untertitel.",
+    )
+    project.validate()
+    project.save()
+    return project
+
+
+def default_layer_project(project_id: str = "layer-import-test", duration: float = 6.0) -> Project:
+    """Build the small import test for the layer puppet renderer.
+
+    The test uses the locked Ralle reference and official pose drawings. It
+    never creates a substitute figure, never writes dialogue and never burns
+    subtitles. The background is an existing library drawing, not a generated
+    geometric scene.
+    """
+    from .sheets import export_derived_assets
+    from .testassets import make_test_audio
+
+    ensure_dirs()
+    base = PRODUCTIONS / project_id
+    rig_dir = base / "layers" / "rig"
+    audio_dir = base / "audio"
+    rig_dir.mkdir(parents=True, exist_ok=True)
+    audio_dir.mkdir(parents=True, exist_ok=True)
+
+    reference = ASSETS / "reference" / "ralle-front.png"
+    if not reference.is_file():
+        raise ProjectError("Original Ralle reference is missing; refusing to build a substitute.")
+    background_src = ASSETS / "backgrounds" / "radio-studio.png"
+    if not background_src.is_file():
+        raise ProjectError(f"Background missing: {background_src}")
+
+    from PIL import Image
+    source = Image.open(reference).convert("RGBA")
+    source.save(rig_dir / "base.png")
+    background = Image.open(background_src).convert("RGB")
+    background.crop((0, 78, background.width, background.height)).save(base / "layers" / "background.png")
+
+    derived = export_derived_assets(base / "derived")
+    for key, path in derived.items():
+        if key.startswith("pose:"):
+            name = key.split(":", 1)[1]
+            if name in {"idle", "wave", "point", "shrug", "cheer"}:
+                Image.open(path).convert("RGBA").save(rig_dir / f"pose-{name}.png")
+        elif key.startswith("head:"):
+            name = key.split(":", 1)[1]
+            if name in {"neutral", "happy", "surprised", "thinking"}:
+                Image.open(path).convert("RGBA").save(rig_dir / f"head-{name}.png")
+
+    (rig_dir / "rig.json").write_text(
+        json.dumps({
+            "canvas": list(source.size),
+            "layers": {"base": {"file": "base.png", "z": 0}},
+        }, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+
+    voice = audio_dir / "voice-testsignal.wav"
+    music = audio_dir / "music-test.wav"
+    make_test_audio(voice, music, duration=duration)
+    d = float(duration)
+    shots = [
+        Shot(0.0, d * 0.27, "wide", 1.02, 1.12, (0.50, 0.54), 0.0, 0.0, 0.18),
+        Shot(d * 0.27, d * 0.55, "medium", 1.18, 1.30, (0.50, 0.47), -1.0, 4.0, 0.22),
+        Shot(d * 0.55, d * 0.78, "close", 1.52, 1.66, (0.50, 0.39), 2.0, 7.0, 0.28),
+        Shot(d * 0.78, d, "wide", 1.24, 1.06, (0.50, 0.54), -1.5, -2.0, 0.16),
+    ]
+    project = Project(
+        id=project_id,
+        title="Ralle – Layer-Import-Test (ohne Dialog)",
+        base=base,
+        size=(1080, 1920),
+        fps=24,
+        duration=d,
+        background=base / "layers" / "background.png",
+        character_reference=reference,
+        shots=shots,
+        gestures=[
+            Gesture(0.0, "idle", 0.0),
+            Gesture(d * 0.27, "wave", 0.45),
+            Gesture(d * 0.55, "point", 0.45),
+            Gesture(d * 0.78, "idle", 0.35),
+        ],
+        expression_cues=[
+            Expression(d * 0.55, "surprised", 0.35),
+            Expression(d * 0.66, "happy", 0.35),
+        ],
+        layer_dir=rig_dir,
+        layer_meta={"source": "locked-ralle-reference", "mode": "layer-rig"},
+        voice=voice,
+        music=music,
+        voice_gain=1.0,
+        music_gain=0.25,
+        direction=(
+            f"SHOT 0-{d * 0.27:.1f} wide\n"
+            f"SHOT {d * 0.27:.1f}-{d * 0.55:.1f} medium\n"
+            f"GESTURE {d * 0.27:.1f} wave\n"
+            f"SHOT {d * 0.55:.1f}-{d * 0.78:.1f} close\n"
+            f"EXPRESSION {d * 0.55:.1f} surprised\n"
+            f"GESTURE {d * 0.55:.1f} point\n"
+            f"SHOT {d * 0.78:.1f}-{d:.1f} wide"
+        ),
+        notes="Layer-Import- und Animationstest. Kein Couch-Set, kein Dialog, keine Untertitel.",
     )
     project.validate()
     project.save()

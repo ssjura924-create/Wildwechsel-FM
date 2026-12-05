@@ -24,44 +24,45 @@ Vorrang. Der Workflow **Ralle Character Check** prüft Spec, Pflichtdateien und
 Manifest-Hashes bei Änderungen.
 
 
-## Lokales Ralle Studio (neu)
+## Lokales Ralle Studio
 
-Die neue, eigenständige Produktionspipeline liegt in `ralle_anim/`. Sie
-importiert Referenzzeichnungen, baut Szenen aus einem einfachen Drehbuch,
-animiert Posen und Mimik, mischt Stimme und Musik und exportiert MP4 für
-TikTok und YouTube. Alles läuft lokal; es gibt keine kostenpflichtigen APIs.
+Die eigenständige Produktionspipeline liegt in `ralle_anim/`. Sie importiert
+Originalzeichnungen und transparente PNG-Ebenen, animiert sie organisch,
+mischt eigene Stimme und Musik und exportiert MP4 für TikTok und YouTube.
+Alles läuft lokal; es gibt keine kostenpflichtigen APIs.
 
 ```bash
-# Mobile Oberfläche starten (Port 12000)
+python3 -m pip install -r requirements.txt
 python3 -m ralle_anim.web --host 0.0.0.0 --port 12000
 
-# 15-Sekunden-Techniktest direkt erzeugen
+# 6-Sekunden-Layer-Import-Test direkt erzeugen
 python3 - <<'PY'
-from ralle_anim.project import default_test_project
+from ralle_anim.project import default_layer_project
 from ralle_anim.studio import produce
-print(produce(default_test_project("technik-test-15s", duration=15)))
+print(produce(default_layer_project("layer-import-test", duration=6)))
 PY
 
 # Tests
 python3 -m unittest discover -s tests -v
 ```
 
-Ergebnis: `productions/technik-test-15s/final.mp4` (1080 × 1920, 24 fps,
-H.264/AAC) und `final-branded.mp4` mit Intro und Abspann. Fortschritt und
-offene Aufgaben: `docs/studio-progress.md`.
+Ergebnis: `productions/layer-import-test/final.mp4` (1080 × 1920, 24 fps,
+H.264/AAC, 6 s) und `final-branded.mp4` mit Intro und Abspann. Der Test
+verwendet die gesperrte Ralle-Referenz, kein Couch-Set und keinen Dialog.
+Keine eingebrannten Untertitel. Details: `docs/layer-rig.md`, Fortschritt:
+`docs/studio-progress.md`.
 
 Die Oberfläche veröffentlicht nichts. Bilder, Stimmen und Musik nur mit
 geprüften Rechten hochladen.
 
 ## 2D-Rig und Animation
 
-- `tools/ralle_rig.py` – wiederverwendbares 2D-Rig mit Kopf, Armen (IK),
-  Beinen, Schwanz, Augen, Blinzeln und kontinuierlichem Mund.
-- `tools/lipsync_de.py` – automatische deutsche Lippensynchronisation aus
-  Piper-Audio und einer Graphem-zu-Visem-Zuordnung.
-- `tools/scene_couch.py` – 15-Sekunden-Szene: Ralle auf der Couch, TV,
-  Gesten, Gesichtsausdrücke und Untertitel.
-- Ergebnis: `output/wildwechsel-ralle-couch-15s.mp4` (1920x1080, 24 fps).
+- `ralle_anim/layers.py` – Raster-Layer-Rig für eigene Zeichnungen und
+  transparente PNG-Ebenen; organische Bewegung und filmische Kamera.
+- `tools/ralle_rig.py` – älteres Vektor-Rig; bleibt als technisches Archiv.
+- `tools/lipsync_de.py` – deutsches Visem-Werkzeug für eigene Aufnahmen.
+- `tools/scene_couch.py` – ältere Couch-Szene; künstlerisch abgelehnt und
+  nicht mehr weiterentwickelt. Ergebnis bleibt als Archiv erhalten.
 
 ```
 python3 tools/scene_couch.py --frame 4.5   # Vorschau

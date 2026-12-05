@@ -1,6 +1,38 @@
 # Wildwechsel FM – Studio-Fortschritt
 
-Stand: technischer Test der lokalen Produktionspipeline.
+Stand: Layer-Import- und Animationstest im Branch
+`feature/ralle-character-library`.
+
+## Aktueller Stand: Layer-Rig statt Couch-Set
+
+Das künstlerisch abgelehnte Couchvideo wird nicht weiter ausgebaut. Die
+technische Basis bleibt erhalten. Neu ist ein Raster-Layer-Rig in
+`ralle_anim/layers.py`:
+
+- Import einer vollständigen Originalzeichnung (`base.png`) plus
+  Pose-Keyframes oder getrennter transparenter Ebenen (`body.png`,
+  `head.png`, `arm-left.png`, `arm-right.png`, `tail.png`, `eyes-*.png`,
+  `mouth-*.png`).
+- Organische Bewegung über Mesh-Warp, Atmen, Kopfneigung, Arm- und
+  Schwanzdrehung, Blinzeln und weiche Keyframe-Überblendung.
+- Filmische Kamera: `wide`, `medium`, `close`, `low`, `high`, `dutch`,
+  `push-in`, `truck-left`, `truck-right`.
+- Mimik über vorhandene Kopf-Keyframes; im Close-up wird der originale
+  Oberkörper aus der Zeichnung mit dem offiziellen Kopf-Ausdruck kombiniert.
+- Kein Ersatzcharakter: fehlt die Originalreferenz oder `base.png`, bricht
+  der Import ab.
+- Kein automatisch erfundener Dialog. Stimme und Musik kommen als Datei.
+- Keine eingebrannten Untertitel. Das MP4 enthält nur Bild und Ton.
+- Importdetails und `rig.json`: `docs/layer-rig.md`.
+
+Kleiner Test: `productions/layer-import-test/` mit 6 Sekunden, originaler
+Ralle-Referenz, Radio-Studio-Hintergrund, vier Kameraeinstellungen und
+synthetischem Testton. Ergebnis: `final.mp4` (1080 × 1920, 24 fps, H.264/AAC,
+6,000 s) und `final-branded.mp4` (11,333 s mit Intro/Abspann). Beide wurden
+mit `ffmpeg -f null -` fehlerfrei dekodiert. Der Test ist dialogfrei und
+enthält keine eingebrannten Untertitel.
+
+
 
 ## Ziel und Grenzen
 
@@ -204,8 +236,9 @@ hochgeladen. Es werden dabei keine API-Schlüssel benötigt.
 2. **Deutsche Stimme lokal**: Piper-Modell `de_DE-thorsten` einbinden,
    Modelldatei nicht ins Repository legen. Ohne Modell bleibt der Import
    von aufgenommenen Stimmen der Standard.
-3. **Untertitel**: SRT aus dem Drehbuch erzeugen oder hochladen und mit
-   FFmpeg einbrennen. Noch nicht im MP4-Export enthalten.
+3. **Untertitel**: bewusst keine eingebrannten Untertitel im MP4. Falls
+   später barrierefreie Fassungen nötig sind, werden SRT-Dateien separat
+   angeboten und nicht ins Bild gerendert.
 4. **Soundeffekte**: Katalog mit freien Sounds, Lautstärke pro Cue und
    zeitliche Steuerung.
 5. **Fortlaufende Handlung**: Figuren-, Folgen- und Kontinuitätsdatenbank
@@ -225,5 +258,7 @@ hochgeladen. Es werden dabei keine API-Schlüssel benötigt.
 ## Git
 
 Die Änderungen liegen bewusst nicht auf `main`. Der Arbeitsbranch ist
-`feature/ralle-studio-pipeline`. Vor dem Zusammenführen sind Tests,
-Rechteprüfung und eine Sichtprüfung der 15-Sekunden-Fassung nötig.
+`feature/ralle-character-library`. Vor dem Zusammenführen sind Tests,
+Rechteprüfung und eine Sichtprüfung des Layer-Import-Tests nötig. Der alte
+Couch-Test bleibt als technisches Archiv erhalten, wird aber nicht mehr
+weiterentwickelt.

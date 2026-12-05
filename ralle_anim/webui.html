@@ -124,7 +124,7 @@
   <section class="panel on" id="panel-neu">
     <form class="card" id="create-form">
       <h2>Neue Produktion</h2>
-      <p class="hint">Pflicht: ein Hintergrundbild und eine Charakterzeichnung. Alles andere ist optional. Lade zusätzliche Pose- oder Kopf-Ebenen als transparente PNGs hoch, damit Ralle gestikuliert und den Ausdruck wechselt.</p>
+      <p class="hint">Pflicht: ein detailliertes Hintergrundbild und eine Charakterzeichnung. Lade optional ein transparentes Layer-Rig hoch (base/body, head, Arme, Schwanz, Augen, Mund) oder Pose-/Mimik-Keyframes. Das Studio bewegt nur deine Originalzeichnungen; es zeichnet keine Ersatzfigur und erfindet keinen Dialog.</p>
       <div class="grid two">
         <div><label for="title">Titel</label><input id="title" name="title" type="text" value="Ralle auf Sendung" maxlength="80" required></div>
         <div><label for="duration">Länge (Sekunden)</label>
@@ -137,13 +137,15 @@
       </div>
       <div style="margin-top:12px"><label for="background">Hintergrundbild (JPG/PNG/WebP)</label><input id="background" name="background" type="file" accept="image/*" required></div>
       <div style="margin-top:10px"><label for="reference">Charakterzeichnung (transparentes PNG empfohlen)</label><input id="reference" name="reference" type="file" accept="image/png,image/webp,image/jpeg" required></div>
-      <div style="margin-top:10px"><label for="poses">Pose-Ebenen (mehrere, Namen wie pose-wave.png)</label><input id="poses" name="poses" type="file" accept="image/png,image/webp" multiple></div>
-      <div style="margin-top:10px"><label for="expressions">Kopf-/Mimik-Ebenen (Namen wie head-happy.png)</label><input id="expressions" name="expressions" type="file" accept="image/png,image/webp" multiple></div>
+      <div style="margin-top:10px"><label for="rig">Layer-Rig (mehrere transparente PNGs: base.png, body.png, head.png, arm-left.png, arm-right.png, tail.png, eyes-open.png, eyes-closed.png, mouth-rest.png)</label><input id="rig" name="rig" type="file" accept="image/png,image/webp" multiple></div>
+      <div style="margin-top:10px"><label for="rigmeta">Rig-Metadaten (optional, rig.json mit Pivots und Z-Reihenfolge)</label><input id="rigmeta" name="rigmeta" type="file" accept="application/json,.json"></div>
+      <div style="margin-top:10px"><label for="poses">Pose-Keyframes (mehrere, Namen wie pose-wave.png)</label><input id="poses" name="poses" type="file" accept="image/png,image/webp" multiple></div>
+      <div style="margin-top:10px"><label for="expressions">Kopf-/Mimik-Keyframes (Namen wie head-happy.png)</label><input id="expressions" name="expressions" type="file" accept="image/png,image/webp" multiple></div>
       <div class="row" style="margin-top:10px">
         <div><label for="voice">Stimme (WAV/M4A/MP3)</label><input id="voice" name="voice" type="file" accept="audio/*"></div>
         <div><label for="music">Musik (WAV/M4A/MP3)</label><input id="music" name="music" type="file" accept="audio/*"></div>
       </div>
-      <div style="margin-top:10px"><label for="direction">Drehbuch / Regie (optional)</label><textarea id="direction" name="direction" placeholder="SHOT 0-4 wide&#10;GESTURE 4 wave&#10;EXPRESSION 8 surprised&#10;SHOT 8-12 close"></textarea></div>
+      <div style="margin-top:10px"><label for="direction">Drehbuch / Regie (optional)</label><textarea id="direction" name="direction" placeholder="SHOT 0-2 wide&#10;SHOT 2-4 low&#10;GESTURE 2 wave&#10;SHOT 4-6 close&#10;EXPRESSION 4 surprised&#10;VISEME 4.2 A&#10;VISEME 4.5 M"></textarea></div>
       <label class="check"><input id="testsound" name="testsound" type="checkbox" value="1"> Testton und Testmusik erzeugen, wenn keine Audiodatei vorliegt</label>
       <div class="note">Keine automatische Veröffentlichung. Lade nur Bilder, Stimmen und Musik hoch, deren Rechte du besitzt. Der Export bleibt lokal.</div>
       <div class="actions">
@@ -160,12 +162,12 @@
 
   <section class="panel" id="panel-test">
     <div class="card">
-      <h2>15-Sekunden-Techniktest</h2>
-      <p class="hint">Der Test importiert die gesperrte Ralle-Referenz, die Pose- und Mimikbibliothek, einen Hintergrund und einen synthetischen, dialogfreien Testton. Er prüft Extraktion, Mesh-Animation, Kamera, Tonmischung und MP4-Export. Kein Dialog, keine Untertitel, keine Veröffentlichung.</p>
+      <h2>Layer-Import-Test</h2>
+      <p class="hint">Der Test importiert die originale Ralle-Referenz als Zeichnung, die offiziellen Pose-Keyframes, einen vorhandenen Hintergrund und einen synthetischen, dialogfreien Testton. Er prüft den Layer-Import, organische Bewegung, filmische Kamera, Tonmischung und MP4-Export. Kein Couch-Set, kein Dialog, keine eingebrannten Untertitel, keine Veröffentlichung.</p>
       <div class="note">Erwartet: 1080 × 1920, 24 fps, H.264 + AAC. Das Ergebnis erscheint unten und unter „Folgen“.</div>
-      <div class="actions"><button class="primary" id="test-button" type="button">Techniktest starten</button></div>
+      <div class="actions"><button class="primary" id="test-button" type="button">Layer-Test starten</button></div>
     </div>
-    <div class="card"><h2>Was der Test nicht ist</h2><p class="hint">Kein fertiger Sketch und keine Lipsync-Demo. Die Stimme ist ein Formant-Testsignal, damit die Tonspur nachweisbar ist. Echte Folgen brauchen eine aufgenommene Stimme und ein geprüftes Drehbuch.</p></div>
+    <div class="card"><h2>Was der Test nicht ist</h2><p class="hint">Kein fertiger Sketch und keine Lipsync-Demo. Die Stimme ist ein Formant-Testsignal, damit die Tonspur nachweisbar ist. Echte Folgen brauchen eine von dir aufgenommene Stimme und ein geprüftes Drehbuch.</p></div>
   </section>
 </main>
 
@@ -279,11 +281,11 @@ $('#create-form').addEventListener('submit', async (ev) => {
 $('#test-button').addEventListener('click', async () => {
   const b = $('#test-button'); b.disabled = true; b.textContent = 'Test wird gebaut…';
   try {
-    const res = await api('/api/test?duration=15', {method:'POST'});
+    const res = await api('/api/test-layer?duration=6', {method:'POST'});
     watchJob(res.job);
     showTab('test');
   } catch (e) { toast(e.message); }
-  finally { b.disabled = false; b.textContent = 'Techniktest starten'; }
+  finally { b.disabled = false; b.textContent = 'Layer-Test starten'; }
 });
 refreshHealth(); refreshProjects();
 </script>

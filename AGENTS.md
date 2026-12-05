@@ -9,8 +9,17 @@ Piper. Public repository. No paid APIs.
 
 ## Local studio (ralle_anim)
 
+- Layer import: `ralle_anim/layers.py`; canonical PNG names and `rig.json`
+  are documented in `docs/layer-rig.md`.
+- Import test: `python3 tools/produce_layer_test.py --seconds 6`
+  -> `productions/layer-import-test/final.mp4`.
+- Never use a replacement character. A layer project without `base.png` or
+  `body.png` must fail validation.
+- No burned subtitles and no generated dialogue in this pipeline.
+
 - UI: `python3 -m ralle_anim.web --host 0.0.0.0 --port 12000`
-- Technical test: `productions/technik-test-15s/` (`final.mp4`, `final-branded.mp4`)
+- Layer test: `productions/layer-import-test/` (`final.mp4`, `final-branded.mp4`)
+- Legacy technical test: `productions/technik-test-15s/` (archive)
 - Progress/open tasks: `docs/studio-progress.md`
 - Tests: `python3 -m unittest discover -s tests -v`
 - Rendering is CPU-only; `studio.render_video` uses up to 4 processes.
@@ -30,7 +39,7 @@ python3 produce.py --script inputs/ralle-test-narration.txt \
   --model models/voice.onnx --ralle assets/ralle/reference/ralle-front.png \
   --preview --output output/wildwechsel.mp4
 
-# Render the 15-second couch scene (rig + lip-sync + TV)
+# Legacy: render the 15-second couch scene (archive, not the current style)
 python3 tools/scene_couch.py
 
 # Preview one scene frame at T seconds

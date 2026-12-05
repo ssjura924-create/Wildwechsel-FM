@@ -12,6 +12,12 @@ output/*
 !output/captions.srt
 
 # Local studio productions (large, machine-specific; UI/API keeps them)
-productions/
+productions/*
+!productions/layer-import-test/
+productions/layer-import-test/*
+!productions/layer-import-test/final.mp4
+!productions/layer-import-test/final-branded.mp4
+!productions/layer-import-test/contact-layer-test.jpg
+!productions/layer-import-test/thumbnail.jpg
 output/000-techniktest/
 output/web-jobs/

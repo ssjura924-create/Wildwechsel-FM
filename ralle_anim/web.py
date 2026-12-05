@@ -29,8 +29,10 @@ from .errors import ProjectError, RalleStudioError
 from .project import (
     Expression,
     Gesture,
+    MouthCue,
     Project,
     Shot,
+    default_layer_project,
     default_test_project,
     load_project,
 )
@@ -45,11 +47,17 @@ ACTIVE_LOCK = threading.Lock()
 ACTIVE_JOB: str | None = None
 
 CAMERA_PRESETS = {
-    "wide": (1.00, 1.08, (0.50, 0.55)),
-    "medium": (1.20, 1.30, (0.50, 0.48)),
-    "close": (1.62, 1.76, (0.50, 0.30)),
-    "closeup": (1.62, 1.76, (0.50, 0.30)),
-    "face": (1.62, 1.76, (0.50, 0.30)),
+    "wide": (1.00, 1.08, (0.50, 0.55), 0.0, 0.0),
+    "medium": (1.20, 1.30, (0.50, 0.48), -1.5, 4.0),
+    "close": (1.52, 1.66, (0.50, 0.39), 2.0, 7.0),
+    "closeup": (1.52, 1.66, (0.50, 0.39), 2.0, 7.0),
+    "face": (1.52, 1.66, (0.50, 0.39), 2.0, 7.0),
+    "low": (1.08, 1.20, (0.50, 0.62), 0.0, 9.0),
+    "high": (1.08, 1.20, (0.50, 0.40), 0.0, -9.0),
+    "dutch": (1.12, 1.24, (0.50, 0.50), 6.0, 3.0),
+    "push-in": (1.00, 1.34, (0.50, 0.50), 0.0, 2.0),
+    "truck-left": (1.12, 1.18, (0.42, 0.52), -1.0, 2.0),
+    "truck-right": (1.12, 1.18, (0.58, 0.52), 1.0, 2.0),
 }
 
 
@@ -161,8 +169,8 @@ def _parse_direction(text: str, duration: float) -> tuple[list[Shot], list[Gestu
             except ValueError:
                 continue
             camera = parts[2].lower()
-            z0, z1, center = CAMERA_PRESETS.get(camera, CAMERA_PRESETS["wide"])
-            shots.append(Shot(start, end, camera, z0, z1, center, 0.0, 4.0 if camera in {"medium", "close"} else 0.0, 0.2))
+            z0, z1, center, angle, perspective = CAMERA_PRESETS.get(camera, CAMERA_PRESETS["wide"])
+            shots.append(Shot(start, end, camera, z0, z1, center, angle, perspective, 0.2))
         elif key == "GESTURE" and len(parts) >= 3:
             try:
                 gestures.append(Gesture(float(parts[1]), parts[2].lower(), 0.4))
@@ -177,6 +185,21 @@ def _parse_direction(text: str, duration: float) -> tuple[list[Shot], list[Gestu
         shots = _default_shots(duration)
     shots = [s for s in shots if 0 <= s.start < s.end <= duration + 0.01]
     return shots, gestures, expressions
+
+
+def _parse_visemes(text: str, duration: float) -> list[MouthCue]:
+    cues: list[MouthCue] = []
+    for raw in text.splitlines():
+        parts = raw.strip().split()
+        if len(parts) >= 3 and parts[0].upper() in {"VISEME", "MUND"}:
+            try:
+                time = float(parts[1])
+                name = parts[2].lower()
+            except ValueError:
+                continue
+            if 0 <= time <= duration:
+                cues.append(MouthCue(time, name))
+    return cues
 
 
 def _project_list() -> list[dict]:
@@ -257,14 +280,36 @@ def create_project(fields: dict[str, str], files: dict[str, list[Upload]], produ
     background = _image_upload(files["background"][0], layers / "background", alpha=False)
     reference = _image_upload(files["reference"][0], layers / "reference", alpha=True)
 
+    rig_dir = layers / "rig"
+    layer_dir: Path | None = None
+    if files.get("rig"):
+        rig_dir.mkdir(parents=True, exist_ok=True)
+        for upload in files["rig"]:
+            if Path(upload.filename).suffix.lower() not in {".png", ".webp"}:
+                raise ProjectError("Rig-Ebenen müssen transparente PNG- oder WebP-Dateien sein.")
+            stem = _slug(Path(upload.filename).stem)
+            _image_upload(upload, rig_dir / stem, alpha=True)
+        meta_upload = (files.get("rigmeta") or [None])[0]
+        if meta_upload is not None:
+            try:
+                meta = json.loads(meta_upload.data.decode("utf-8"))
+            except Exception as exc:
+                raise ProjectError("rig.json ist keine gültige JSON-Datei.") from exc
+            (rig_dir / "rig.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
+        if not (rig_dir / "base.png").is_file() and not (rig_dir / "body.png").is_file():
+            # The approved reference is the safe fallback, never a new figure.
+            Image.open(reference).convert("RGBA").save(rig_dir / "base.png")
+        layer_dir = rig_dir
+
+    pose_dir = rig_dir if layer_dir else layers
     poses: dict[str, Path] = {}
     for upload in files.get("poses", []):
         name = _name_from_file(upload, "pose")
-        poses[name] = _image_upload(upload, layers / f"pose-{name}", alpha=True)
+        poses[name] = _image_upload(upload, pose_dir / f"pose-{name}", alpha=True)
     expressions: dict[str, Path] = {}
     for upload in files.get("expressions", []):
         name = _name_from_file(upload, "head")
-        expressions[name] = _image_upload(upload, layers / f"head-{name}", alpha=True)
+        expressions[name] = _image_upload(upload, pose_dir / f"head-{name}", alpha=True)
     if "idle" not in poses:
         poses["idle"] = reference
 
@@ -281,10 +326,12 @@ def create_project(fields: dict[str, str], files: dict[str, list[Upload]], produ
 
     direction = fields.get("direction", "")[:4000]
     shots, gestures, expression_cues = _parse_direction(direction, duration)
-    # Never direct a pose that was not imported. The original drawing is the
-    # idle fallback, but other gestures require a real drawing.
-    gestures = [g if g.pose in poses else Gesture(g.time, "idle", g.blend) for g in gestures]
-    expression_cues = [e for e in expression_cues if e.name in expressions]
+    mouth_cues = _parse_visemes(direction, duration)
+    # Never invent a pose. In layer mode the rig itself decides whether a
+    # named pose exists and falls back to its approved idle drawing.
+    if layer_dir is None:
+        gestures = [g if g.pose in poses else Gesture(g.time, "idle", g.blend) for g in gestures]
+        expression_cues = [e for e in expression_cues if e.name in expressions]
     if not gestures:
         gestures = [Gesture(0.0, "idle", 0.0)]
     elif gestures[0].time > 0:
@@ -309,6 +356,9 @@ def create_project(fields: dict[str, str], files: dict[str, list[Upload]], produ
         shots=shots,
         gestures=gestures,
         expression_cues=expression_cues,
+        mouth_cues=mouth_cues,
+        layer_dir=layer_dir,
+        layer_meta={"source": "imported-layers"} if layer_dir else {},
         voice=voice,
         music=music,
         voice_gain=1.0,
@@ -450,6 +500,13 @@ class StudioHandler(BaseHTTPRequestHandler):
                 fields, files = _parse_multipart(self)
                 result = create_project(fields, files, produce_now=fields.get("produce") == "1")
                 self._json(result, 201)
+                return
+            if path == "/api/test-layer":
+                duration = float(query.get("duration", ["6"])[0])
+                duration = max(4.0, min(20.0, duration))
+                project = default_layer_project("layer-import-test", duration=duration)
+                job = _start_job(project.id)
+                self._json({"id": project.id, "job": job}, 201)
                 return
             if path == "/api/test":
                 duration = float(query.get("duration", ["15"])[0])

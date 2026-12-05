@@ -2,15 +2,14 @@
 from __future__ import annotations
 
 import math
-import random
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 
-import numpy as np
 from PIL import Image, ImageEnhance, ImageFilter
 
 from .errors import ProjectError
+from .look import atmosphere
 from .project import Project, Shot, load_project
 from .warp import camera_transform, cover, mesh_warp
 
@@ -190,29 +189,6 @@ def _character_frame(project: Project, t: float, world: tuple[int, int],
     return layer
 
 
-def _atmosphere(image: Image.Image, t: float, seed: int) -> Image.Image:
-    arr = np.asarray(image.convert("RGB")).astype(np.float32)
-    h, w = arr.shape[:2]
-    # Warm highlights, cool shadows, slightly lifted blacks: late-80s film.
-    arr = arr * np.array([1.035, 0.995, 0.945], dtype=np.float32)
-    arr = np.clip(arr * 0.96 + 9.0, 0, 255)
-    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
-    nx = (xx / w - 0.5) * 2
-    ny = (yy / h - 0.5) * 2
-    vignette = np.clip(1.0 - 0.38 * (nx * nx + ny * ny) ** 0.72, 0.35, 1.0)
-    arr *= vignette[:, :, None]
-    # A soft amber light leak from the upper right.
-    leak = np.clip(1.0 - ((xx / w - 0.92) ** 2 + (yy / h - 0.05) ** 2) ** 0.5 / 0.65, 0, 1) ** 2
-    arr += leak[:, :, None] * np.array([42, 17, 2], dtype=np.float32)
-    # Fine grain, deterministic per frame.
-    rng = np.random.default_rng(seed)
-    grain = rng.normal(0, 5.2, (h, w, 1)).astype(np.float32)
-    arr += grain
-    # Faint horizontal telecine lines.
-    arr[::3, :, :] *= 0.993
-    return Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
-
-
 @lru_cache(maxsize=8)
 def _background_base(path: str, world: tuple[int, int], close: bool) -> Image.Image:
     bg = _load(path)
@@ -235,6 +211,9 @@ def _background_frame(project: Project, t: float, world: tuple[int, int], close:
 
 
 def render_frame(project: Project, t: float) -> Image.Image:
+    if project.layer_dir:
+        from .layers import render_layer_frame
+        return render_layer_frame(project, t)
     shot = _shot_at(project, t)
     zoom, center, angle, perspective, shake = _shot_state(shot, t)
     close = shot.camera in {"close", "closeup", "face"} or zoom >= 1.55
@@ -250,7 +229,7 @@ def render_frame(project: Project, t: float) -> Image.Image:
         dy = shake * 0.0018 * world[1] * math.sin(t * 5.3 + 1.9)
         center = (center[0] + dx / world[0], center[1] + dy / world[1])
     out = camera_transform(composed, project.size, zoom, center, angle, perspective)
-    return _atmosphere(out, t, seed=round(t * 1000) + 13)
+    return atmosphere(out, t, seed=round(t * 1000) + 13)
 
 
 def render_preview(project_or_path: Project | str | Path, t: float, output: str | Path) -> Path:
