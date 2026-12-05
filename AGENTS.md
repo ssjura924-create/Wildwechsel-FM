@@ -79,3 +79,20 @@ the layer tests on library changes.
 See `README.md` section "Offene Aufgaben". Biggest gaps: client approval of the
 three control stills, a fixed German character voice, more complete full-body
 gesture poses from `04`, and episodic continuity storage.
+
+## Couch scene v3 (2026-12-05)
+
+- Active scene: `ralle_anim/couch_scene.py`.
+  - `python3 -m ralle_anim.couch_scene --still 8.0`
+  - `python3 -m ralle_anim.couch_scene --contact`
+  - `python3 -m ralle_anim.couch_scene --render --workers 4`
+  - Output: `output/wildwechsel-ralle-couch-episode-01-15s.mp4`
+- Motion prep: `ralle_anim/motion.py`; no new walk keyframes yet.
+- Real→cartoon technical test: `ralle_anim/world_transition.py`
+  (realistic plates 07–09 are still not approved for the series).
+- Voice samples: `productions/voice-samples-v2/`; local Piper CC0, no dialogue.
+- Alter-ego inventory: `tools/prepare_alter_egos.py`; only crops existing
+  panels, no new designs.
+- Tests: `python3 -m unittest discover -s tests -v` (25 tests, one slow MP4
+  export skipped by default).
+- Do not commit `productions/*/frames/` or `models/`.

@@ -1,0 +1,89 @@
+{
+  "id": "alter-egos-technical",
+  "source": "assets/ralle/source/05_Cartoon_Alter_Egos.jpg",
+  "source_sha256": "e4628c19eae4d792dad66f4c871cfb628c79e5c5fb621ba310993fe469929004",
+  "status": "technische Vorbereitung, keine neuen Designs",
+  "approval": "source sheet approved; final alter-ego designs pending",
+  "panels": [
+    {
+      "id": "ego-01",
+      "label": "Klassisch",
+      "source": "assets/ralle/source/05_Cartoon_Alter_Egos.jpg",
+      "box": [
+        14,
+        18,
+        250,
+        532
+      ],
+      "preview": "productions/alter-egos/ego-01-klassisch.jpg",
+      "status": "technische Sichtung; kein finales Alter-Ego-Design"
+    },
+    {
+      "id": "ego-02",
+      "label": "Forscher",
+      "source": "assets/ralle/source/05_Cartoon_Alter_Egos.jpg",
+      "box": [
+        254,
+        18,
+        502,
+        532
+      ],
+      "preview": "productions/alter-egos/ego-02-forscher.jpg",
+      "status": "technische Sichtung; kein finales Alter-Ego-Design"
+    },
+    {
+      "id": "ego-03",
+      "label": "Mechaniker",
+      "source": "assets/ralle/source/05_Cartoon_Alter_Egos.jpg",
+      "box": [
+        506,
+        18,
+        766,
+        532
+      ],
+      "preview": "productions/alter-egos/ego-03-mechaniker.jpg",
+      "status": "technische Sichtung; kein finales Alter-Ego-Design"
+    },
+    {
+      "id": "ego-04",
+      "label": "Disco",
+      "source": "assets/ralle/source/05_Cartoon_Alter_Egos.jpg",
+      "box": [
+        770,
+        18,
+        1032,
+        532
+      ],
+      "preview": "productions/alter-egos/ego-04-disco.jpg",
+      "status": "technische Sichtung; kein finales Alter-Ego-Design"
+    },
+    {
+      "id": "ego-05",
+      "label": "Detektiv",
+      "source": "assets/ralle/source/05_Cartoon_Alter_Egos.jpg",
+      "box": [
+        1036,
+        18,
+        1294,
+        532
+      ],
+      "preview": "productions/alter-egos/ego-05-detektiv.jpg",
+      "status": "technische Sichtung; kein finales Alter-Ego-Design"
+    },
+    {
+      "id": "ego-06",
+      "label": "Stunt",
+      "source": "assets/ralle/source/05_Cartoon_Alter_Egos.jpg",
+      "box": [
+        1298,
+        18,
+        1530,
+        532
+      ],
+      "preview": "productions/alter-egos/ego-06-stunt.jpg",
+      "status": "technische Sichtung; kein finales Alter-Ego-Design"
+    }
+  ],
+  "contact_sheet": "output/kontrolle/alter-egos-technisch.jpg",
+  "note": "Sechs vorhandene Panels wurden nur ausgeschnitten und inventarisiert."
+}

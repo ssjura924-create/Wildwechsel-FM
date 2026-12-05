@@ -4,7 +4,7 @@ Produktionssoftware für die deutschsprachige Zeichentrickserie **Wildwechsel FM
 mit Ralle, dem Waschbären. Ziel: freigegebene Zeichnungen, Mimik, Gestik,
 deutsche Stimmen, Szenen und MP4-Export lokal verbinden.
 
-**Status:** technischer Stand 2026-12-05. Die neuen, vom Auftraggeber
+**Status:** technischer Stand 2026-12-05, Meilenstein v3. Die vom Auftraggeber
 freigegebenen Originalzeichnungen sind die einzige aktive Ralle-Referenz.
 Keine kostenpflichtigen APIs, keine Cloud-Dienste, keine Abonnements.
 
@@ -74,6 +74,34 @@ Ergebnis:
 
 Der Test enthält keinen Dialog und keine eingebrannten Untertitel. Geprüft mit
 `ffprobe`: Video H.264, 1080 × 1920, 24 fps; Audio AAC, 48 kHz, Stereo.
+
+## Couch-Szene v3 (15 Sekunden)
+
+Die eigenständige Couch-Szene liegt in `ralle_anim/couch_scene.py` und nutzt
+nur die freigegebenen Zeichnungen:
+
+```bash
+# Vorschau-Standbild
+python3 -m ralle_anim.couch_scene --still 8.0
+# Kontaktbogen
+python3 -m ralle_anim.couch_scene --contact
+# Kompletter MP4-Export
+python3 -m ralle_anim.couch_scene --render --workers 4
+```
+
+Ergebnis: `output/wildwechsel-ralle-couch-episode-01-15s.mp4`
+(1080 × 1920, 24 fps, H.264/AAC, 15,000 s, `+faststart`).
+Kontrollbild: `output/ralle-couch-episode-01-contact.jpg`.
+Details und offene Punkte: `docs/studio-progress.md`.
+
+Drei lokale Stimmproben ohne Dialog:
+
+- `productions/voice-samples-v2/ralle-stimme-warm-rau.mp3`
+- `productions/voice-samples-v2/ralle-stimme-trocken-schnoddrig.mp3`
+- `productions/voice-samples-v2/ralle-stimme-frech-hell.mp3`
+
+Technischer Real→Cartoon-Übergang (nicht final, realistische Figur nicht
+freigegeben): `output/ralle-welt-zeichentrick-uebergang-3s.mp4`.
 
 ## Mobile Oberfläche und lokales Studio
 

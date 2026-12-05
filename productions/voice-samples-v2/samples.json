@@ -1,0 +1,35 @@
+{
+  "model": "de_DE-thorsten-high",
+  "model_license": "CC0",
+  "source_text": "inputs/ralle-voice-test.txt",
+  "text": [
+    "Wildwechsel FM. Technische Stimmprobe für die Zeichentrickserie.",
+    "Kein Dialog, nur eine Klangprüfung.",
+    "Bitte auf Aussprache, Tempo und Betonung achten.",
+    "Eins, zwei, drei, vier."
+  ],
+  "kind": "technische Stimmprobe, kein Dialog",
+  "variants": [
+    {
+      "id": "warm-rau",
+      "name": "Warm & rau",
+      "wav": "productions/voice-samples-v2/ralle-stimme-warm-rau.wav",
+      "mp3": "productions/voice-samples-v2/ralle-stimme-warm-rau.mp3",
+      "duration": 11.292
+    },
+    {
+      "id": "trocken-schnoddrig",
+      "name": "Trocken & schnoddrig",
+      "wav": "productions/voice-samples-v2/ralle-stimme-trocken-schnoddrig.wav",
+      "mp3": "productions/voice-samples-v2/ralle-stimme-trocken-schnoddrig.mp3",
+      "duration": 11.285
+    },
+    {
+      "id": "frech-hell",
+      "name": "Frech & hell",
+      "wav": "productions/voice-samples-v2/ralle-stimme-frech-hell.wav",
+      "mp3": "productions/voice-samples-v2/ralle-stimme-frech-hell.mp3",
+      "duration": 11.276
+    }
+  ]
+}

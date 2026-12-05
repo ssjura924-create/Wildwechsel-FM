@@ -35,3 +35,16 @@ productions/voice-samples/*
 !productions/voice-samples/timeline/
 productions/voice-samples/timeline/*
 !productions/voice-samples/timeline/lipsync.json
+
+# v3 voice samples and alter-ego inventory (small metadata/previews)
+!productions/voice-samples-v2/
+!productions/voice-samples-v2/*.mp3
+!productions/voice-samples-v2/samples.json
+!productions/voice-samples-v2/README.md
+!productions/alter-egos/
+!productions/alter-egos/*.jpg
+!productions/alter-egos/manifest.json
+!productions/series.json
+
+# Raw WAVs stay local; MP3 previews are tracked
+productions/voice-samples-v2/*.wav
