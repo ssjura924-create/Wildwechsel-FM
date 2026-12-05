@@ -1,6 +1,6 @@
 # Freigegebene Referenzen für Wildwechsel FM
 
-Stand: 2026-12-05 · Status: **verbindlich**
+Stand: 2026-12-03 · Status: **verbindlich**
 
 Die Zeichentrickversion von Ralle ist optisch freigegeben. Die folgenden
 Dateien sind die einzigen Referenzen für alle Szenen. Gesicht, Körperbau,

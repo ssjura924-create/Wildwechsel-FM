@@ -1,6 +1,6 @@
 # Technischer Test: Lippensynchronisation, 15 Sekunden
 
-Stand: 5. Dezember 2025, Branch `feature/ralle-character-library`.
+Stand: 3. Dezember 2026, Branch `feature/ralle-character-library`.
 Alles lokal mit Pillow, NumPy, FFmpeg und Piper. Keine kostenpflichtige API.
 
 ## Artefakte
