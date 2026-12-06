@@ -386,6 +386,7 @@ def render(force: bool = False) -> Path:
         "output": str(OUTPUT.relative_to(ROOT)),
         "voice": "Piper de_DE thorsten (local)",
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    publish()
     return OUTPUT
 
 
@@ -402,7 +403,42 @@ def branded(master: Path | None = None) -> Path:
            "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k",
            "-movflags", "+faststart", str(BRANDED)]
     subprocess.run(cmd, check=True)
+    publish()
     return BRANDED
+
+
+def publish() -> Path:
+    """Keep the mobile gallery in sync with the rendered master."""
+    PROJECT.mkdir(parents=True, exist_ok=True)
+    if OUTPUT.is_file():
+        shutil.copy2(OUTPUT, PROJECT / "final.mp4")
+        frame_at(2.0).save(PROJECT / "thumbnail.jpg", quality=92)
+        contact = make_contact()
+        if contact.is_file():
+            shutil.copy2(contact, PROJECT / "contact.jpg")
+    for name in ("tiktok", "youtube"):
+        src = OUTPUT.parent / f"wildwechsel-ralle-tv-transition-15s-{name}.mp4"
+        if src.is_file():
+            shutil.copy2(src, PROJECT / f"final-{name}.mp4")
+    if BRANDED.is_file():
+        shutil.copy2(BRANDED, PROJECT / "final-branded.mp4")
+    meta = {
+        "id": PROJECT.name,
+        "title": "Durch die Mattscheibe – 15s Rig-Test",
+        "duration": DURATION,
+        "size": list(OUT_SIZE),
+        "fps": FPS,
+        "format": "9:16",
+        "notes": "2D-Cutout-Rig aus freigegebenen Zeichnungen; lokale Piper-Stimme; kein Cloud-Dienst.",
+    }
+    (PROJECT / "project.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (PROJECT / "production.json").write_text(json.dumps({
+        **meta,
+        "source": "assets/ralle/rig2d + approved sheets",
+        "output": str(OUTPUT.relative_to(ROOT)),
+        "voice": "Piper de_DE thorsten (local)",
+    }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return PROJECT
 
 
 def export_profiles(master: Path | None = None) -> list[Path]:
@@ -420,6 +456,7 @@ def export_profiles(master: Path | None = None) -> list[Path]:
                *args, "-movflags", "+faststart", str(target)]
         subprocess.run(cmd, check=True)
         paths.append(target)
+    publish()
     return paths
 
 
