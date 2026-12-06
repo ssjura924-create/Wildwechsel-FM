@@ -12,6 +12,19 @@
       ],
       "output": "output/wildwechsel-ralle-couch-episode-01-15s.mp4",
       "created": "2026-12-05T23:05:45+00:00"
+    },
+    {
+      "id": "tv-portal-01",
+      "title": "Durch die Mattscheibe",
+      "summary": "Ralle wird vom Fernseher durch die Mattscheibe gezogen, landet im Cartoon-Wohnzimmer und beschwert sich über den fehlenden Chips-Vorrat.",
+      "continuity": [
+        "Ralle trägt die freigegebene lila Kappe und den blauen Trainingsanzug.",
+        "Der Fernseher im Wohnzimmer kann Ralle durch die Mattscheibe ziehen.",
+        "Nach dem Vorfall sind die Chips weg; Ralle ist genervt, aber unverletzt.",
+        "Die Cartoon-Welt bleibt die freigegebene Couch-Zeichnung 06."
+      ],
+      "output": "output/wildwechsel-ralle-tv-portal-youtube.mp4",
+      "created": "2026-12-06T12:00:00+00:00"
     }
   ]
 }
