@@ -211,13 +211,19 @@ def _title(t: float) -> Image.Image:
                fill=(236, 92, 126, a), anchor="mm")
         d.text((540, 1075), "Technischer Test · 15 Sekunden", font=_font(27),
                fill=(238, 226, 204, int(a * .8)), anchor="mm")
-    if t >= 14.15:
-        u = min(1.0, (t - 14.15) / .55)
+    if t >= 14.05:
+        u = min(1.0, (t - 14.05) / .40)
         a = int(255 * u)
-        d.rectangle((0, 780, OUT_SIZE[0], 1130), fill=(28, 18, 22, int(a * .88)))
-        d.text((540, 885), "WILDWECHSEL FM", font=_font(88, True), fill=(250, 236, 208, a), anchor="mm")
-        d.text((540, 990), "Bis zur nächsten Folge!", font=_font(46, True), fill=(236, 92, 126, a), anchor="mm")
-        d.text((540, 1070), "Ralle kommt zurück.", font=_font(30), fill=(238, 226, 204, int(a * .85)), anchor="mm")
+        d.rectangle((0, 0, OUT_SIZE[0], OUT_SIZE[1]), fill=(22, 15, 18, a))
+        d.rounded_rectangle((84, 660, 996, 1260), radius=42,
+                            fill=(241, 228, 196, a), outline=(196, 38, 78, a), width=9)
+        d.rounded_rectangle((120, 700, 960, 780), radius=12, fill=(196, 38, 78, a))
+        d.text((540, 740), "WILDWECHSEL FM", font=_font(44, True), fill=(250, 238, 210, a), anchor="mm")
+        d.text((540, 900), "Bis zur", font=_font(54), fill=(52, 34, 36, a), anchor="mm")
+        d.text((540, 975), "nächsten Folge!", font=_font(62, True), fill=(52, 34, 36, a), anchor="mm")
+        d.text((540, 1080), "Ralle kommt zurück.", font=_font(34), fill=(120, 48, 64, a), anchor="mm")
+        d.text((540, 1200), "Wildwechsel FM · lokale Produktion", font=_font(23),
+               fill=(90, 70, 62, a), anchor="mm")
     return layer
 
 

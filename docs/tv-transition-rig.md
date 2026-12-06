@@ -8,8 +8,8 @@ vollständig durch eine Szene bewegt. Lokal, CPU-only, ohne bezahlte APIs.
 | Datei | Zweck | Größe |
 |---|---|---|
 | `output/wildwechsel-ralle-tv-transition-15s.mp4` | Master, 1080 × 1920, 24 fps | 22 MB |
-| `output/wildwechsel-ralle-tv-transition-15s-tiktok.mp4` | TikTok/Reels, ca. 6 Mbit/s | 8,4 MB |
-| `output/wildwechsel-ralle-tv-transition-15s-youtube.mp4` | YouTube, ca. 12 Mbit/s | 16 MB |
+| `output/wildwechsel-ralle-tv-transition-15s-tiktok.mp4` | TikTok/Reels, ca. 6 Mbit/s | 8,6 MB |
+| `output/wildwechsel-ralle-tv-transition-15s-youtube.mp4` | YouTube, ca. 12 Mbit/s | 17 MB |
 | `output/wildwechsel-ralle-tv-transition-15s-branded.mp4` | mit Intro/Abspann, 20,30 s | 25 MB |
 | `output/wildwechsel-ralle-tv-transition-15s-contact.jpg` | Kontaktbogen | 639 KB |
 
@@ -39,7 +39,7 @@ sich.
 | 7,65–8,6 s | Aufprall, „Autsch“ | `sad`, Viseme, Staub |
 | 8,6–11,9 s | Aufstehen, Jacke richten | `smug`, Arme, Squash-Aufbau |
 | 11,9–14,0 s | „Bis zur nächsten Folge!“ | Dialoghaltung, Viseme |
-| 14,15–15,0 s | Abspannkarte | Typo, Fade |
+| 14,05–15,0 s | Abspannkarte | Vollkarte, Typo, Fade |
 
 ## Ton
 
@@ -107,6 +107,9 @@ python3 -m ralle_anim.tv_transition --still 8.2
 - **Zeitachse veraltet:** Ein alter Frame-Lauf hatte noch die frühere
   Dialogzeit. Die zweite Hälfte wurde nach der finalen `lipsync.json` neu
   gerendert.
+- **Abspann lag quer über dem Gesicht:** Die erste Karte war nur ein
+  halbtransparentes Rechteck. Jetzt blendet eine vollflächige Karte das Bild
+  ab; Titel und Text liegen mittig auf einer Papierkarte.
 
 ## Offene Aufgaben
 
