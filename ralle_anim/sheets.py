@@ -9,6 +9,7 @@ from __future__ import annotations
 from collections import Counter, deque
 from pathlib import Path
 
+import cv2
 import numpy as np
 from PIL import Image, ImageFilter
 
@@ -227,17 +228,76 @@ def mouth_shapes() -> dict[str, Image.Image]:
         arr = np.asarray(panel).copy()
         rgb = arr[:, :, :3].astype(np.int16)
         dark = rgb.max(axis=2) < 120
-        red = (rgb[:, :, 0] > 115) & ((rgb[:, :, 0] - rgb[:, :, 1]) > 35)
+        red = (rgb[:, :, 0] > 140) & ((rgb[:, :, 0] - rgb[:, :, 1]) > 60) & ((rgb[:, :, 0] - rgb[:, :, 2]) > 55)
         white = rgb.min(axis=2) > 235
         keep = dark | red | white
         # The nose sits at the top of every cell; keep only the mouth below it.
         keep[:28, :] = False
+        # Remove the cream paper that is connected to the cell edge, while
+        # keeping enclosed white teeth and highlights.
+        paper = (rgb.min(axis=2) > 190) & ((rgb.max(axis=2) - rgb.min(axis=2)) < 55)
+        seen = np.zeros_like(paper, dtype=bool)
+        queue: deque[tuple[int, int]] = deque()
+        h, w = paper.shape
+        for x in range(w):
+            queue.extend(((x, 0), (x, h - 1)))
+        for y in range(h):
+            queue.extend(((0, y), (w - 1, y)))
+        while queue:
+            x, y = queue.popleft()
+            if x < 0 or y < 0 or x >= w or y >= h or seen[y, x] or not paper[y, x]:
+                continue
+            seen[y, x] = True
+            queue.extend(((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)))
+        keep &= ~seen
+        # Keep the mouth outline connected to the red tongue. The wide muzzle
+        # curve is a separate component and must not become a mouth sticker.
+        _, labels, stats, centroids = cv2.connectedComponentsWithStats(
+            (dark | red).astype(np.uint8), connectivity=8)
+        red_labels = {int(v) for v in np.unique(labels[red]) if v}
+        if red_labels:
+            keep = np.isin(labels, list(red_labels))
+            # The dark outline is often a separate component from the red
+            # tongue. Pull in only small components that touch the tongue's
+            # bounding box; the wide muzzle curve stays excluded.
+            red_y, red_x = np.nonzero(red)
+            rx0, rx1 = int(red_x.min()), int(red_x.max())
+            ry0, ry1 = int(red_y.min()), int(red_y.max())
+            for label in range(1, labels.max() + 1):
+                if label in red_labels:
+                    continue
+                x, y, w, h, area = (int(v) for v in stats[label])
+                near = x <= rx1 + 18 and x + w >= rx0 - 18 and y <= ry1 + 18 and y + h >= ry0 - 18
+                if near and area >= 8 and w <= 80 and h <= 80:
+                    keep |= labels == label
+        else:
+            keep = np.zeros_like(red)
+            for label in range(1, labels.max() + 1):
+                cx, cy = centroids[label]
+                if 35 <= cx <= 115 and 20 <= cy <= 100 and stats[label, cv2.CC_STAT_AREA] > 12:
+                    keep |= labels == label
+        ys, xs = np.nonzero(keep)
+        if len(xs):
+            x0, x1 = xs.min(), xs.max()
+            y0, y1 = ys.min(), ys.max()
+            _, wl, _, wc = cv2.connectedComponentsWithStats(white.astype(np.uint8), connectivity=8)
+            for label in range(1, wl.max() + 1):
+                cx, cy = wc[label]
+                if x0 <= cx <= x1 and y0 <= cy <= y1:
+                    keep |= wl == label
         arr[:, :, 3] = np.where(keep, 255, 0)
+
         image = Image.fromarray(arr, "RGBA")
         bbox = image.getbbox()
         if not bbox:
             raise InvalidAssetError(f"Viseme panel {name} contains no mouth.")
-        shapes[name] = image.crop(bbox)
+        image = image.crop(bbox)
+        if name == "a":
+            # The sheet's A is a narrow tongue crop; widen it slightly so it
+            # reads as an open vowel instead of a thin slit.
+            image = image.resize((max(36, image.width), max(58, image.height)),
+                                 Image.Resampling.LANCZOS)
+        shapes[name] = image
     return shapes
 
 

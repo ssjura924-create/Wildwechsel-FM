@@ -97,6 +97,32 @@ gesture poses from `04`, and episodic continuity storage.
   export skipped by default).
 - Do not commit `productions/*/frames/` or `models/`.
 
+
+## 2D-Cutout-Rig + 15s TV-Test (2026-12-06)
+
+- Rig builder: `tools/build_rig2d.py` -> `assets/ralle/rig2d/`
+  (body, head-*, arm-*, leg-*, tail, mouth-*, `rig.json`).
+- Reusable module: `ralle_anim/rig2d.py` with `load_rig()`, `RigPose`,
+  `render()`, `walk_pose()`, `talking_pose()`.
+- Scene: `ralle_anim/tv_transition.py`; production:
+  `productions/ralle-tv-transition-rig/`; docs: `docs/rig2d.md`,
+  `docs/tv-transition-rig.md`.
+- Master: `output/wildwechsel-ralle-tv-transition-15s.mp4`
+  (15,00 s, 1080x1920, 24 fps). Profiles: `...-tiktok.mp4` (8.4 MB),
+  `...-youtube.mp4` (16 MB). Contact: `...-contact.jpg`.
+- Commands:
+  `python3 -m ralle_anim.tv_transition --force`
+  `python3 -m ralle_anim.tv_transition --profiles`
+  `python3 -m ralle_anim.tv_transition --contact`
+  `python3 -m ralle_anim.tv_transition --still 8.2`
+- Voice: local Piper `de_DE-thorsten-high`; lines via
+  `tools/lipsync_de.py`; no cloud.
+- Important: do not use `head-skeptical` in episodes; that approved sheet
+  contains a cigarette. Use `smug` or `sad` instead.
+- Do not use realistic plates with a visible realistic Ralle for cartoon
+  scenes; the TV-test uses only the empty living-room crop.
+- Tests: `python3 -m unittest tests.test_rig2d -v` and the full suite.
+
 ## Git state
 
 `feature/ralle-character-library` is pushed to origin. Do not merge into

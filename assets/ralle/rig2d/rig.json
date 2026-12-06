@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "source": "assets/ralle/source/02_Cartoon_Ansichten_Posen.jpg",
+  "canvas": [
+    720,
+    1000
+  ],
+  "pivots": {
+    "head": [
+      360.0,
+      310.0
+    ],
+    "arm-left": [
+      201.60000000000002,
+      370.0
+    ],
+    "arm-right": [
+      518.4,
+      370.0
+    ],
+    "leg-left": [
+      280.8,
+      690.0
+    ],
+    "leg-right": [
+      439.2,
+      690.0
+    ],
+    "tail": [
+      216.0,
+      540.0
+    ]
+  },
+  "mouth_anchor": [
+    0.56,
+    0.72
+  ],
+  "mouth_width": 0.22
+}
