@@ -108,8 +108,8 @@ gesture poses from `04`, and episodic continuity storage.
   `productions/ralle-tv-transition-rig/`; docs: `docs/rig2d.md`,
   `docs/tv-transition-rig.md`.
 - Master: `output/wildwechsel-ralle-tv-transition-15s.mp4`
-  (15,00 s, 1080x1920, 24 fps). Profiles: `...-tiktok.mp4` (8.4 MB),
-  `...-youtube.mp4` (16 MB), `...-branded.mp4` (20.30 s). Contact:
+  (15,00 s, 1080x1920, 24 fps). Profiles: `...-tiktok.mp4` (8.6 MB),
+  `...-youtube.mp4` (17 MB), `...-branded.mp4` (20.30 s). Contact:
   `...-contact.jpg`.
 - Commands:
   `python3 -m ralle_anim.tv_transition --force`
@@ -127,6 +127,7 @@ gesture poses from `04`, and episodic continuity storage.
 
 ## Git state
 
+Current work is committed on local branch `feature/ralle-rig2d-15s-test`.
 `feature/ralle-character-library` is pushed to origin. Do not merge into
 `main` without client approval. The final MP4 deliverables are kept out of Git
 because of size; see `docs/studio-progress.md`.
