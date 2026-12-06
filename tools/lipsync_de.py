@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import json
 import re
+import shutil
 import subprocess
 import sys
 import wave
@@ -103,9 +104,25 @@ def wav_duration(path: Path) -> float:
         return w.getnframes() / float(w.getframerate())
 
 
-def synth(text: str, out_wav: Path, model: Path = DEFAULT_MODEL) -> None:
+def _ffmpeg() -> str:
+    path = shutil.which("ffmpeg")
+    if path:
+        return path
+    import imageio_ffmpeg
+    return imageio_ffmpeg.get_ffmpeg_exe()
+
+
+def synth(text: str, out_wav: Path, model: Path = DEFAULT_MODEL,
+          voice_filter: str | None = None) -> None:
     cmd = [sys.executable, "-m", "piper", "-m", str(model), "-f", str(out_wav), "--", text]
     subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    if voice_filter:
+        raw = out_wav.with_name(out_wav.stem + "_raw.wav")
+        out_wav.replace(raw)
+        subprocess.run([_ffmpeg(), "-y", "-nostdin", "-loglevel", "error", "-i", str(raw),
+                        "-af", voice_filter, "-ar", "48000", "-ac", "1",
+                        "-c:a", "pcm_s16le", str(out_wav)], check=True)
+        raw.unlink(missing_ok=True)
 
 
 def _join_wavs(parts: list[Path], gaps: list[float], out_wav: Path) -> None:
@@ -156,13 +173,15 @@ def _prepend_pad(src: Path, dst: Path, intro: float, total: float) -> None:
 def build_timeline(lines: list[str], out_dir: Path,
                    model: Path = DEFAULT_MODEL, fps: int = 24,
                    line_gap: float = 0.26, intro: float = 0.0,
-                   total: float | None = None) -> dict:
+                   total: float | None = None,
+                   voice_filters: list[str | None] | None = None) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
     parts: list[Path] = []
     line_rows: list[dict] = []
     for i, line in enumerate(lines):
         wav = out_dir / f"line_{i:02d}.wav"
-        synth(line, wav, model)
+        synth(line, wav, model,
+              voice_filters[i] if voice_filters and i < len(voice_filters) else None)
         parts.append(wav)
         line_rows.append({"text": line, "wav": str(wav), "duration": wav_duration(wav)})
 

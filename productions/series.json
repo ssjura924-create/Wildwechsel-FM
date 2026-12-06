@@ -39,6 +39,43 @@
       ],
       "output": "output/wildwechsel-ralle-tv-transition-15s-youtube.mp4",
       "created": "2026-12-06T13:20:00+00:00"
+    },
+    {
+      "id": "alter-ego-01",
+      "title": "Ralle – Alter-Ego-Studio",
+      "summary": "Ralle testet sechs freigegebene Alter Egos: Professor, Schrauber, Inspektor, Disco und Stunt. Jede Persönlichkeit hat eigene Stimme, Tempo, Haltung und Gestik; die Kostümtafeln sind Casting-Karten, der Körper bleibt das freigegebene Rig.",
+      "continuity": [
+        "Die sechs Panels stammen aus der freigegebenen Tafel 05_Cartoon_Alter_Egos.jpg.",
+        "Alter Egos sind Performance-Modi, keine neuen Figuren; Ralle bleibt derselbe Waschbär.",
+        "Stimmen entstehen lokal mit Piper und DSP-Filtern; keine Cloud-Stimme.",
+        "Der Abspann ist die wiederverwendbare Serienkarte."
+      ],
+      "output": "output/wildwechsel-ralle-alter-ego-studio-youtube.mp4",
+      "created": "2026-12-06T15:00:00+00:00"
+    },
+    {
+      "id": "directors-cut-01",
+      "title": "Durch die Mattscheibe – Director's Cut",
+      "summary": "Freigegebenes Intro, die 24-Sekunden-TVT-Mattscheiben-Szene und der freigegebene Abspann als eine durchgehende 29-Sekunden-Folge.",
+      "continuity": [
+        "Intro und Abspann sind wiederverwendbare Serienbumper.",
+        "Die realistische Platte bleibt ein Übergang; die Handlung spielt in der gezeichneten Couch-Welt.",
+        "Ralle behält Kappe und Trainingsanzug."
+      ],
+      "output": "output/wildwechsel-ralle-tv-portal-directors-cut-29s.mp4",
+      "created": "2026-12-06T15:22:00+00:00"
+    },
+    {
+      "id": "rig-drehbuch-01",
+      "title": "Kaffee und Kontaktprobleme",
+      "summary": "Erste drehbuchgesteuerte Rig-Folge über die iPhone-Oberfläche: fünf Zeilen, drei Alter Egos, lokale Stimmen, Lippen, Blinzeln und Export.",
+      "continuity": [
+        "Drehbuchzeilen steuern Ego, Geste und Ausdruck.",
+        "Die Folge ist ein Techniktest, keine Veröffentlichung.",
+        "Die Figuren bleiben auf der freigegebenen Ralle-Zeichnung."
+      ],
+      "output": "output/wildwechsel-rig-drehbuch-test.mp4",
+      "created": "2026-12-06T15:10:00+00:00"
     }
   ]
 }

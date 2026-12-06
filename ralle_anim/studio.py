@@ -20,9 +20,15 @@ from .renderer import render_frame
 
 def ffmpeg_bin() -> str:
     path = shutil.which("ffmpeg")
-    if not path:
-        raise ProductionError("ffmpeg is required. Install it with: sudo apt install ffmpeg")
-    return path
+    if path:
+        return path
+    try:
+        import imageio_ffmpeg
+        return imageio_ffmpeg.get_ffmpeg_exe()
+    except Exception as exc:
+        raise ProductionError(
+            "ffmpeg is required. Install it with: sudo apt install ffmpeg"
+        ) from exc
 
 
 def _run(cmd: list[str], cwd: Path | None = None) -> None:
@@ -202,7 +208,11 @@ def produce(project_or_path: Project | str | Path,
 
 
 def environment_status() -> dict:
-    status = {"ffmpeg": shutil.which("ffmpeg"), "font": str(FONT), "font_exists": FONT.is_file()}
+    try:
+        binary = ffmpeg_bin()
+    except Exception:
+        binary = None
+    status = {"ffmpeg": binary, "font": str(FONT), "font_exists": FONT.is_file()}
     try:
         result = subprocess.run([ffmpeg_bin(), "-version"], capture_output=True, text=True)
         status["ffmpeg_version"] = result.stdout.splitlines()[0] if result.stdout else "unknown"

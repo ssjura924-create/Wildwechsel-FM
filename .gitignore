@@ -48,3 +48,20 @@ productions/voice-samples/timeline/*
 
 # Raw WAVs stay local; MP3 previews are tracked
 productions/voice-samples-v2/*.wav
+
+# New episode metadata/previews stay small and reproducible; MP4s remain local
+!productions/ralle-alter-ego-studio/
+productions/ralle-alter-ego-studio/*
+!productions/ralle-alter-ego-studio/project.json
+!productions/ralle-alter-ego-studio/thumbnail.jpg
+!productions/rig-drehbuch-test/
+productions/rig-drehbuch-test/*
+!productions/rig-drehbuch-test/project.json
+!productions/rig-drehbuch-test/thumbnail.jpg
+!productions/rig-drehbuch-test/contact.jpg
+!productions/rig-drehbuch-test/captions.srt
+!productions/ralle-tv-portal-directors-cut/
+productions/ralle-tv-portal-directors-cut/*
+!productions/ralle-tv-portal-directors-cut/project.json
+!productions/ralle-tv-portal-directors-cut/thumbnail.jpg
+!productions/ralle-tv-portal-directors-cut/contact.jpg

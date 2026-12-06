@@ -25,7 +25,7 @@ from urllib.parse import parse_qs, unquote, urlparse
 
 from PIL import Image, ImageOps
 
-from . import couch_export, couch_scene, tv_portal
+from . import couch_export, couch_scene, rig_episode, tv_portal
 from .config import ASPECTS, PRODUCTIONS, ROOT, ensure_dirs
 from .errors import ProjectError, RalleStudioError
 from .project import (
@@ -423,6 +423,45 @@ def _start_tv_portal_job(force: bool = False) -> str:
     return job_id
 
 
+def _start_rig_episode_job(script_text: str, title: str) -> str:
+    global ACTIVE_JOB
+    script = rig_episode.parse_script(script_text)
+    if title.strip():
+        script.title = title.strip()[:80]
+    with ACTIVE_LOCK:
+        if ACTIVE_JOB:
+            raise ProjectError("Es läuft bereits eine Produktion. Bitte kurz warten.")
+        job_id = uuid.uuid4().hex[:12]
+        ACTIVE_JOB = job_id
+        project_id = _unique_id(script.title or "rig-folge")
+        JOBS[job_id] = {"id": job_id, "project": project_id, "status": "queued",
+                        "progress": 0.0, "message": "Drehbuch wird vorbereitet",
+                        "started": time.time()}
+
+    def worker() -> None:
+        global ACTIVE_JOB
+        job = JOBS[job_id]
+        try:
+            def progress(pct: float, msg: str) -> None:
+                with JOBS_LOCK:
+                    job.update(progress=min(.99, pct), message=msg, status="running")
+            job.update(status="running", message="Rig-Folge wird gerendert")
+            result = rig_episode.render_script(script, project_id, force=True, progress=progress)
+            with JOBS_LOCK:
+                job.update(status="done", progress=1.0, message="Rig-Folge fertig",
+                           result=result, finished=time.time())
+        except Exception as exc:
+            with JOBS_LOCK:
+                job.update(status="error", message=str(exc),
+                           error=traceback.format_exc()[-3000:], finished=time.time())
+        finally:
+            with ACTIVE_LOCK:
+                ACTIVE_JOB = None
+
+    threading.Thread(target=worker, daemon=True).start()
+    return job_id
+
+
 def _project_list() -> list[dict]:
     ensure_dirs()
     result = []
@@ -617,6 +656,12 @@ class StudioHandler(BaseHTTPRequestHandler):
     def _error(self, message: str, status: int = 400) -> None:
         self._json({"error": message}, status)
 
+    def _body_json(self) -> dict:
+        length = int(self.headers.get("Content-Length", "0") or 0)
+        if length <= 0 or length > 64 * 1024:
+            raise ProjectError("JSON-Daten fehlen oder sind zu groß.")
+        return json.loads(self.rfile.read(length).decode("utf-8"))
+
     def _serve_file(self, path: Path, download: bool = False) -> None:
         if not path.is_file():
             self._error("Datei nicht gefunden.", 404)
@@ -721,6 +766,15 @@ class StudioHandler(BaseHTTPRequestHandler):
         path = unquote(parsed.path)
         query = parse_qs(parsed.query)
         try:
+            if path == "/api/rig-episode":
+                payload = self._body_json()
+                script_text = str(payload.get("script") or "").strip()
+                title = str(payload.get("title") or "").strip()
+                if not script_text:
+                    raise ProjectError("Drehbuch fehlt.")
+                job = _start_rig_episode_job(script_text, title)
+                self._json({"job": job}, 201)
+                return
             if path == "/api/projects":
                 fields, files = _parse_multipart(self)
                 result = create_project(fields, files, produce_now=fields.get("produce") == "1")

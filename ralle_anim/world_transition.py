@@ -14,6 +14,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 from .config import FPS, ROOT
 from .look import atmosphere
+from .studio import ffmpeg_bin
 from .warp import cover
 
 OUT_SIZE = (1080, 1920)
@@ -55,7 +56,7 @@ def render(output: Path = OUT) -> Path:
     for i in range(int(duration * fps)):
         transition_frame(real, cartoon, i / (duration * fps - 1)).save(frames / f"f_{i:04d}.png")
     audio = ROOT / "productions" / "ralle-couch-episode-01" / "audio" / "scene.wav"
-    cmd = ["ffmpeg", "-y", "-framerate", str(fps), "-i", str(frames / "f_%04d.png")]
+    cmd = [ffmpeg_bin(), "-y", "-nostdin", "-framerate", str(fps), "-i", str(frames / "f_%04d.png")]
     if audio.is_file():
         cmd += ["-ss", "0", "-t", str(duration), "-i", str(audio), "-c:a", "aac", "-b:a", "160k"]
     cmd += ["-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "medium", "-crf", "21",

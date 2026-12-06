@@ -4,3 +4,6 @@ opencv-python-headless>=4.10
 # Local CPU voice; model is not committed (see docs/ralle-tv-portal.md)
 piper-tts>=1.2
 onnxruntime>=1.18
+
+# Optional local ffmpeg binary when the system package is unavailable
+imageio-ffmpeg>=0.5

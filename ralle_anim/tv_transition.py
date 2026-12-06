@@ -106,27 +106,39 @@ def _viseme_at(t: float) -> str:
     return "rest"
 
 
+def _blink_at(t: float) -> float:
+    for center in (2.2, 4.4, 8.9, 12.1):
+        d = abs(t - center)
+        if d < .09:
+            return 1.0 - d / .09
+    return 0.0
+
+
 def _rig_at(t: float) -> tuple[Image.Image, int, int, float]:
     rig = load_rig()
+
+    def _render(pose: RigPose) -> Image.Image:
+        pose.blink = _blink_at(t)
+        return rig.render(pose)
     phase = t * 2 * math.pi * 1.9
     if t < 1.55:
         u = _smooth((t - .15) / 1.4)
         pose = rig.walk_pose(phase, .9)
-        return rig.render(pose), round(_lerp(-260, 540, u)), 1760, 1.08
+        return _render(pose), round(_lerp(-260, 540, u)), 1760, 1.08
     if t < 4.9:
         gesture = .45 + .35 * math.sin(t * 2.4)
         pose = rig.talking_pose(t * 3.0, _viseme_at(t), gesture)
-        return rig.render(pose), 540, 1760, 1.08
+        return _render(pose), 540, 1760, 1.08
     if t < 5.35:
         pose = RigPose(head="surprised", arm_left=-18, arm_right=18, tail=12,
                        body_angle=-2, body_y=-3)
-        return rig.render(pose), 540, 1760, 1.08
+        return _render(pose), 540, 1760, 1.08
     if t < 6.25:
         u = _smooth((t - 5.35) / .90)
         pose = RigPose(head="surprised", arm_left=-30 - 8 * u, arm_right=30 + 8 * u,
                        leg_left=8 * u, leg_right=-8 * u, tail=16 * u,
                        head_angle=8 * u, squash=1.0 - .20 * u)
-        layer = rig.render(pose)
+        layer = _render(pose)
         layer = layer.resize((max(1, round(layer.width * (1 - .55 * u))),
                               max(1, round(layer.height * (1 - .55 * u)))), Image.Resampling.LANCZOS)
         return layer, round(_lerp(540, PORTAL[0], u)), round(_lerp(1740, PORTAL[1] + 380, u)), 1.0
@@ -135,28 +147,28 @@ def _rig_at(t: float) -> tuple[Image.Image, int, int, float]:
     if t < 7.65:
         u = (t - 6.75) / .90
         fall = 1.0 - (1.0 - _smooth(u)) ** 2
-        pose = RigPose(head="sad", arm_left=-40, arm_right=40, leg_left=18, leg_right=-18,
-                       tail=18, body_angle=8 * (1 - u), squash=1.0 + .10 * (1 - u),
+        pose = RigPose(head="sad", arm_left=-18, arm_right=18, leg_left=8, leg_right=-8,
+                       tail=12, body_angle=5 * (1 - u), squash=1.0 + .05 * (1 - u),
                        mouth=_viseme_at(t))
-        return rig.render(pose), 540, round(_lerp(-520, 1800, fall)), 1.22
+        return _render(pose), 540, round(_lerp(-520, 1800, fall)), 1.22
     if t < 8.6:
         pose = RigPose(head="sad", arm_left=-22, arm_right=24, leg_left=10, leg_right=-10,
                        tail=8, squash=.86, body_angle=4, mouth=_viseme_at(t))
-        return rig.render(pose), 540, 1835, 1.22
+        return _render(pose), 540, 1835, 1.22
     if t < 11.9:
         u = _smooth((t - 8.6) / 1.2)
         pose = RigPose(head="smug", arm_left=-12 + 18 * u, arm_right=10 - 14 * u,
                        leg_left=4 * u, leg_right=-4 * u, tail=8 * math.sin(t * 2),
                        squash=.86 + .14 * u, body_angle=4 * (1 - u), mouth=_viseme_at(t))
-        return rig.render(pose), 540, 1835, 1.22
+        return _render(pose), 540, 1835, 1.22
     gesture = .5 + .4 * math.sin((t - 11.9) * 4.0)
     pose = rig.talking_pose(t * 3.4, _viseme_at(t), gesture)
     pose.head = "smug"
     pose.head_angle += 2.5 * math.sin(t * 2.2)
-    return rig.render(pose), 540, 1835, 1.22
+    return _render(pose), 540, 1835, 1.22
 
 
-def _static(t: float) -> Image.Image:
+def _static(t: float, label: bool = True) -> Image.Image:
     rng = np.random.default_rng(round(t * 1000))
     noise = rng.normal(0, 1, (OUT_SIZE[1], OUT_SIZE[0], 1)).repeat(3, axis=2)
     img = Image.fromarray(np.clip(128 + noise * 70, 0, 255).astype(np.uint8), "RGB")
@@ -164,6 +176,11 @@ def _static(t: float) -> Image.Image:
     for _ in range(12):
         y = rng.integers(0, OUT_SIZE[1])
         d.line((0, int(y), OUT_SIZE[0], int(y)), fill=(255, 255, 255, 30), width=int(rng.integers(1, 4)))
+    if label:
+        d.rounded_rectangle((90, 820, 990, 1100), radius=24, fill=(22, 15, 18, 214),
+                            outline=(196, 38, 78, 255), width=7)
+        d.text((540, 910), "SIGNAL ...", font=_font(58, True), fill=(250, 236, 208, 255), anchor="mm")
+        d.text((540, 1010), "KANAL 02", font=_font(30, True), fill=(236, 92, 126, 255), anchor="mm")
     return img
 
 
@@ -265,7 +282,7 @@ def frame_at(t: float) -> Image.Image:
     portal = _portal(t)
     img.paste(portal, (0, 0), portal)
     if 7.25 <= t < 7.75:
-        img.paste(_static(t), (0, 0), Image.new("L", OUT_SIZE, int(90 * (1 - (t - 7.25) / .5))))
+        img.paste(_static(t, label=False), (0, 0), Image.new("L", OUT_SIZE, int(90 * (1 - (t - 7.25) / .5))))
     title = _title(t)
     img.paste(title, (0, 0), title)
     grain = np.random.default_rng(round(t * 100)).normal(0, 2.4, (OUT_SIZE[1], OUT_SIZE[0], 1))
@@ -371,10 +388,10 @@ def render(force: bool = False) -> Path:
     total = round(DURATION * FPS)
     if force or not (frames / f"frame_{total - 1:05d}.png").is_file():
         for i in range(total):
-            frame_at(i / FPS).save(frames / f"frame_{i:05d}.png")
+            frame_at(i / FPS).save(frames / f"frame_{i:05d}.png", compress_level=1)
     build_audio(force=force)
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    cmd = [_ffmpeg(), "-y", "-framerate", str(FPS), "-i", str(frames / "frame_%05d.png"),
+    cmd = [_ffmpeg(), "-y", "-nostdin", "-framerate", str(FPS), "-i", str(frames / "frame_%05d.png"),
            "-i", str(PROJECT / "mix.wav"), "-c:v", "libx264", "-preset", "medium",
            "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
            "-ar", "48000", "-ac", "2", "-shortest", "-movflags", "+faststart", str(OUTPUT)]
@@ -395,7 +412,7 @@ def branded(master: Path | None = None) -> Path:
     master = master or OUTPUT
     if not INTRO.is_file() or not OUTRO.is_file():
         raise FileNotFoundError("intro/outro assets missing")
-    cmd = [_ffmpeg(), "-y", "-loglevel", "error",
+    cmd = [_ffmpeg(), "-y", "-nostdin", "-loglevel", "error",
            "-i", str(INTRO), "-i", str(master), "-i", str(OUTRO),
            "-filter_complex",
            "[0:v][0:a][1:v][1:a][2:v][2:a]concat=n=3:v=1:a=1[v][a]",
@@ -451,7 +468,7 @@ def export_profiles(master: Path | None = None) -> list[Path]:
     paths: list[Path] = []
     for name, args in profiles.items():
         target = out_dir / f"wildwechsel-ralle-tv-transition-15s-{name}.mp4"
-        cmd = [_ffmpeg(), "-y", "-loglevel", "error", "-i", str(master),
+        cmd = [_ffmpeg(), "-y", "-nostdin", "-loglevel", "error", "-i", str(master),
                "-c:v", "libx264", "-preset", "medium", "-pix_fmt", "yuv420p",
                *args, "-movflags", "+faststart", str(target)]
         subprocess.run(cmd, check=True)

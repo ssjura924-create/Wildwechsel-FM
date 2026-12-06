@@ -78,7 +78,8 @@ the layer tests on library changes.
 
 See `README.md` section "Offene Aufgaben". Biggest gaps: client approval of the
 three control stills, a fixed German character voice, more complete full-body
-gesture poses from `04`, and episodic continuity storage.
+gesture poses from `04`, episodic continuity storage, full costume rigs for the
+alter egos, and a storyboard format beyond line-by-line scripts.
 
 ## Couch scene v3 (2026-12-05)
 
@@ -124,6 +125,24 @@ gesture poses from `04`, and episodic continuity storage.
 - Do not use realistic plates with a visible realistic Ralle for cartoon
   scenes; the TV-test uses only the empty living-room crop.
 - Tests: `python3 -m unittest tests.test_rig2d -v` and the full suite.
+
+## Alter Ego Studio + Drehbuch-Folge (2026-12-06)
+
+- Ego-Bibel: `ralle_anim/egos.py` (sechs freigegebene Panels, eigene
+  Stimmen/Tempo/Haltung).
+- Szene: `ralle_anim/ego_studio.py`; Master
+  `output/wildwechsel-ralle-alter-ego-studio.mp4` (18,03 s).
+- Drehbuch-Renderer: `ralle_anim/rig_episode.py`; API
+  `POST /api/rig-episode`; UI-Karte unter „Neue Folge“.
+- Beispiel: `output/wildwechsel-rig-drehbuch-test.mp4` (13,86 s).
+- Director's Cut: `ralle_anim/delivery.py` + `docs/delivery-directors-cut.md`;
+  Master `output/wildwechsel-ralle-tv-portal-directors-cut-29s.mp4`.
+- Docs: `docs/alter-ego-studio.md`, `docs/mobile-rig-episode.md`.
+- `tools/lipsync_de.py` supports `voice_filters` per line.
+- `imageio-ffmpeg` is a local fallback when the system has no ffmpeg.
+- Blinzeln in `rig2d.py` erkennt Augenflächen im freigegebenen Kopf; keine
+  Neuziechnung. `head-skeptical` bleibt wegen Zigarette gesperrt.
+- Tests: `python3 -m unittest discover -s tests -v` (38 Tests, 1 Skip).
 
 ## Git state
 

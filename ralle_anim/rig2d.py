@@ -39,6 +39,8 @@ class RigPose:
     body_y: float = 0.0
     mouth: str | None = None
     mouth_width: float | None = None
+    blink: float = 0.0
+    head_scale: float = 1.0
     squash: float = 1.0
 
 
@@ -156,10 +158,71 @@ class Rig2D:
               start=22, end=158, fill=(120, 74, 62, 190), width=2)
         return out
 
+    def _blink(self, head: Image.Image, amount: float) -> Image.Image:
+        """Close the drawn eyes for a blink without repainting the face.
+
+        Eye whites are found as bright, low-saturation islands in the approved
+        head layer. A blurred skin patch is sampled just below each eye, then a
+        single ink lid is drawn. ``amount=0`` leaves the drawing untouched.
+        """
+        amount = max(0.0, min(1.0, amount))
+        if amount < 0.02:
+            return head
+        import cv2
+        import numpy as np
+
+        arr = np.asarray(head)
+        rgb = arr[:, :, :3]
+        alpha = arr[:, :, 3]
+        hsv = cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV)
+        mask = ((hsv[:, :, 1] < 75) & (hsv[:, :, 2] > 145) & (alpha > 180)).astype(np.uint8) * 255
+        count, labels, stats, centroids = cv2.connectedComponentsWithStats(mask)
+        hx0, hy0, hx1, hy1 = head.getbbox() or (0, 0, head.width, head.height)
+        hw, hh = hx1 - hx0, hy1 - hy0
+        eyes: list[tuple[int, int, int, int, int]] = []
+        for i in range(1, count):
+            x, y, w, h, area = stats[i]
+            cx, cy = centroids[i]
+            if not (350 <= area <= 5000 and 18 <= w <= 90 and 12 <= h <= 80):
+                continue
+            if not (hx0 + .28 * hw < cx < hx0 + .82 * hw and hy0 + .25 * hh < cy < hy0 + .72 * hh):
+                continue
+            eyes.append((i, int(x), int(y), int(w), int(h)))
+        eyes.sort(key=lambda b: b[1])
+        if len(eyes) > 2:
+            eyes = sorted(sorted(eyes, key=lambda b: b[3] * b[4], reverse=True)[:2],
+                          key=lambda b: b[1])
+        skin_mask = ((hsv[:, :, 0] >= 5) & (hsv[:, :, 0] <= 30) &
+                     (hsv[:, :, 1] >= 55) & (hsv[:, :, 1] <= 180) &
+                     (hsv[:, :, 2] >= 150) & (alpha > 200))
+        skin_pixels = rgb[skin_mask]
+        skin = (tuple(int(v) for v in np.median(skin_pixels, axis=0))
+                if len(skin_pixels) else (214, 184, 148))
+        out = head.copy()
+        for label, x, y, w, h in eyes:
+            eye_mask = Image.fromarray(((labels == label) * 255).astype("uint8"), "L")
+            eye_mask = eye_mask.filter(ImageFilter.MaxFilter(5))
+            skin_layer = Image.new("RGBA", head.size, (*skin, int(255 * amount)))
+            out = Image.composite(skin_layer, out, eye_mask)
+            d = ImageDraw.Draw(out, "RGBA")
+            d.arc((x, y + round(h * .25), x + w, y + h + round(h * .20)),
+                  start=8, end=172, fill=(38, 22, 24, int(255 * amount)),
+                  width=max(3, round(hw * .0045)))
+        return out
+
     def render(self, pose: RigPose) -> Image.Image:
         pivots = self.pivots
         head = self.heads.get(pose.head) or self.heads.get("smug") or next(iter(self.heads.values()))
+        head = self._blink(head, pose.blink)
         head = self._mouth(head, pose.mouth, pose.mouth_width)
+        if abs(pose.head_scale - 1.0) > 0.001:
+            box = head.getbbox()
+            if box:
+                cut = head.crop(box)
+                cut = cut.resize((max(1, round(cut.width * pose.head_scale)), cut.height),
+                                 Image.Resampling.LANCZOS)
+                head = Image.new("RGBA", head.size)
+                head.alpha_composite(cut, (box[0], box[1] + (box[3] - box[1] - cut.height) // 2))
 
         layer = Image.new("RGBA", self.canvas)
         for name in ("tail", "leg-left", "leg-right", "body", "arm-left", "arm-right"):
@@ -211,18 +274,42 @@ class Rig2D:
         )
 
     def talking_pose(self, phase: float, viseme: str | None = None,
-                     gesture: float = 0.0) -> RigPose:
+                     gesture: float = 0.0, blink: float = 0.0) -> RigPose:
+        weight = math.sin(phase * .42)
         return RigPose(
             head="smug",
-            head_angle=1.4 * math.sin(phase * .8),
-            head_y=1.5 * math.sin(phase * 1.7),
-            arm_left=-10.0 - gesture * 24.0,
-            arm_right=8.0 + gesture * 18.0,
-            leg_left=0.0,
-            leg_right=0.0,
-            tail=7.0 * math.sin(phase * .7),
-            body_angle=1.0 * math.sin(phase * .6),
+            head_angle=2.1 * math.sin(phase * .74) + 1.1 * math.sin(phase * 1.31),
+            head_x=3.5 * math.sin(phase * .47),
+            head_y=1.8 * math.sin(phase * 1.7),
+            arm_left=-10.0 - gesture * 30.0 + 4.0 * math.sin(phase * .9),
+            arm_right=8.0 + gesture * 24.0 - 3.0 * math.sin(phase * .8 + 1.2),
+            leg_left=2.0 * weight,
+            leg_right=-2.0 * weight,
+            tail=8.0 * math.sin(phase * .65),
+            body_angle=1.8 * math.sin(phase * .42),
+            body_x=2.5 * weight,
+            body_y=-2.0 + 2.0 * math.sin(phase * .8),
             mouth=viseme,
+            blink=blink,
+            squash=1.0 + .006 * math.sin(phase * .9),
+        )
+
+    def idle_pose(self, phase: float, blink: float = 0.0) -> RigPose:
+        """Weight shift, breath and tail sway for a held shot."""
+        weight = math.sin(phase * .45)
+        return RigPose(
+            head="smug",
+            head_angle=1.2 * math.sin(phase * .5),
+            head_x=2.0 * weight,
+            arm_left=-7.0 + 3.0 * math.sin(phase * .7),
+            arm_right=6.0 - 3.0 * math.sin(phase * .7 + .8),
+            leg_left=1.0 * weight,
+            leg_right=-1.0 * weight,
+            tail=9.0 * math.sin(phase * .55),
+            body_angle=1.4 * math.sin(phase * .4),
+            body_x=3.0 * weight,
+            body_y=-1.5 + 1.5 * math.sin(phase * .8),
+            blink=blink,
         )
 
 

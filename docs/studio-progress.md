@@ -494,3 +494,42 @@ Wichtig: Die realistische Platte 07 und der Kopf aus 09 sind nur für diese
 Übergangsszene verwendet; die Cartoon-Welt bleibt bei der freigegebenen
 Couch-Zeichnung 06. Es wurde keine alte Vektorfigur und kein neues
 Charakterdesign erzeugt.
+
+### Nachtrag 2026-12-06 – Alter Egos, Director's Cut, iPhone-Drehbuch
+
+Neu fertig:
+
+- **Alter-Ego-Studio:** `output/wildwechsel-ralle-alter-ego-studio.mp4`
+  (18,03 s, 1080 × 1920, 24 fps, H.264/AAC), TikTok-/YouTube-Fassung,
+  Kontaktbogen. Sechs freigegebene Panels als Casting-Karten; Körper bleibt
+  das Rig. Doku: `docs/alter-ego-studio.md`.
+- **Director's Cut:** `output/wildwechsel-ralle-tv-portal-directors-cut-29s.mp4`
+  (29,30 s), Intro + TV-Portal + Abspann; Produktion mit TikTok-/YouTube-
+  Fassung, Thumbnail und Kontaktbogen. Doku: `docs/delivery-directors-cut.md`.
+- **Drehbuchgesteuerte Folge:** `output/wildwechsel-rig-drehbuch-test.mp4`
+  (14,55 s) aus fünf Zeilen und drei Alter Egos. Mobile Karte **Rig-Folge aus
+  Drehbuch**, API `POST /api/rig-episode`. Doku:
+  `docs/mobile-rig-episode.md`.
+- **Blinzeln** im Rig: erkannte Augenflächen im freigegebenen Kopf, keine
+  Neuziechnung; in 15-s-Test und Alter-Ego-Folge aktiv.
+- **FFmpeg-Fallback:** `imageio-ffmpeg` wird genutzt, wenn kein System-FFmpeg
+  vorhanden ist; Statusanzeige und alle neuen Renderer funktionieren damit.
+- **15-s-Test überarbeitet:** neues Rig-Talking, Blinzeln, Statik-Karte
+  „SIGNAL … / KANAL 02“ statt grauem Fehlerbild, weichere Fallpose; Profile
+  und Branded-Fassung neu exportiert.
+
+Prüfung: `python3 -m unittest discover -s tests -v` – 38 Tests OK, 1 Skip.
+Alle drei neuen MP4s wurden mit FFmpeg vollständig dekodiert (H.264,
+1080 × 1920, 24 fps; AAC 48 kHz Stereo).
+
+### Nächste offene Aufgaben (Stand 2026-12-06)
+
+1. Endgültige deutsche Besetzung festlegen; die Piper-Stimme ist Testmaterial.
+2. Alter-Ego-Kostüme als echte Teil-Rigs freigeben (Kopf, Arme, Beine,
+   Requisiten), nicht nur als Casting-Karten.
+3. Weitere freigegebene Ansichten für Kamerawinkel und Perspektive.
+4. Storyboard-Format mit Szenen, Requisiten und Schnitt (über Zeilen hinaus).
+5. Episodenarchiv um automatische Kontinuitätsprüfung erweitern.
+6. Mobile Oberfläche: Job-Abbruch, Resume, Vorschau vor dem Vollrender.
+7. Untertitel und Thumbnail automatisch pro Folge erzeugen.
+8. Vor Veröffentlichung: menschliche Rechte-, Qualitäts- und Tonprüfung.

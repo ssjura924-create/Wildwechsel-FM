@@ -4,7 +4,7 @@ Produktionssoftware für die deutschsprachige Zeichentrickserie **Wildwechsel FM
 mit Ralle, dem Waschbären. Ziel: freigegebene Zeichnungen, Mimik, Gestik,
 deutsche Stimmen, Szenen und MP4-Export lokal verbinden.
 
-**Status:** technischer Stand 2026-12-05, Meilenstein v3. Die vom Auftraggeber
+**Status:** technischer Stand 2026-12-06, Meilenstein v4. Die vom Auftraggeber
 freigegebenen Originalzeichnungen sind die einzige aktive Ralle-Referenz.
 Keine kostenpflichtigen APIs, keine Cloud-Dienste, keine Abonnements.
 
@@ -131,6 +131,50 @@ die Übergangs-/Schrecksekunde verwendet, nicht als Cartoon-Referenz. Die
 Cartoon-Welt bleibt vollständig bei der freigegebenen Couch-Zeichnung `06`.
 Details und Lizenzprüfung: `docs/ralle-tv-portal.md`.
 
+## Alter-Ego-Studio (18 Sekunden)
+
+Sechs freigegebene Alter-Ego-Panels werden als Casting-Karten eingesetzt; der
+Körper bleibt das 2D-Rig. Jede Persönlichkeit hat eigene Stimme, Tempo,
+Haltung, Gestik, Mimik und Lippenbewegung:
+
+```bash
+python3 -m ralle_anim.ego_studio --force
+python3 -m ralle_anim.ego_studio --profiles
+python3 -m ralle_anim.ego_studio --contact
+```
+
+Ergebnis: `output/wildwechsel-ralle-alter-ego-studio.mp4` (18,03 s,
+1080 × 1920, 24 fps, H.264/AAC), dazu TikTok-/YouTube-Fassung und
+Kontaktbogen. Doku: `docs/alter-ego-studio.md`.
+
+## Director's Cut (29 Sekunden)
+
+Freigegebenes Intro + vorhandene TV-Portal-Szene + freigegebener Abspann:
+
+```bash
+python3 -m ralle_anim.delivery \
+  productions/ralle-tv-portal/final-youtube.mp4 \
+  output/wildwechsel-ralle-tv-portal-directors-cut-29s.mp4
+```
+
+Ergebnis: `output/wildwechsel-ralle-tv-portal-directors-cut-29s.mp4`
+(29,30 s, 1080 × 1920, 24 fps). Doku: `docs/delivery-directors-cut.md`.
+
+## Drehbuch-Folge aus dem iPhone
+
+Unter **Neue Folge → Rig-Folge aus Drehbuch** kann ein kurzes deutsches
+Drehbuch eingegeben werden. `EGO` wechselt das Alter Ego, `LINE` erzeugt eine
+lokale Stimme, `GESTURE` setzt eine Geste. Der Job läuft lokal und erscheint
+unter **Folgen**:
+
+```bash
+python3 -m ralle_anim.rig_episode --id rig-drehbuch-test --force
+```
+
+Ergebnis: `output/wildwechsel-rig-drehbuch-test.mp4` (14,55 s).
+API: `POST /api/rig-episode` mit `{"title": "...", "script": "..."}`.
+Doku: `docs/mobile-rig-episode.md`.
+
 ## Mobile Oberfläche und lokales Studio
 
 ```bash
@@ -160,6 +204,10 @@ bewusst keine neue Demo mit erfundenem Dialog. Details: `docs/lipsync.md`.
 - Szenen aus Regieanweisungen (`SHOT`, `GESTURE`, `EXPRESSION`, `VISEME`)
 - Intro/Abspann über vorhandene MP4-Dateien
 - lokaler Schnitt, Musikbett, Sounddesign und MP4-Export
+- sechs Alter Egos mit eigener Stimme, Tempo, Mimik und Gestik
+- Blinzeln im freigegebenen Kopf ohne Neuziechnung
+- Drehbuchzeilen aus dem iPhone steuern eine komplette Rig-Folge
+- Director's Cut aus Intro + Szene + Abspann
 - Produktionsspeicherung unter `productions/`
 
 ## Offene Aufgaben

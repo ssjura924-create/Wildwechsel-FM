@@ -1,0 +1,39 @@
+{
+  "id": "rig-drehbuch-test",
+  "title": "Kaffee und Kontaktprobleme",
+  "duration": 14.548,
+  "size": [
+    1080,
+    1920
+  ],
+  "fps": 24,
+  "format": "9:16",
+  "beats": [
+    {
+      "ego": "klassisch",
+      "text": "Ich bin Ralle. Und ich kann jeder sein.",
+      "gesture": "talk"
+    },
+    {
+      "ego": "forscher",
+      "text": "Bitte die Mattscheibe polieren!",
+      "gesture": "talk"
+    },
+    {
+      "ego": "mechaniker",
+      "text": "Dat Ding hat wieder Kontaktprobleme.",
+      "gesture": "talk"
+    },
+    {
+      "ego": "detektiv",
+      "text": "Der Chipdieb war der Fernseher. Fall gelöst.",
+      "gesture": "talk"
+    },
+    {
+      "ego": "klassisch",
+      "text": "Wildwechsel FM. Bleibt dran.",
+      "gesture": "talk"
+    }
+  ],
+  "notes": "Drehbuchgesteuerte Rig-Folge; lokale Piper-Stimmen, keine Cloud, keine Veröffentlichung."
+}

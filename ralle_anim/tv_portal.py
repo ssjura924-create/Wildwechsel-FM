@@ -773,7 +773,7 @@ def build_audio(force: bool = False) -> Path:
             "acompressor=threshold=-21dB:ratio=4:attack=5:release=150,"
             "loudnorm=I=-16:TP=-1.5:LRA=8"
         )
-        subprocess.run([_ffmpeg(), "-y", "-i", str(raw), "-af", af,
+        subprocess.run([_ffmpeg(), "-y", "-nostdin", "-i", str(raw), "-af", af,
                         "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le", str(fx)],
                        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     rate = 48000
@@ -815,7 +815,7 @@ def render_video(force: bool = False, preview: bool = False, progress=None) -> P
         return frames_dir
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     cmd = [
-        _ffmpeg(), "-y", "-framerate", str(FPS), "-i", str(frames_dir / "frame_%05d.png"),
+        _ffmpeg(), "-y", "-nostdin", "-framerate", str(FPS), "-i", str(frames_dir / "frame_%05d.png"),
         "-i", str(PROJECT / "mix.wav"), "-c:v", "libx264", "-preset", "medium",
         "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
         "-ar", "48000", "-ac", "2", "-shortest", "-movflags", "+faststart",
@@ -845,7 +845,7 @@ def export_profiles(master: Path = OUTPUT, progress=None) -> tuple[Path, Path]:
         if progress:
             progress(0.05 + 0.45 * i, f"{target.name} wird encodiert")
         cmd = [
-            _ffmpeg(), "-y", "-i", str(master),
+            _ffmpeg(), "-y", "-nostdin", "-i", str(master),
             "-c:v", "libx264", "-preset", "medium", "-b:v", bitrate,
             "-maxrate", maxrate, "-bufsize", bufsize, "-pix_fmt", "yuv420p",
             "-profile:v", "high", "-level", "4.2",

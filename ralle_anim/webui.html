@@ -153,6 +153,26 @@
         <button class="ghost" type="submit" data-produce="0">Nur anlegen</button>
       </div>
     </form>
+    <div class="card" id="rig-card">
+      <h2>Rig-Folge aus Drehbuch</h2>
+      <p class="hint">Kurzes Drehbuch für die feste Ralle-Figur: <code>EGO</code> wechselt das Alter Ego, <code>LINE</code> erzeugt eine lokale deutsche Stimme, <code>GESTURE</code> setzt eine Geste. Alles läuft auf diesem Rechner.</p>
+      <label for="rig-title">Titel</label>
+      <input id="rig-title" type="text" value="Kaffee und Kontaktprobleme" maxlength="80">
+      <label for="rig-script" style="margin-top:10px">Drehbuch</label>
+      <textarea id="rig-script" rows="11" spellcheck="false">TITLE: Kaffee und Kontaktprobleme
+EGO klassisch
+LINE Ich bin Ralle. Und ich kann jeder sein.
+EGO forscher
+LINE Bitte die Mattscheibe polieren!
+EGO mechaniker
+LINE Dat Ding hat wieder Kontaktprobleme.
+EGO detektiv
+LINE Der Chipdieb war der Fernseher. Fall gelöst.
+EGO klassisch
+LINE Wildwechsel FM. Bleibt dran.</textarea>
+      <div class="actions"><button class="primary" id="rig-button" type="button">Rig-Folge rendern</button></div>
+      <div class="note">Maximal 12 Zeilen. Keine Cloud, keine Veröffentlichung. Das Ergebnis erscheint unter „Folgen“.</div>
+    </div>
     <div class="card preview" id="preview-card"><h2>Vorschau</h2><img id="preview-img" alt="Vorschaubild"></div>
   </section>
 
@@ -310,6 +330,19 @@ $('#create-form').addEventListener('submit', async (ev) => {
     refreshProjects();
   } catch (e) { toast(e.message); }
   finally { btns.forEach(b => b.disabled = false); }
+});
+$('#rig-button').addEventListener('click', async () => {
+  const b = $('#rig-button'); b.disabled = true; b.textContent = 'Drehbuch wird gerendert…';
+  try {
+    const res = await api('/api/rig-episode', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({title: $('#rig-title').value, script: $('#rig-script').value})
+    });
+    toast('Rig-Folge gestartet. Der Render läuft lokal.');
+    watchJob(res.job);
+  } catch (e) { toast(e.message); }
+  finally { b.disabled = false; b.textContent = 'Rig-Folge rendern'; }
 });
 $('#test-button').addEventListener('click', async () => {
   const b = $('#test-button'); b.disabled = true; b.textContent = 'Test wird gebaut…';
