@@ -169,3 +169,29 @@ contact sheets and SRT files are tracked. See `docs/studio-progress.md` and
   MP4/TikTok/YouTube/SRT. `_start_tv_portal_job(force=True)` also regenerates
   delivery profiles.
 - Tests: `python3 -m unittest discover -s tests -q` (28 tests, 1 skip).
+
+## Rasterfilm „Durch die Mattscheibe“ (2026-12-06)
+
+- Neues Modul: `ralle_anim/film_short.py`; Produktion:
+  `productions/ralle-tv-portal-film/`; Doku:
+  `docs/film-durch-die-mattscheibe.md`.
+- Verwendet **keine neu gezeichnete Figur**: realistische Platte `07`,
+  freigegebene Posen `pose-couch`, `pose-idle`, `pose-wave`, 3/4-Mesh aus
+  `mesh_character.py` / `mesh_rig.py`, Raum `living-room.jpg`.
+- Kein Vektor-Import, keine Pasted-Mouth-Sprites. Der Mund ist eine
+  Kieferdeformation des freigegebenen Smile; ein vollständig geschlossenes
+  „M“ bleibt eine offene Aufgabe.
+- Master: `output/wildwechsel-ralle-durch-die-mattscheibe-24s-delivery.mp4`
+  (24,0 s, 1080 × 1920, 24 fps, 30,8 MB); Test:
+  `output/wildwechsel-ralle-techniktest-15s.mp4`; branded:
+  `output/wildwechsel-ralle-durch-die-mattscheibe-branded-29s.mp4`.
+- Mobile UI: Downloads unter `/download/ralle-tv-portal-film/{final,techniktest-15s,final-branded}.mp4`;
+  Thumbnail unter `/media/ralle-tv-portal-film/thumbnail.jpg`.
+- Tests: `python3 -m unittest tests.test_film_short -v`; gesamt 42 Tests,
+  1 Skip, OK (2026-12-06).
+- Render: `python3 -m ralle_anim.film_short --render` (576 Frames, CPU);
+  Still/Kontakt: `--still 14.8`, `--contact`.
+- Ton: lokales Piper `models/voice.onnx`; Dialog bei 14,2–16,9 s; Mix
+  −18,6 LUFS, −0,4 dBTP.
+- Offen: echtes geschlossenes M, Realbild-Acting, vollständige
+  Aufsteh-Animation, weitere Gesten, mobiler Render-Button, SRT.

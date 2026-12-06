@@ -131,6 +131,34 @@ die Übergangs-/Schrecksekunde verwendet, nicht als Cartoon-Referenz. Die
 Cartoon-Welt bleibt vollständig bei der freigegebenen Couch-Zeichnung `06`.
 Details und Lizenzprüfung: `docs/ralle-tv-portal.md`.
 
+## „Durch die Mattscheibe“ · Rasterfilm (24 Sekunden)
+
+Der aktuelle Film liegt in `ralle_anim/film_short.py` und
+`productions/ralle-tv-portal-film/`. Er verwendet **keine neu gezeichnete
+Figur**: realistische Platte `07`, die freigegebenen Posen `pose-couch`,
+`pose-idle` und `pose-wave`, das 3/4-Mesh für den stehenden Ralle sowie den
+freigegebenen Raum. Der Sog ist ein lokaler Bildwarp, der Aufprall ein
+Pose-Sprite, die Mimik eine Kieferdeformation der Originalzeichnung.
+
+```bash
+python3 -m ralle_anim.film_short --still 14.8
+python3 -m ralle_anim.film_short --contact
+python3 -m ralle_anim.film_short --render
+python3 -m unittest tests.test_film_short -v
+```
+
+Ergebnis:
+
+- `output/wildwechsel-ralle-durch-die-mattscheibe-24s-delivery.mp4`
+  (24,00 s, 1080 × 1920, 24 fps, H.264/AAC, 30,8 MB)
+- `output/wildwechsel-ralle-techniktest-15s.mp4` (15,00 s, 15,6 MB)
+- `output/wildwechsel-ralle-durch-die-mattscheibe-branded-29s.mp4`
+  (29,30 s mit vorhandenem Intro/Abspann, 30,4 MB)
+
+Die Dateien sind in der mobilen Oberfläche unter **Downloads** verlinkt.
+Details, Zeitplan, Tonmessung und offene Punkte:
+`docs/film-durch-die-mattscheibe.md`.
+
 ## Alter-Ego-Studio (18 Sekunden)
 
 Sechs freigegebene Alter-Ego-Panels werden als Casting-Karten eingesetzt; der

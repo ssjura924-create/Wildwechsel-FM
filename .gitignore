@@ -17,6 +17,10 @@ output/*
 
 # Local studio productions (large, machine-specific; UI/API keeps them)
 productions/*
+!productions/ralle-tv-portal-film/
+productions/ralle-tv-portal-film/*
+!productions/ralle-tv-portal-film/project.json
+!productions/ralle-tv-portal-film/thumbnail.jpg
 !productions/layer-import-test/
 productions/layer-import-test/*
 !productions/layer-import-test/final.mp4

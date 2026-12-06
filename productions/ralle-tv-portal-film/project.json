@@ -1,0 +1,25 @@
+{
+  "id": "ralle-tv-portal-film",
+  "title": "Ralle – Durch die Mattscheibe",
+  "duration": 24.0,
+  "size": [1080, 1920],
+  "fps": 24,
+  "format": "9:16",
+  "voice": "Piper lokal, de_DE-thorsten-high",
+  "dialogue": [
+    {"start": 14.2, "end": 16.894, "text": "Na super. Jetzt bin ich auch noch gezeichnet."},
+    {"start": 19.8, "end": 20.9, "text": "Bis gleich."}
+  ],
+  "deliverables": {
+    "master": "output/wildwechsel-ralle-durch-die-mattscheibe-24s-delivery.mp4",
+    "test_15s": "output/wildwechsel-ralle-techniktest-15s.mp4",
+    "branded_29s": "output/wildwechsel-ralle-durch-die-mattscheibe-branded-29s.mp4"
+  },
+  "sources": {
+    "real": "assets/ralle/realistic/07-real-couch.jpg",
+    "poses": ["pose-couch.png", "pose-idle.png", "pose-wave.png"],
+    "mesh": ["pose-3q.png", "expressions", "mouth-shapes"],
+    "room": "assets/ralle/backgrounds/living-room.jpg"
+  },
+  "notes": "Nur freigegebene Rasterbilder; Mimik per Kieferwarp; kein Vektor-Import; lokal/CPU."
+}
