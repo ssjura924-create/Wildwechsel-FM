@@ -1,0 +1,67 @@
+# Large local model downloads (fetched by workflows, never committed)
+models/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Generated test intermediates; keep the final MP4 and SRT
+output/*
+!output/wildwechsel-ralle-test-15s.mp4
+!output/wildwechsel-ralle-couch-15s.mp4
+!output/captions.srt
+!output/ralle-lipsync-test.mp4
+!output/ralle-lipsync-test-branded.mp4
+!output/ralle-lipsync-test.jpg
+!output/ralle-lipsync-test-contact.jpg
+
+# Local studio productions (large, machine-specific; UI/API keeps them)
+productions/*
+!productions/layer-import-test/
+productions/layer-import-test/*
+!productions/layer-import-test/final.mp4
+!productions/layer-import-test/final-branded.mp4
+!productions/layer-import-test/contact-layer-test.jpg
+!productions/layer-import-test/thumbnail.jpg
+output/000-techniktest/
+output/web-jobs/
+
+# Local voice samples: keep small previews and metadata, not raw model/WAVs
+!productions/voice-samples/
+productions/voice-samples/*
+!productions/voice-samples/*.mp3
+!productions/voice-samples/samples.json
+!productions/voice-samples/README.md
+!productions/voice-samples/timeline/
+productions/voice-samples/timeline/*
+!productions/voice-samples/timeline/lipsync.json
+
+# v3 voice samples and alter-ego inventory (small metadata/previews)
+!productions/voice-samples-v2/
+!productions/voice-samples-v2/*.mp3
+!productions/voice-samples-v2/samples.json
+!productions/voice-samples-v2/README.md
+!productions/alter-egos/
+!productions/alter-egos/*.jpg
+!productions/alter-egos/manifest.json
+!productions/series.json
+
+# Raw WAVs stay local; MP3 previews are tracked
+productions/voice-samples-v2/*.wav
+
+# New episode metadata/previews stay small and reproducible; MP4s remain local
+!productions/ralle-alter-ego-studio/
+productions/ralle-alter-ego-studio/*
+!productions/ralle-alter-ego-studio/project.json
+!productions/ralle-alter-ego-studio/thumbnail.jpg
+!productions/rig-drehbuch-test/
+productions/rig-drehbuch-test/*
+!productions/rig-drehbuch-test/project.json
+!productions/rig-drehbuch-test/thumbnail.jpg
+!productions/rig-drehbuch-test/contact.jpg
+!productions/rig-drehbuch-test/captions.srt
+!productions/ralle-tv-portal-directors-cut/
+productions/ralle-tv-portal-directors-cut/*
+!productions/ralle-tv-portal-directors-cut/project.json
+!productions/ralle-tv-portal-directors-cut/thumbnail.jpg
+!productions/ralle-tv-portal-directors-cut/contact.jpg

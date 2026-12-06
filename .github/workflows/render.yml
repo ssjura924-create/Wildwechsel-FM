@@ -22,7 +22,11 @@ jobs:
           fi
           args=(--gameplay inputs/gameplay.mp4 --output output/wildwechsel.mp4)
           [[ ! -f inputs/voice.wav ]] || args+=(--voice inputs/voice.wav)
-          [[ ! -f inputs/ralle.png ]] || args+=(--ralle inputs/ralle.png)
+          if [[ -f inputs/ralle.png ]]; then
+            args+=(--ralle inputs/ralle.png)
+          elif [[ -f assets/ralle/reference/ralle-front.png ]]; then
+            args+=(--ralle assets/ralle/reference/ralle-front.png)
+          fi
           [[ ! -f inputs/captions.srt ]] || args+=(--subtitles inputs/captions.srt)
           python3 render.py "${args[@]}"
       - uses: actions/upload-artifact@v4

@@ -1,42 +1,59 @@
-name: Ralle Animation Test
+name: Ralle Animation Test (lokal)
+
 on:
   workflow_dispatch:
-    inputs:
-      free_trial_confirmed:
-        description: "Confirm current Agnes account trial price is zero"
-        required: true
-        type: boolean
-        default: false
+  push:
+    paths:
+      - 'ralle_anim/**'
+      - 'tools/produce_studio_test.py'
+      - 'tools/produce_layer_test.py'
+      - 'tests/test_layers.py'
+      - 'docs/layer-rig.md'
+      - 'requirements.txt'
+      - 'assets/ralle/**'
+      - 'assets/intro/**'
+      - '.github/workflows/ralle-animation-test.yml'
+  pull_request:
+    paths:
+      - 'ralle_anim/**'
+      - 'tools/produce_studio_test.py'
+      - 'tools/produce_layer_test.py'
+      - 'tests/test_layers.py'
+      - 'docs/layer-rig.md'
+      - 'requirements.txt'
+      - 'assets/ralle/**'
+      - 'assets/intro/**'
+
 permissions:
   contents: read
+
 jobs:
-  animation:
-    if: inputs.free_trial_confirmed == true
+  local-test:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
-      - name: Generate and retrieve pilot
-        env:
-          AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install local render dependencies
         run: |
-          set -eu
-          test -n "$AGNES_API_KEY"
-          curl --fail --silent --show-error --max-time 60 -X POST https://apihub.agnes-ai.com/v1/videos -H "Authorization: Bearer $AGNES_API_KEY" -H "Content-Type: application/json" -d '{"model":"agnes-video-2.5-flash","prompt":"Photorealistic anthropomorphic raccoon street reporter, expressive paws, natural head and mouth movements, confident comedic gestures, waist-up, evenly lit solid green background, stationary camera, no text, no logos","seconds":"5","mode":"text","size":"720P","aspect_ratio":"9:16","n":1}' > task.json
-          id=$(jq -er '.video_id' task.json)
-          for i in $(seq 1 120); do
-            curl --fail --silent --show-error --max-time 15 --get https://apihub.agnes-ai.com/agnesapi -H "Authorization: Bearer $AGNES_API_KEY" --data-urlencode "video_id=$id" --data-urlencode "model_name=agnes-video-2.5-flash" > result.json
-            status=$(jq -r '.status' result.json)
-            if [ "$status" = completed ]; then
-              url=$(jq -er '.url | select(startswith("https://"))' result.json)
-              curl --fail --silent --show-error --max-time 60 --proto '=https' "$url" -o ralle-test.mp4
-              ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height -of json ralle-test.mp4
-              exit 0
-            fi
-            if [ "$status" = failed ]; then exit 1; fi
-            sleep 2
-          done
-          exit 1
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Render 6-second layer-import test
+        run: python tools/produce_layer_test.py --seconds 15 --id layer-import-test
+      - name: Verify MP4 streams and no subtitle stream
+        run: |
+          ffprobe -v error -show_entries format=duration:stream=codec_name,codec_type,width,height,r_frame_rate \
+            -of json productions/layer-import-test/final.mp4
+          if ffprobe -v error -select_streams s -show_entries stream=index -of csv=p=0 productions/layer-import-test/final.mp4 | grep -q .; then
+            echo 'Unexpected subtitle stream'; exit 1
+          fi
       - uses: actions/upload-artifact@v4
         with:
-          name: ralle-animation-test
-          path: ralle-test.mp4
+          name: ralle-layer-import-test
+          path: productions/layer-import-test/final*.mp4

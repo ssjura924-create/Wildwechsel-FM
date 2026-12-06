@@ -1,0 +1,36 @@
+{
+  "model": "de_DE-thorsten-high",
+  "model_license": "CC0",
+  "source_text": "/workspace/project/Wildwechsel-FM/inputs/ralle-test-narration.txt",
+  "text": [
+    "Hier ist Ralle, Wildwechsel FM!",
+    "Heute testen wir das neue Charakter-Design.",
+    "Teal, Purple, Gelb - und die lila Cap.",
+    "Alles bleibt genau so. Jede Szene. Jeder Auftritt.",
+    "Ralle ist da. Wildwechsel FM.",
+    "Immer Ralle."
+  ],
+  "duration": 15.0,
+  "visemes": 161,
+  "variants": [
+    {
+      "id": "sample-1-warm",
+      "name": "Warm & rau",
+      "wav": "/workspace/project/Wildwechsel-FM/productions/voice-samples/sample-1-warm.wav",
+      "mp3": "/workspace/project/Wildwechsel-FM/productions/voice-samples/sample-1-warm.mp3"
+    },
+    {
+      "id": "sample-2-schnoddrig",
+      "name": "Trocken & schnoddrig",
+      "wav": "/workspace/project/Wildwechsel-FM/productions/voice-samples/sample-2-schnoddrig.wav",
+      "mp3": "/workspace/project/Wildwechsel-FM/productions/voice-samples/sample-2-schnoddrig.mp3"
+    },
+    {
+      "id": "sample-3-frech",
+      "name": "Hell & frech",
+      "wav": "/workspace/project/Wildwechsel-FM/productions/voice-samples/sample-3-frech.wav",
+      "mp3": "/workspace/project/Wildwechsel-FM/productions/voice-samples/sample-3-frech.mp3"
+    }
+  ],
+  "note": "Drei Klangvarianten derselben freigegebenen Textzeilen; keine neuen Dialoge."
+}

@@ -1,0 +1,83 @@
+{
+  "character": "ralle",
+  "version": "2.0.0",
+  "generator": "manual crop of approved hand-drawn source sheets; no character drawing",
+  "source_main": "source/01_Cartoon_Original.jpg",
+  "files": [
+    {
+      "path": "reference/ralle-front.png",
+      "sha256": "77efcea727996e8d58c84bc57db0d3cb5c1432dd979d3cb3e7fd2fe5b00eeac1",
+      "bytes": 171452
+    },
+    {
+      "path": "poses/ralle-poses.jpg",
+      "sha256": "05cd8d16b57f69a4f66dcc5e2a67ca13a869dcdb15016caebafc38b249fa5d4b",
+      "bytes": 315360
+    },
+    {
+      "path": "expressions/ralle-expressions.jpg",
+      "sha256": "a63c27c100b1a13d9eb4715668bd754adc61957686fbca6628e7ec8c9fa73238",
+      "bytes": 312185
+    },
+    {
+      "path": "mouth-shapes/ralle-visemes.jpg",
+      "sha256": "a63c27c100b1a13d9eb4715668bd754adc61957686fbca6628e7ec8c9fa73238",
+      "bytes": 312185
+    },
+    {
+      "path": "backgrounds/couch-scene.jpg",
+      "sha256": "a9cfd9ebc12e3e2f91e27975b3cc4eaa14c624c2a540f900a8dfee56ae669dee",
+      "bytes": 317203
+    },
+    {
+      "path": "poses/pose-3q.png",
+      "sha256": "0d76b6bea5827fd8ad26db9b34b10c822ded3de0e0d08b799656bb953180669e",
+      "bytes": 178158
+    },
+    {
+      "path": "poses/pose-back.png",
+      "sha256": "1d4fe7abf5602e846e5403a28c78e1573d71fb99805e11782cee1daf8b88fb18",
+      "bytes": 143161
+    },
+    {
+      "path": "poses/pose-back34.png",
+      "sha256": "8a936281460d58130e27965eb5e9d09cf448f7a6995b77395f2f3711398c6bf9",
+      "bytes": 138622
+    },
+    {
+      "path": "poses/pose-couch.png",
+      "sha256": "523a0bc1e4bda75ad2f41acff43ffc75f096a7e2a633f24bcbff6dadcd46b679",
+      "bytes": 237916
+    },
+    {
+      "path": "poses/pose-idle.png",
+      "sha256": "77efcea727996e8d58c84bc57db0d3cb5c1432dd979d3cb3e7fd2fe5b00eeac1",
+      "bytes": 171452
+    },
+    {
+      "path": "poses/pose-point.png",
+      "sha256": "212df883d27229737b1b8e1579f1a1a66126c09c1f97dd6cb9b0330bfac3f793",
+      "bytes": 169632
+    },
+    {
+      "path": "poses/pose-run.png",
+      "sha256": "c756980b4ee7118d578337ec80ac6c9db53797f4b5db050a28f349a0d7570f66",
+      "bytes": 213306
+    },
+    {
+      "path": "poses/pose-side.png",
+      "sha256": "6e980503480bc7dfbc51741860c06e2faab678faf5aa498947a184015c22de29",
+      "bytes": 143541
+    },
+    {
+      "path": "poses/pose-wave.png",
+      "sha256": "a41a9a298eb60b5e205aa9830798d2f1c355b9337f4c1f2f850b17e31389e60e",
+      "bytes": 158990
+    },
+    {
+      "path": "backgrounds/neutral-paper.png",
+      "sha256": "a5ae3bc6c89ae85bad27d2cda905647a2baf23b1b16a03727a0ef5583554592d",
+      "bytes": 13813
+    }
+  ]
+}

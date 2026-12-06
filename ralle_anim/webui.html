@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0b16">
+<title>Wildwechsel FM – Ralle Studio</title>
+<style>
+  :root {
+    --ink: #f4ecd9;
+    --muted: #b7aec7;
+    --bg: #0d0b16;
+    --panel: rgba(28, 24, 43, .86);
+    --line: rgba(244, 236, 217, .16);
+    --teal: #17b8ae;
+    --purple: #6d3ca4;
+    --yellow: #f2c94c;
+    --danger: #e66a5a;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--ink); }
+  body {
+    font-family: ui-rounded, "Avenir Next", "Segoe UI", system-ui, sans-serif;
+    background:
+      radial-gradient(900px 500px at 90% -10%, rgba(109, 60, 164, .42), transparent 65%),
+      radial-gradient(700px 400px at -10% 20%, rgba(23, 184, 174, .16), transparent 60%),
+      var(--bg);
+    padding: max(14px, env(safe-area-inset-top)) 14px 110px;
+  }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; max-width: 760px; margin: 0 auto 18px; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .mark {
+    width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center;
+    background: var(--purple); border: 2px solid var(--ink); font-weight: 900; letter-spacing: -.04em;
+    box-shadow: 0 0 0 3px rgba(242, 201, 76, .22);
+  }
+  .brand strong { display: block; font-size: 15px; letter-spacing: .04em; }
+  .brand span { display: block; color: var(--muted); font-size: 12px; margin-top: 1px; }
+  .health { font-size: 11px; color: var(--muted); text-align: right; line-height: 1.4; }
+  .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--teal); margin-right: 5px; box-shadow: 0 0 10px var(--teal); }
+  main { max-width: 760px; margin: 0 auto; }
+  .hero { padding: 8px 4px 18px; }
+  .kicker { color: var(--yellow); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; font-weight: 800; }
+  h1 { font-size: clamp(28px, 8vw, 44px); line-height: .98; margin: 6px 0 10px; letter-spacing: -.045em; }
+  .lede { color: var(--muted); font-size: 15px; line-height: 1.55; margin: 0; max-width: 56ch; }
+  .tabs { display: flex; gap: 6px; background: rgba(255,255,255,.045); border: 1px solid var(--line); padding: 5px; border-radius: 999px; margin: 18px 0 16px; }
+  .tabs button { flex: 1; border: 0; background: transparent; color: var(--muted); padding: 11px 8px; border-radius: 999px; font: inherit; font-weight: 700; font-size: 13px; }
+  .tabs button.on { background: var(--ink); color: #17131f; }
+  .panel { display: none; }
+  .panel.on { display: block; animation: rise .22s ease both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(7px); } }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin-bottom: 12px; backdrop-filter: blur(12px); }
+  .card h2 { margin: 0 0 4px; font-size: 17px; letter-spacing: -.02em; }
+  .card p.hint { margin: 0 0 14px; color: var(--muted); font-size: 12.5px; line-height: 1.5; }
+  .grid { display: grid; gap: 10px; }
+  @media (min-width: 620px) { .grid.two { grid-template-columns: 1fr 1fr; } }
+  label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin: 0 0 5px; letter-spacing: .02em; }
+  input[type=text], input[type=number], select, textarea {
+    width: 100%; background: rgba(0,0,0,.26); color: var(--ink); border: 1px solid var(--line);
+    border-radius: 12px; padding: 12px; font: inherit; font-size: 15px; outline: none;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(23,184,174,.13); }
+  textarea { min-height: 92px; resize: vertical; line-height: 1.45; }
+  input[type=file] { width: 100%; font-size: 12px; color: var(--muted); background: rgba(0,0,0,.18); border: 1px dashed var(--line); border-radius: 12px; padding: 10px; }
+  input[type=file]::file-selector-button { background: rgba(244,236,217,.1); border: 0; color: var(--ink); border-radius: 8px; padding: 8px 10px; margin-right: 8px; font: inherit; font-size: 12px; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .row > * { flex: 1; min-width: 145px; }
+  .check { display: flex; align-items: center; gap: 9px; font-size: 13px; color: var(--ink); margin: 10px 0; }
+  .check input { width: 18px; height: 18px; accent-color: var(--teal); }
+  button.primary, button.ghost {
+    border: 0; border-radius: 12px; padding: 13px 16px; font: inherit; font-weight: 800; font-size: 14px;
+  }
+  button.primary { background: var(--yellow); color: #19130a; box-shadow: 0 8px 24px rgba(242,201,76,.16); }
+  button.ghost { background: rgba(244,236,217,.1); color: var(--ink); border: 1px solid var(--line); }
+  button:disabled { opacity: .45; }
+  .actions { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 14px; }
+  .note { border-left: 3px solid var(--yellow); padding: 9px 11px; background: rgba(242,201,76,.07); border-radius: 0 10px 10px 0; font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .project { display: grid; grid-template-columns: 84px 1fr; gap: 12px; align-items: center; }
+  .project img { width: 84px; height: 112px; object-fit: cover; border-radius: 10px; background: #221d31; }
+  .project h3 { margin: 0 0 5px; font-size: 15px; }
+  .project .meta { color: var(--muted); font-size: 11.5px; line-height: 1.5; }
+  .project .links { margin-top: 8px; display: flex; gap: 10px; flex-wrap: wrap; font-size: 12px; }
+  .project a { color: var(--teal); text-decoration: none; font-weight: 700; }
+  .empty { color: var(--muted); font-size: 13px; }
+  .downloads { display: grid; gap: 10px; }
+  .download-row { display: grid; grid-template-columns: 64px 1fr; gap: 12px; align-items: center; padding: 10px; border: 1px solid var(--line); border-radius: 14px; background: rgba(0,0,0,.18); text-decoration: none; }
+  .download-row:active { transform: scale(.99); }
+  .download-row img { width: 64px; height: 88px; object-fit: cover; border-radius: 8px; background: #221d31; }
+  .download-copy strong { display: block; font-size: 14px; line-height: 1.25; }
+  .download-copy span { display: block; color: var(--muted); font-size: 11.5px; line-height: 1.45; margin-top: 3px; }
+  .download-copy em { display: block; color: var(--yellow); font-style: normal; font-weight: 800; font-size: 12px; margin-top: 6px; }
+  .preview { margin-top: 12px; display: none; }
+  .preview img { width: 100%; border-radius: 14px; border: 1px solid var(--line); }
+  .jobbar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    background: rgba(13,11,22,.94); border-top: 1px solid var(--line);
+    padding: 11px 14px max(11px, env(safe-area-inset-bottom)); backdrop-filter: blur(16px);
+    transform: translateY(105%); transition: transform .25s ease;
+  }
+  .jobbar.on { transform: translateY(0); }
+  .jobbar .inner { max-width: 760px; margin: 0 auto; }
+  .jobtop { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; color: var(--muted); }
+  .bar { height: 7px; background: rgba(255,255,255,.09); border-radius: 99px; margin: 8px 0; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, var(--teal), var(--yellow)); transition: width .3s; }
+  .jobmsg { font-size: 12px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .toast { position: fixed; left: 50%; top: 16px; transform: translate(-50%, -140%); background: var(--ink); color: #19130a; padding: 10px 14px; border-radius: 12px; font-size: 13px; font-weight: 700; z-index: 60; transition: transform .25s; max-width: 90vw; text-align: center; }
+  .toast.on { transform: translate(-50%, 0); }
+  .small { font-size: 11px; color: var(--muted); }
+  a { color: inherit; }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><div class="mark">WF</div><div><strong>WILDWECHSEL FM</strong><span>Ralle Studio · lokal</span></div></div>
+  <div class="health" id="health"><span class="dot"></span>prüfe…</div>
+</div>
+<main>
+  <section class="hero">
+    <div class="kicker">Handgezeichnet · 1980er · deutsch</div>
+    <h1>Ralle produziert.<br>Du drückst nur.</h1>
+    <p class="lede">Eigene Zeichnungen importieren, Szenen aus dem Drehbuch bauen, Stimme und Musik mischen und als MP4 für TikTok und YouTube exportieren. Alles auf diesem Rechner, ohne Cloud und ohne Abo.</p>
+  </section>
+
+  <nav class="tabs" aria-label="Bereiche">
+    <button class="on" data-tab="neu">Neue Folge</button>
+    <button data-tab="folgen">Folgen</button>
+    <button data-tab="downloads">Downloads</button>
+    <button data-tab="test">Techniktest</button>
+  </nav>
+
+  <section class="panel on" id="panel-neu">
+    <form class="card" id="create-form">
+      <h2>Neue Produktion</h2>
+      <p class="hint">Pflicht: ein detailliertes Hintergrundbild und eine Charakterzeichnung. Lade optional ein transparentes Layer-Rig hoch (base/body, head, Arme, Schwanz, Augen, Mund) oder Pose-/Mimik-Keyframes. Das Studio bewegt nur deine Originalzeichnungen; es zeichnet keine Ersatzfigur und erfindet keinen Dialog.</p>
+      <div class="grid two">
+        <div><label for="title">Titel</label><input id="title" name="title" type="text" value="Ralle auf Sendung" maxlength="80" required></div>
+        <div><label for="duration">Länge (Sekunden)</label>
+          <select id="duration" name="duration"><option value="8">8 s · Test</option><option value="10">10 s</option><option value="15" selected>15 s · Short</option><option value="30">30 s</option></select>
+        </div>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <div><label for="format">Format</label><select id="format" name="format"><option value="9:16" selected>9:16 · TikTok / Reels</option><option value="16:9">16:9 · YouTube</option><option value="1:1">1:1 · Feed</option></select></div>
+        <div><label for="episode">Folgennummer</label><input id="episode" name="episode" type="text" placeholder="z. B. 004" maxlength="12"></div>
+      </div>
+      <div style="margin-top:12px"><label for="background">Hintergrundbild (JPG/PNG/WebP)</label><input id="background" name="background" type="file" accept="image/*" required></div>
+      <div style="margin-top:10px"><label for="reference">Charakterzeichnung (transparentes PNG empfohlen)</label><input id="reference" name="reference" type="file" accept="image/png,image/webp,image/jpeg" required></div>
+      <div style="margin-top:10px"><label for="rig">Layer-Rig (mehrere transparente PNGs: base.png, body.png, head.png, arm-left.png, arm-right.png, tail.png, eyes-open.png, eyes-closed.png, mouth-rest.png)</label><input id="rig" name="rig" type="file" accept="image/png,image/webp" multiple></div>
+      <div style="margin-top:10px"><label for="rigmeta">Rig-Metadaten (optional, rig.json mit Pivots und Z-Reihenfolge)</label><input id="rigmeta" name="rigmeta" type="file" accept="application/json,.json"></div>
+      <div style="margin-top:10px"><label for="poses">Pose-Keyframes (mehrere, Namen wie pose-wave.png)</label><input id="poses" name="poses" type="file" accept="image/png,image/webp" multiple></div>
+      <div style="margin-top:10px"><label for="expressions">Kopf-/Mimik-Keyframes (Namen wie head-happy.png)</label><input id="expressions" name="expressions" type="file" accept="image/png,image/webp" multiple></div>
+      <div class="row" style="margin-top:10px">
+        <div><label for="voice">Stimme (WAV/M4A/MP3)</label><input id="voice" name="voice" type="file" accept="audio/*"></div>
+        <div><label for="music">Musik (WAV/M4A/MP3)</label><input id="music" name="music" type="file" accept="audio/*"></div>
+      </div>
+      <div style="margin-top:10px"><label for="direction">Drehbuch / Regie (optional)</label><textarea id="direction" name="direction" placeholder="SHOT 0-2 wide&#10;SHOT 2-4 low&#10;GESTURE 2 wave&#10;SHOT 4-6 close&#10;EXPRESSION 4 surprised&#10;VISEME 4.2 A&#10;VISEME 4.5 M"></textarea></div>
+      <label class="check"><input id="testsound" name="testsound" type="checkbox" value="1"> Testton und Testmusik erzeugen, wenn keine Audiodatei vorliegt</label>
+      <div class="note">Keine automatische Veröffentlichung. Lade nur Bilder, Stimmen und Musik hoch, deren Rechte du besitzt. Der Export bleibt lokal.</div>
+      <div class="actions">
+        <button class="primary" type="submit" data-produce="1">Anlegen & produzieren</button>
+        <button class="ghost" type="submit" data-produce="0">Nur anlegen</button>
+      </div>
+    </form>
+    <div class="card" id="rig-card">
+      <h2>Rig-Folge aus Drehbuch</h2>
+      <p class="hint">Kurzes Drehbuch für die feste Ralle-Figur: <code>EGO</code> wechselt das Alter Ego, <code>LINE</code> erzeugt eine lokale deutsche Stimme, <code>GESTURE</code> setzt eine Geste. Alles läuft auf diesem Rechner.</p>
+      <label for="rig-title">Titel</label>
+      <input id="rig-title" type="text" value="Kaffee und Kontaktprobleme" maxlength="80">
+      <label for="rig-script" style="margin-top:10px">Drehbuch</label>
+      <textarea id="rig-script" rows="11" spellcheck="false">TITLE: Kaffee und Kontaktprobleme
+EGO klassisch
+LINE Ich bin Ralle. Und ich kann jeder sein.
+EGO forscher
+LINE Bitte die Mattscheibe polieren!
+EGO mechaniker
+LINE Dat Ding hat wieder Kontaktprobleme.
+EGO detektiv
+LINE Der Chipdieb war der Fernseher. Fall gelöst.
+EGO klassisch
+LINE Wildwechsel FM. Bleibt dran.</textarea>
+      <div class="actions"><button class="primary" id="rig-button" type="button">Rig-Folge rendern</button></div>
+      <div class="note">Maximal 12 Zeilen. Keine Cloud, keine Veröffentlichung. Das Ergebnis erscheint unter „Folgen“.</div>
+    </div>
+    <div class="card preview" id="preview-card"><h2>Vorschau</h2><img id="preview-img" alt="Vorschaubild"></div>
+  </section>
+
+  <section class="panel" id="panel-folgen">
+    <div class="card"><h2>Bisherige Folgen</h2><p class="hint">Fertige MP4s bleiben auf diesem Rechner. Öffne sie direkt auf dem iPhone oder lade sie herunter.</p><div id="projects"><p class="empty">Noch keine Folge produziert.</p></div></div>
+  </section>
+
+  <section class="panel" id="panel-downloads">
+    <div class="card">
+      <h2>Direkt-Downloads</h2>
+      <p class="hint">Alle vier fertig gerenderten MP4s in einer Ansicht. Tippe auf eine Zeile, um die Datei auf dem iPhone zu öffnen oder zu laden. Die Dateien liegen lokal auf diesem Rechner; es gibt keine Cloud und keine Kosten.</p>
+      <div class="downloads">
+        <a class="download-row" href="/download/ralle-tv-transition-rig/final.mp4" download="wildwechsel-15s-techniktest.mp4">
+          <img src="/media/ralle-tv-transition-rig/thumbnail.jpg" alt="15-Sekunden-Techniktest">
+          <div class="download-copy"><strong>15-Sekunden-Techniktest</strong><span>15,0 s · 1080 × 1920 · H.264/AAC · 33 MB</span><em>MP4 laden</em></div>
+        </a>
+        <a class="download-row" href="/download/ralle-alter-ego-studio/final.mp4" download="wildwechsel-alter-ego-studio.mp4">
+          <img src="/media/ralle-alter-ego-studio/thumbnail.jpg" alt="Alter-Ego-Studio">
+          <div class="download-copy"><strong>Alter-Ego-Studio</strong><span>18,03 s · 1080 × 1920 · H.264/AAC · 17 MB</span><em>MP4 laden</em></div>
+        </a>
+        <a class="download-row" href="/download/rig-drehbuch-test/final.mp4" download="wildwechsel-kaffee-kontaktprobleme.mp4">
+          <img src="/media/rig-drehbuch-test/thumbnail.jpg" alt="Kaffee und Kontaktprobleme">
+          <div class="download-copy"><strong>Kaffee und Kontaktprobleme</strong><span>14,55 s · 1080 × 1920 · H.264/AAC · 7 MB</span><em>MP4 laden</em></div>
+        </a>
+        <a class="download-row" href="/download/ralle-tv-portal-directors-cut/final.mp4" download="wildwechsel-directors-cut-29s.mp4">
+          <img src="/media/ralle-tv-portal-directors-cut/thumbnail.jpg" alt="Director's Cut">
+          <div class="download-copy"><strong>Durch die Mattscheibe · Director's Cut</strong><span>29,30 s · 1080 × 1920 · H.264/AAC · 45 MB</span><em>MP4 laden</em></div>
+        </a>
+      </div>
+      <div class="note" style="margin-top:12px">iPhone-Tipp: Nach dem Öffnen über „Teilen“ → „In Dateien sichern“ speichern. Die Wiedergabe startet direkt aus dem lokalen Studio.</div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-test">
+    <div class="card">
+      <h2>TV-Portal · 24 Sekunden</h2>
+      <p class="hint">Ralle wird vom Fernseher durch die Mattscheibe gezogen: realistische Couch-Platte, Sog, Cartoon-Aufprall, Aufstehen, deutscher Dialog, gezeichnete Lippen und lokaler Sound. Der Render läuft auf diesem Rechner und kann einige Minuten dauern.</p>
+      <div class="actions"><button class="primary" id="tv-button" type="button">TV-Portal starten</button></div>
+    </div>
+    <div class="card">
+      <h2>Couch-Szene · 15 Sekunden</h2>
+      <p class="hint">Die freigegebene Couch-Szene mit Ralle, Chipstüte, Fernbedienung, TV-Insert, Mimik und lokalem Sound. Kein Dialog, keine eingebrannten Untertitel, keine neuen Figuren. Wenn die Szene bereits gerendert ist, wird sie sofort verlinkt; sonst startet der lokale Render (mehrere Minuten).</p>
+      <div class="actions"><button class="primary" id="couch-button" type="button">Couch-Szene starten</button></div>
+    </div>
+    <div class="card">
+      <h2>Layer-Import-Test</h2>
+      <p class="hint">Der Test importiert die originale Ralle-Referenz als Zeichnung, die offiziellen Pose-Keyframes, einen vorhandenen Hintergrund und einen synthetischen, dialogfreien Testton. Er prüft den Layer-Import, organische Bewegung, filmische Kamera, Tonmischung und MP4-Export. Kein Couch-Set, kein Dialog, keine eingebrannten Untertitel, keine Veröffentlichung.</p>
+      <div class="note">Erwartet: 1080 × 1920, 24 fps, H.264 + AAC. Das Ergebnis erscheint unten und unter „Folgen“.</div>
+      <div class="actions"><button class="primary" id="test-button" type="button">Layer-Test starten</button></div>
+    </div>
+    <div class="card">
+      <h2>Lippensynchronisation</h2>
+      <p class="hint">15-Sekunden-Test mit der freigegebenen Zeichenversion, den offiziellen Mundformen und einer lokalen deutschen Piper-Stimme. Der Text ist vorhanden, nicht neu erfunden. Keine eingebrannten Untertitel.</p>
+      <div class="actions"><button class="primary" id="lipsync-button" type="button">Lipsync-Test starten</button></div>
+    </div>
+    <div class="card">
+      <h2>Drei Stimmproben</h2>
+      <p class="hint">Lokale technische Stimmproben, kein Dialog. Bitte anhören und eine Richtung wählen; die Auswahl wird noch nicht automatisch gesperrt.</p>
+      <p><strong>1 · Warm &amp; rau</strong></p>
+      <audio controls preload="metadata" src="/media/voice-samples-v2/ralle-stimme-warm-rau.mp3"></audio>
+      <p><strong>2 · Trocken &amp; schnoddrig</strong></p>
+      <audio controls preload="metadata" src="/media/voice-samples-v2/ralle-stimme-trocken-schnoddrig.mp3"></audio>
+      <p><strong>3 · Frech &amp; hell</strong></p>
+      <audio controls preload="metadata" src="/media/voice-samples-v2/ralle-stimme-frech-hell.mp3"></audio>
+    </div>
+    <div class="card"><h2>Was der Test nicht ist</h2><p class="hint">Kein fertiger Sketch. Die Stimme ist eine lokale Teststimme, keine endgültige Besetzung. Echte Folgen brauchen eine freigegebene Stimme und ein geprüftes Drehbuch.</p></div>
+  </section>
+</main>
+
+<div class="jobbar" id="jobbar"><div class="inner">
+  <div class="jobtop"><span id="job-title">Produktion</span><span id="job-pct">0 %</span></div>
+  <div class="bar"><i id="job-fill"></i></div>
+  <div class="jobmsg" id="job-msg">warte…</div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+let currentJob = null;
+
+function toast(text) {
+  const el = $('#toast'); el.textContent = text; el.classList.add('on');
+  clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 3800);
+}
+function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+async function api(path, opts={}) {
+  const res = await fetch(path, opts);
+  const type = res.headers.get('content-type') || '';
+  const data = type.includes('json') ? await res.json() : await res.text();
+  if (!res.ok) throw new Error(data.error || data || ('HTTP ' + res.status));
+  return data;
+}
+function showTab(name) {
+  $$('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === name));
+  $$('.panel').forEach(p => p.classList.toggle('on', p.id === 'panel-' + name));
+}
+$$('.tabs button').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
+
+async function refreshHealth() {
+  try {
+    const s = await api('/api/status');
+    $('#health').innerHTML = `<span class="dot"></span>${s.ffmpeg ? 'FFmpeg bereit' : 'FFmpeg fehlt'}<br>${s.projects.length} Folge(n)`;
+  } catch (e) { $('#health').innerHTML = '<span class="dot" style="background:#e66a5a"></span>Server?'; }
+}
+async function refreshProjects() {
+  try {
+    const s = await api('/api/status');
+    const box = $('#projects');
+    const couch = s.couch ? `
+      <div class="card" style="background:rgba(0,0,0,.13);padding:12px;margin:10px 0">
+        <div class="project">
+          <img src="${esc(s.couch.thumbnail || '')}" alt="" onerror="this.style.opacity=.15">
+          <div><h3>${esc(s.couch.title)}</h3><div class="meta">${esc(s.couch.id)} · ${s.couch.duration} s · 1080 × 1920</div>
+          <div class="links"><a href="${esc(s.couch.video)}" target="_blank" rel="noopener">Video öffnen</a>${s.couch.branded ? `<a href="${esc(s.couch.branded)}" target="_blank" rel="noopener">Mit Intro &amp; Abspann</a>` : ''}${s.couch.tiktok ? `<a href="${esc(s.couch.tiktok)}" target="_blank" rel="noopener">TikTok-Fassung</a>` : ''}${s.couch.youtube ? `<a href="${esc(s.couch.youtube)}" target="_blank" rel="noopener">YouTube-Fassung</a>` : ''}${s.couch.contact ? `<a href="${esc(s.couch.contact)}" target="_blank" rel="noopener">Kontaktbogen</a>` : ''}</div></div>
+        </div>
+      </div>` : '';
+    if (!s.projects.length && !s.couch) { box.innerHTML = '<p class="empty">Noch keine Folge produziert.</p>'; return; }
+    box.innerHTML = couch + s.projects.map(p => `
+      <div class="card" style="background:rgba(0,0,0,.13);padding:12px;margin:10px 0">
+        <div class="project">
+          <img src="${esc(p.thumbnail || '')}" alt="" onerror="this.style.opacity=.15">
+          <div><h3>${esc(p.title)}</h3><div class="meta">${esc(p.id)} · ${p.duration ? p.duration + ' s' : ''} · ${p.size ? p.size.join(' × ') : ''}</div>
+          <div class="links">${p.video ? `<a href="${esc(p.video)}" target="_blank" rel="noopener">Video öffnen</a><a href="/download/${encodeURIComponent(p.id)}/final.mp4">MP4 laden</a>` : '<span class="small">noch kein MP4</span>'}${p.branded ? `<a href="${esc(p.branded)}" target="_blank" rel="noopener">Mit Intro &amp; Abspann</a>` : ''}${p.tiktok ? `<a href="${esc(p.tiktok)}" target="_blank" rel="noopener">TikTok-Fassung</a>` : ''}${p.youtube ? `<a href="${esc(p.youtube)}" target="_blank" rel="noopener">YouTube-Fassung</a>` : ''}${p.captions ? `<a href="${esc(p.captions)}" target="_blank" rel="noopener">Untertitel (.srt)</a>` : ''}</div></div>
+        </div>
+        <div class="actions"><button class="ghost" type="button" onclick="previewProject('${esc(p.id)}')">Vorschau</button>${p.video ? '' : `<button class="ghost" type="button" onclick="produceProject('${esc(p.id)}')">Produzieren</button>`}</div>
+      </div>`).join('');
+  } catch (e) { /* ignore */ }
+}
+async function previewProject(id) {
+  try {
+    const data = await api(`/api/projects/${encodeURIComponent(id)}/preview?t=2`, {method:'POST'});
+    $('#preview-img').src = data.image + '?v=' + Date.now();
+    $('#preview-card').style.display = 'block';
+    $('#preview-card').scrollIntoView({behavior:'smooth', block:'center'});
+  } catch (e) { toast(e.message); }
+}
+async function produceProject(id) {
+  try {
+    const data = await api(`/api/projects/${encodeURIComponent(id)}/produce`, {method:'POST'});
+    watchJob(data.job);
+  } catch (e) { toast(e.message); }
+}
+function watchJob(id) {
+  currentJob = id;
+  $('#jobbar').classList.add('on');
+  $('#job-title').textContent = 'Produktion läuft';
+  $('#job-fill').style.width = '0%'; $('#job-pct').textContent = '0 %'; $('#job-msg').textContent = 'Start…';
+  clearInterval(window._jobTimer);
+  window._jobTimer = setInterval(async () => {
+    try {
+      const j = await api('/api/jobs/' + encodeURIComponent(id));
+      const pct = Math.round((j.progress || 0) * 100);
+      $('#job-fill').style.width = pct + '%'; $('#job-pct').textContent = pct + ' %';
+      $('#job-msg').textContent = j.message || j.status;
+      if (j.status === 'done' || j.status === 'error') {
+        clearInterval(window._jobTimer);
+        $('#job-title').textContent = j.status === 'done' ? 'Fertig' : 'Fehler';
+        if (j.status === 'done') {
+          toast('MP4 fertig: ' + (j.result?.video || ''));
+          if (j.result?.video) {
+            const a = document.createElement('a'); a.href = j.result.video; a.target = '_blank'; a.textContent = 'Video öffnen';
+            $('#job-msg').innerHTML = ''; $('#job-msg').appendChild(a);
+          }
+          refreshProjects();
+        } else { toast(j.message || 'Produktion fehlgeschlagen'); }
+      }
+    } catch (e) { /* keep polling */ }
+  }, 1100);
+}
+$('#create-form').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  const produce = ev.submitter?.dataset.produce === '1';
+  const fd = new FormData(ev.currentTarget);
+  fd.set('produce', produce ? '1' : '0');
+  const btns = $$('#create-form button'); btns.forEach(b => b.disabled = true);
+  try {
+    const res = await api('/api/projects', {method:'POST', body:fd});
+    toast(produce ? 'Projekt angelegt, Produktion startet…' : 'Projekt angelegt.');
+    if (res.job) watchJob(res.job);
+    refreshProjects();
+  } catch (e) { toast(e.message); }
+  finally { btns.forEach(b => b.disabled = false); }
+});
+$('#rig-button').addEventListener('click', async () => {
+  const b = $('#rig-button'); b.disabled = true; b.textContent = 'Drehbuch wird gerendert…';
+  try {
+    const res = await api('/api/rig-episode', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({title: $('#rig-title').value, script: $('#rig-script').value})
+    });
+    toast('Rig-Folge gestartet. Der Render läuft lokal.');
+    watchJob(res.job);
+  } catch (e) { toast(e.message); }
+  finally { b.disabled = false; b.textContent = 'Rig-Folge rendern'; }
+});
+$('#test-button').addEventListener('click', async () => {
+  const b = $('#test-button'); b.disabled = true; b.textContent = 'Test wird gebaut…';
+  try {
+    const res = await api('/api/test-layer?duration=6', {method:'POST'});
+    watchJob(res.job);
+    showTab('test');
+  } catch (e) { toast(e.message); }
+  finally { b.disabled = false; b.textContent = 'Layer-Test starten'; }
+});
+$('#tv-button').addEventListener('click', async () => {
+  const b = $('#tv-button'); b.disabled = true; b.textContent = 'TV-Portal startet…';
+  try {
+    const res = await api('/api/tv-portal', {method:'POST'});
+    watchJob(res.job);
+    showTab('test');
+  } catch (e) { toast(e.message); }
+  finally { b.disabled = false; b.textContent = 'TV-Portal starten'; }
+});
+$('#couch-button').addEventListener('click', async () => {
+  const b = $('#couch-button'); b.disabled = true; b.textContent = 'Couch-Szene startet…';
+  try {
+    const res = await api('/api/test-couch', {method:'POST'});
+    watchJob(res.job);
+    showTab('test');
+  } catch (e) { toast(e.message); }
+  finally { b.disabled = false; b.textContent = 'Couch-Szene starten'; }
+});
+$('#lipsync-button').addEventListener('click', async () => {
+  const b = $('#lipsync-button'); b.disabled = true; b.textContent = 'Lipsync-Test startet…';
+  try {
+    const res = await api('/api/test-lipsync', {method:'POST'});
+    watchJob(res.job);
+    showTab('test');
+  } catch (e) { toast(e.message); }
+  finally { b.disabled = false; b.textContent = 'Lipsync-Test starten'; }
+});
+refreshHealth(); refreshProjects();
+</script>
+</body>
+</html>

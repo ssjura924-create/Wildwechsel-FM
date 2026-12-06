@@ -1,0 +1,87 @@
+{
+  "schema_version": "2.0.0",
+  "status": "locked",
+  "source_of_truth": "source/01_Cartoon_Original.jpg",
+  "change_control": "Only the client-approved hand-drawn source files may be used. The pipeline crops and moves those pixels; it never redraws or restyles Ralle.",
+  "character": {
+    "id": "ralle",
+    "name": "Ralle",
+    "show": "Wildwechsel FM",
+    "species": "anthropomorphic raccoon",
+    "role": "radio host and street reporter"
+  },
+  "canon": {
+    "face": "Grey raccoon face with dark bandit mask, cream muzzle and cheek areas, large expressive eyes and a wide mouth.",
+    "fur": "Warm grey fur with a dark mask; cream muzzle, brow patches and inner ears; bushy ringed tail.",
+    "body": "Compact cartoon body, large head, short legs, oversized sneakers and expressive hands.",
+    "clothing": "Blue tracksuit with pink/magenta and turquoise stripes, yellow zipper, purple cap with pink brim, white sneakers.",
+    "style": "Hand-drawn 1980s/1990s Saturday-morning cartoon; thick ink outlines and flat cel shading.",
+    "headwear": "Purple cap with a pink brim, worn slightly tilted.",
+    "tail": "Thick bushy tail with dark and light rings."
+  },
+  "palette": {
+    "ink": "#241E24",
+    "fur_grey": "#8A7B72",
+    "fur_dark": "#4A3F3D",
+    "cream": "#F5E6C8",
+    "mask": "#2B2528",
+    "blue": "#2546B8",
+    "pink": "#E23D7A",
+    "turquoise": "#18B8C4",
+    "purple": "#8B2E9E",
+    "cap_brim": "#D95A9A",
+    "yellow": "#F4C542",
+    "sneaker": "#F2EBDD",
+    "mouth": "#8C2632",
+    "tongue": "#E05B63"
+  },
+  "assets": {
+    "source": "assets/ralle/source/",
+    "realistic": "assets/ralle/realistic/",
+    "reference": "assets/ralle/reference/",
+    "poses": "assets/ralle/poses/",
+    "expressions": "assets/ralle/expressions/",
+    "mouth_shapes": "assets/ralle/mouth-shapes/",
+    "backgrounds": "assets/ralle/backgrounds/"
+  },
+  "pipeline": {
+    "reference": "reference/ralle-front.png",
+    "poses": "poses/pose-*.png",
+    "expressions": "expressions/ralle-expressions.jpg",
+    "mouth_shapes": "mouth-shapes/ralle-visemes.jpg",
+    "derived": "productions/<id>/derived/ (per production)",
+    "no_redraw": true
+  },
+  "alter_egos": [
+    {
+      "id": "ralle",
+      "name": "Ralle",
+      "reference": "source/05_Cartoon_Alter_Egos.jpg"
+    },
+    {
+      "id": "dr-waschinsti",
+      "name": "Dr. Waschinsti",
+      "reference": "source/05_Cartoon_Alter_Egos.jpg"
+    },
+    {
+      "id": "ralf-dieter",
+      "name": "Ralf Dieter",
+      "reference": "source/05_Cartoon_Alter_Egos.jpg"
+    },
+    {
+      "id": "rallinho",
+      "name": "Rallinho",
+      "reference": "source/05_Cartoon_Alter_Egos.jpg"
+    },
+    {
+      "id": "der-kommissar",
+      "name": "Der Kommissar",
+      "reference": "source/05_Cartoon_Alter_Egos.jpg"
+    },
+    {
+      "id": "hannibal",
+      "name": "Hannibal",
+      "reference": "source/05_Cartoon_Alter_Egos.jpg"
+    }
+  ]
+}
