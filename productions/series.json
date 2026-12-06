@@ -25,6 +25,20 @@
       ],
       "output": "output/wildwechsel-ralle-tv-portal-youtube.mp4",
       "created": "2026-12-06T12:00:00+00:00"
+    },
+    {
+      "id": "rig-transition-01",
+      "title": "Durch die Mattscheibe – 15s Rig-Test",
+      "summary": "Ralle läuft durch ein altes TV-Studio, wird vom Portal angesogen, landet im Wohnzimmer und verabschiedet sich. Erster vollständiger Test des 2D-Cutout-Rigs.",
+      "continuity": [
+        "Ralle trägt die freigegebene lila Kappe und den blauen Trainingsanzug.",
+        "Das 2D-Rig besteht ausschließlich aus freigegebenen Rasterzeichnungen; keine neue Figur.",
+        "Der skeptische Kopf mit Zigarette wird nicht verwendet; für trockene Blicke dient der smug-Kopf.",
+        "Das Portal verbindet Studio und Wohnzimmer; der Übergang bleibt ein wiederkehrendes Serienmotiv.",
+        "Der Abspann ist eine wiederverwendbare Karte, keine neue Handlung."
+      ],
+      "output": "output/wildwechsel-ralle-tv-transition-15s-youtube.mp4",
+      "created": "2026-12-06T13:20:00+00:00"
     }
   ]
 }
