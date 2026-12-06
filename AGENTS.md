@@ -102,3 +102,20 @@ gesture poses from `04`, and episodic continuity storage.
 `feature/ralle-character-library` is pushed to origin. Do not merge into
 `main` without client approval. The final MP4 deliverables are kept out of Git
 because of size; see `docs/studio-progress.md`.
+
+## TV-Portal scene (2026-12-06)
+
+- Scene module: `ralle_anim/tv_portal.py`; project:
+  `productions/ralle-tv-portal/`; docs: `docs/ralle-tv-portal.md`.
+- Build: `python3 -m ralle_anim.tv_portal` (master), then
+  `python3 -m ralle_anim.tv_portal --profiles` (TikTok 6 Mbit/s, YouTube
+  12 Mbit/s), then `--contact`.
+- Local Piper voice `de_DE-thorsten-high` (CC0), 4 German lines, SRT.
+- Viseme mouths are drawn only on the smug/neutral head; angry/sad keep the
+  approved original mouth to avoid a double mouth. Portal overlays must use
+  `alpha_composite`; drawing transparent RGBA directly turns white after
+  conversion to RGB.
+- Web: `TV_ID="ralle-tv-portal"`, button under Techniktest, project links for
+  MP4/TikTok/YouTube/SRT. `_start_tv_portal_job(force=True)` also regenerates
+  delivery profiles.
+- Tests: `python3 -m unittest discover -s tests -q` (28 tests, 1 skip).
