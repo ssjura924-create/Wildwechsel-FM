@@ -146,10 +146,12 @@ alter egos, and a storyboard format beyond line-by-line scripts.
 
 ## Git state
 
-Current work is committed on local branch `feature/ralle-rig2d-15s-test`.
-`feature/ralle-character-library` is pushed to origin. Do not merge into
-`main` without client approval. The final MP4 deliverables are kept out of Git
-because of size; see `docs/studio-progress.md`.
+Current work is committed and pushed on `feature/ralle-rig2d-15s-test`
+(commits `b22ea87`, `5bf459f`). `feature/ralle-character-library` is also on
+origin. Do not merge into `main` without client approval. The final MP4
+deliverables are kept out of Git because of size; small metadata, thumbnails,
+contact sheets and SRT files are tracked. See `docs/studio-progress.md` and
+`docs/fortschritt-2026-12-06.md`.
 
 ## TV-Portal scene (2026-12-06)
 
