@@ -21,6 +21,9 @@ OUT_SIZE = (1080, 1920)
 DURATION = 15.0
 PROJECT = ROOT / "productions" / "ralle-tv-transition-rig"
 OUTPUT = ROOT / "output" / "wildwechsel-ralle-tv-transition-15s.mp4"
+BRANDED = OUTPUT.with_name("wildwechsel-ralle-tv-transition-15s-branded.mp4")
+INTRO = ROOT / "assets" / "intro" / "intro-9x16-v8-safe.mp4"
+OUTRO = ROOT / "assets" / "intro" / "outro-9x16-v8-safe.mp4"
 VOICE_DIR = PROJECT / "voice"
 STUDIO = ASSETS / "backgrounds" / "neutral-paper.png"
 ROOM = ASSETS / "backgrounds" / "living-room.jpg"
@@ -380,6 +383,22 @@ def render(force: bool = False) -> Path:
     return OUTPUT
 
 
+def branded(master: Path | None = None) -> Path:
+    """Wrap the 15s test with the reusable series intro and outro."""
+    master = master or OUTPUT
+    if not INTRO.is_file() or not OUTRO.is_file():
+        raise FileNotFoundError("intro/outro assets missing")
+    cmd = [_ffmpeg(), "-y", "-loglevel", "error",
+           "-i", str(INTRO), "-i", str(master), "-i", str(OUTRO),
+           "-filter_complex",
+           "[0:v][0:a][1:v][1:a][2:v][2:a]concat=n=3:v=1:a=1[v][a]",
+           "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "medium",
+           "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k",
+           "-movflags", "+faststart", str(BRANDED)]
+    subprocess.run(cmd, check=True)
+    return BRANDED
+
+
 def export_profiles(master: Path | None = None) -> list[Path]:
     master = master or OUTPUT
     out_dir = OUTPUT.parent
@@ -422,6 +441,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="15s Ralle TV-transition technical test")
     parser.add_argument("--force", action="store_true", help="render all frames again")
     parser.add_argument("--profiles", action="store_true", help="export TikTok and YouTube profiles")
+    parser.add_argument("--branded", action="store_true", help="add reusable intro and outro")
     parser.add_argument("--contact", action="store_true", help="build a contact sheet")
     parser.add_argument("--still", type=float, help="write one still at this second")
     args = parser.parse_args()
@@ -432,6 +452,9 @@ def main() -> None:
         return
     if args.contact:
         print(make_contact())
+        return
+    if args.branded:
+        print(branded())
         return
     if args.profiles:
         for path in export_profiles():

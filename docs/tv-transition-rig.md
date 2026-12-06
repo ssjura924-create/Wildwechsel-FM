@@ -10,6 +10,7 @@ vollständig durch eine Szene bewegt. Lokal, CPU-only, ohne bezahlte APIs.
 | `output/wildwechsel-ralle-tv-transition-15s.mp4` | Master, 1080 × 1920, 24 fps | 22 MB |
 | `output/wildwechsel-ralle-tv-transition-15s-tiktok.mp4` | TikTok/Reels, ca. 6 Mbit/s | 8,4 MB |
 | `output/wildwechsel-ralle-tv-transition-15s-youtube.mp4` | YouTube, ca. 12 Mbit/s | 16 MB |
+| `output/wildwechsel-ralle-tv-transition-15s-branded.mp4` | mit Intro/Abspann, 20,30 s | 25 MB |
 | `output/wildwechsel-ralle-tv-transition-15s-contact.jpg` | Kontaktbogen | 639 KB |
 
 Alle drei MP4s wurden mit `ffmpeg -v error -i <datei> -f null -` fehlerfrei
@@ -73,6 +74,9 @@ python3 -m ralle_anim.tv_transition --force
 
 # TikTok- und YouTube-Fassung
 python3 -m ralle_anim.tv_transition --profiles
+
+# Mit wiederverwendbarem Intro und Abspann
+python3 -m ralle_anim.tv_transition --branded
 
 # Kontaktbogen
 python3 -m ralle_anim.tv_transition --contact

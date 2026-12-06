@@ -109,10 +109,12 @@ gesture poses from `04`, and episodic continuity storage.
   `docs/tv-transition-rig.md`.
 - Master: `output/wildwechsel-ralle-tv-transition-15s.mp4`
   (15,00 s, 1080x1920, 24 fps). Profiles: `...-tiktok.mp4` (8.4 MB),
-  `...-youtube.mp4` (16 MB). Contact: `...-contact.jpg`.
+  `...-youtube.mp4` (16 MB), `...-branded.mp4` (20.30 s). Contact:
+  `...-contact.jpg`.
 - Commands:
   `python3 -m ralle_anim.tv_transition --force`
   `python3 -m ralle_anim.tv_transition --profiles`
+  `python3 -m ralle_anim.tv_transition --branded`
   `python3 -m ralle_anim.tv_transition --contact`
   `python3 -m ralle_anim.tv_transition --still 8.2`
 - Voice: local Piper `de_DE-thorsten-high`; lines via
