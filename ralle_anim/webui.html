@@ -83,6 +83,13 @@
   .project .links { margin-top: 8px; display: flex; gap: 10px; flex-wrap: wrap; font-size: 12px; }
   .project a { color: var(--teal); text-decoration: none; font-weight: 700; }
   .empty { color: var(--muted); font-size: 13px; }
+  .downloads { display: grid; gap: 10px; }
+  .download-row { display: grid; grid-template-columns: 64px 1fr; gap: 12px; align-items: center; padding: 10px; border: 1px solid var(--line); border-radius: 14px; background: rgba(0,0,0,.18); text-decoration: none; }
+  .download-row:active { transform: scale(.99); }
+  .download-row img { width: 64px; height: 88px; object-fit: cover; border-radius: 8px; background: #221d31; }
+  .download-copy strong { display: block; font-size: 14px; line-height: 1.25; }
+  .download-copy span { display: block; color: var(--muted); font-size: 11.5px; line-height: 1.45; margin-top: 3px; }
+  .download-copy em { display: block; color: var(--yellow); font-style: normal; font-weight: 800; font-size: 12px; margin-top: 6px; }
   .preview { margin-top: 12px; display: none; }
   .preview img { width: 100%; border-radius: 14px; border: 1px solid var(--line); }
   .jobbar {
@@ -118,6 +125,7 @@
   <nav class="tabs" aria-label="Bereiche">
     <button class="on" data-tab="neu">Neue Folge</button>
     <button data-tab="folgen">Folgen</button>
+    <button data-tab="downloads">Downloads</button>
     <button data-tab="test">Techniktest</button>
   </nav>
 
@@ -178,6 +186,32 @@ LINE Wildwechsel FM. Bleibt dran.</textarea>
 
   <section class="panel" id="panel-folgen">
     <div class="card"><h2>Bisherige Folgen</h2><p class="hint">Fertige MP4s bleiben auf diesem Rechner. Öffne sie direkt auf dem iPhone oder lade sie herunter.</p><div id="projects"><p class="empty">Noch keine Folge produziert.</p></div></div>
+  </section>
+
+  <section class="panel" id="panel-downloads">
+    <div class="card">
+      <h2>Direkt-Downloads</h2>
+      <p class="hint">Alle vier fertig gerenderten MP4s in einer Ansicht. Tippe auf eine Zeile, um die Datei auf dem iPhone zu öffnen oder zu laden. Die Dateien liegen lokal auf diesem Rechner; es gibt keine Cloud und keine Kosten.</p>
+      <div class="downloads">
+        <a class="download-row" href="/download/ralle-tv-transition-rig/final.mp4" download="wildwechsel-15s-techniktest.mp4">
+          <img src="/media/ralle-tv-transition-rig/thumbnail.jpg" alt="15-Sekunden-Techniktest">
+          <div class="download-copy"><strong>15-Sekunden-Techniktest</strong><span>15,0 s · 1080 × 1920 · H.264/AAC · 33 MB</span><em>MP4 laden</em></div>
+        </a>
+        <a class="download-row" href="/download/ralle-alter-ego-studio/final.mp4" download="wildwechsel-alter-ego-studio.mp4">
+          <img src="/media/ralle-alter-ego-studio/thumbnail.jpg" alt="Alter-Ego-Studio">
+          <div class="download-copy"><strong>Alter-Ego-Studio</strong><span>18,03 s · 1080 × 1920 · H.264/AAC · 17 MB</span><em>MP4 laden</em></div>
+        </a>
+        <a class="download-row" href="/download/rig-drehbuch-test/final.mp4" download="wildwechsel-kaffee-kontaktprobleme.mp4">
+          <img src="/media/rig-drehbuch-test/thumbnail.jpg" alt="Kaffee und Kontaktprobleme">
+          <div class="download-copy"><strong>Kaffee und Kontaktprobleme</strong><span>14,55 s · 1080 × 1920 · H.264/AAC · 7 MB</span><em>MP4 laden</em></div>
+        </a>
+        <a class="download-row" href="/download/ralle-tv-portal-directors-cut/final.mp4" download="wildwechsel-directors-cut-29s.mp4">
+          <img src="/media/ralle-tv-portal-directors-cut/thumbnail.jpg" alt="Director's Cut">
+          <div class="download-copy"><strong>Durch die Mattscheibe · Director's Cut</strong><span>29,30 s · 1080 × 1920 · H.264/AAC · 45 MB</span><em>MP4 laden</em></div>
+        </a>
+      </div>
+      <div class="note" style="margin-top:12px">iPhone-Tipp: Nach dem Öffnen über „Teilen“ → „In Dateien sichern“ speichern. Die Wiedergabe startet direkt aus dem lokalen Studio.</div>
+    </div>
   </section>
 
   <section class="panel" id="panel-test">
