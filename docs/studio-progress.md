@@ -473,3 +473,24 @@ Der Branch `feature/ralle-character-library` ist mit Commit `def02da`
 GitHub gepusht. `main` wurde nicht verändert, es wurde kein Pull Request
 angelegt und nichts veröffentlicht. Die MP4-Dateien bleiben wegen ihrer Größe
 außerhalb von Git und werden separat geliefert.
+
+### Nachtrag 2026-12-06 – „Durch die Mattscheibe“
+
+Die 24-Sekunden-Szene `productions/ralle-tv-portal/` ist implementiert:
+realistische Couch-Platte, Schreck-Insert, Sog/Portal, Cartoon-Aufprall,
+Aufstehen, deutscher Piper-Dialog, gezeichnete Viseme, eigener Score und
+prozedurale SFX. Der Master liegt als
+`output/wildwechsel-ralle-tv-portal-24s.mp4` (1080 × 1920, 24 fps) vor.
+
+Fertig geprüft sind außerdem die Lieferfassungen
+`wildwechsel-ralle-tv-portal-tiktok.mp4` (18 MB, 6,0 Mbit/s) und
+`wildwechsel-ralle-tv-portal-youtube.mp4` (35 MB, 12,0 Mbit/s), der
+Kontaktbogen, die SRT-Untertitel und die Einbindung in die mobile
+Oberfläche. Alle drei MP4s wurden mit FFmpeg vollständig dekodiert; der
+komplette Testlauf meldet 28 Tests OK, 1 Skip. Details, Zeitleiste,
+Lizenzprüfung und offene Aufgaben stehen in `docs/ralle-tv-portal.md`.
+
+Wichtig: Die realistische Platte 07 und der Kopf aus 09 sind nur für diese
+Übergangsszene verwendet; die Cartoon-Welt bleibt bei der freigegebenen
+Couch-Zeichnung 06. Es wurde keine alte Vektorfigur und kein neues
+Charakterdesign erzeugt.

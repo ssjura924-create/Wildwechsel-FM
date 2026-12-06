@@ -8,6 +8,7 @@ from __future__ import annotations
 import io
 import json
 import mimetypes
+import shutil
 import re
 import threading
 import time
@@ -24,6 +25,7 @@ from urllib.parse import parse_qs, unquote, urlparse
 
 from PIL import Image, ImageOps
 
+from . import couch_export, couch_scene, tv_portal
 from .config import ASPECTS, PRODUCTIONS, ROOT, ensure_dirs
 from .errors import ProjectError, RalleStudioError
 from .project import (
@@ -42,6 +44,19 @@ from .studio import environment_status, produce
 from .testassets import make_test_audio
 
 MAX_UPLOAD = 300 * 1024 * 1024
+COUCH_ID = "ralle-couch-episode-01"
+COUCH_DIR = PRODUCTIONS / COUCH_ID
+COUCH_VIDEO = COUCH_DIR / "final.mp4"
+COUCH_BRANDED = COUCH_DIR / "final-branded.mp4"
+COUCH_THUMB = COUCH_DIR / "thumbnail.jpg"
+TV_ID = "ralle-tv-portal"
+TV_DIR = PRODUCTIONS / TV_ID
+TV_VIDEO = TV_DIR / "final.mp4"
+TV_THUMB = TV_DIR / "thumbnail.jpg"
+TV_CONTACT = TV_DIR / "contact.jpg"
+TV_SRT = TV_DIR / "captions.srt"
+TV_TIKTOK = TV_DIR / "final-tiktok.mp4"
+TV_YOUTUBE = TV_DIR / "final-youtube.mp4"
 JOBS: dict[str, dict] = {}
 JOBS_LOCK = threading.Lock()
 ACTIVE_LOCK = threading.Lock()
@@ -203,6 +218,211 @@ def _parse_visemes(text: str, duration: float) -> list[MouthCue]:
     return cues
 
 
+def _couch_status() -> dict | None:
+    if not COUCH_VIDEO.is_file():
+        return None
+    return {
+        "id": COUCH_ID,
+        "title": "Ralle – Couch, Fernbedienung, Fernsehreaktion",
+        "duration": 15.0,
+        "video": f"/media/{COUCH_ID}/final.mp4",
+        "branded": f"/media/{COUCH_ID}/final-branded.mp4" if COUCH_BRANDED.is_file() else None,
+        "thumbnail": f"/media/{COUCH_ID}/thumbnail.jpg" if COUCH_THUMB.is_file() else None,
+        "contact": f"/media/{COUCH_ID}/contact.jpg" if (COUCH_DIR / "contact.jpg").is_file() else None,
+        "tiktok": f"/media/{COUCH_ID}/final-tiktok.mp4" if (COUCH_DIR / "final-tiktok.mp4").is_file() else None,
+        "youtube": f"/media/{COUCH_ID}/final-youtube.mp4" if (COUCH_DIR / "final-youtube.mp4").is_file() else None,
+        "previews": [f"/media/{COUCH_ID}/{name}" for name in
+                     ("preview-remote.jpg", "preview-face.jpg", "preview-couch.jpg")
+                     if (COUCH_DIR / name).is_file()],
+    }
+
+
+def _copy_couch_cache() -> bool:
+    if not couch_export.MAIN.is_file():
+        return False
+    COUCH_DIR.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(couch_export.MAIN, COUCH_VIDEO)
+    if couch_export.BRANDED.is_file():
+        shutil.copy2(couch_export.BRANDED, COUCH_BRANDED)
+    for source, target in (
+        (ROOT / "output" / "ralle-couch-episode-01-thumbnail.jpg", COUCH_THUMB),
+        (ROOT / "output" / "ralle-couch-episode-01-contact.jpg", COUCH_DIR / "contact.jpg"),
+        (ROOT / "output" / "wildwechsel-ralle-couch-episode-01-tiktok.mp4", COUCH_DIR / "final-tiktok.mp4"),
+        (ROOT / "output" / "wildwechsel-ralle-couch-episode-01-youtube.mp4", COUCH_DIR / "final-youtube.mp4"),
+        (ROOT / "output" / "couch-preview-04.30.jpg", COUCH_DIR / "preview-remote.jpg"),
+        (ROOT / "output" / "couch-preview-08.00.jpg", COUCH_DIR / "preview-face.jpg"),
+        (ROOT / "output" / "couch-preview-14.20.jpg", COUCH_DIR / "preview-couch.jpg"),
+    ):
+        if source.is_file():
+            shutil.copy2(source, target)
+    return True
+
+
+def _start_couch_job(force: bool = False) -> str:
+    global ACTIVE_JOB
+    with ACTIVE_LOCK:
+        if ACTIVE_JOB:
+            raise ProjectError("Es läuft bereits eine Produktion. Bitte kurz warten.")
+        job_id = uuid.uuid4().hex[:12]
+        ACTIVE_JOB = job_id
+        cached = (not force) and _copy_couch_cache()
+        result = {
+            "id": COUCH_ID,
+            "video": f"/media/{COUCH_ID}/final.mp4",
+            "branded": f"/media/{COUCH_ID}/final-branded.mp4" if COUCH_BRANDED.is_file() else None,
+            "duration": 15.0,
+            "size": [1080, 1920],
+        }
+        JOBS[job_id] = {
+            "id": job_id, "project": COUCH_ID, "status": "done" if cached else "queued",
+            "progress": 1.0 if cached else 0.0,
+            "message": "Vorhandene Couch-Szene" if cached else "In der Warteschlange",
+            "started": time.time(), "result": result if cached else None,
+            "finished": time.time() if cached else None,
+        }
+        if cached:
+            ACTIVE_JOB = None
+            return job_id
+
+    def worker() -> None:
+        global ACTIVE_JOB
+        job = JOBS[job_id]
+        try:
+            COUCH_DIR.mkdir(parents=True, exist_ok=True)
+            job.update(status="running", message="Couch-Szene wird gerendert")
+            def progress(pct: float, msg: str) -> None:
+                with JOBS_LOCK:
+                    job.update(progress=min(0.96, pct), message=msg, status="running")
+            output = couch_scene.render_video(output=COUCH_VIDEO, progress=progress)
+            job.update(progress=0.97, message="Intro und Abspann werden angehängt")
+            branded = couch_export.assemble_branded(output, COUCH_BRANDED)
+            couch_scene.render_frame(0.6).save(COUCH_THUMB, quality=92)
+            result = {
+                "id": COUCH_ID,
+                "video": f"/media/{COUCH_ID}/final.mp4",
+                "branded": f"/media/{COUCH_ID}/final-branded.mp4" if branded.is_file() else None,
+                "duration": 15.0,
+                "size": [1080, 1920],
+            }
+            with JOBS_LOCK:
+                job.update(status="done", progress=1.0, message="Couch-Szene fertig", result=result,
+                           finished=time.time())
+        except Exception as exc:
+            with JOBS_LOCK:
+                job.update(status="error", message=str(exc), error=traceback.format_exc()[-3000:],
+                           finished=time.time())
+        finally:
+            with ACTIVE_LOCK:
+                ACTIVE_JOB = None
+
+    threading.Thread(target=worker, daemon=True).start()
+    return job_id
+
+
+def _tv_status() -> dict | None:
+    if not TV_VIDEO.is_file():
+        return None
+    return {
+        "id": TV_ID,
+        "title": "Ralle – Durch die Mattscheibe",
+        "duration": 24.0,
+        "video": f"/media/{TV_ID}/final.mp4",
+        "thumbnail": f"/media/{TV_ID}/thumbnail.jpg" if TV_THUMB.is_file() else None,
+        "contact": f"/media/{TV_ID}/contact.jpg" if TV_CONTACT.is_file() else None,
+        "captions": f"/media/{TV_ID}/captions.srt" if TV_SRT.is_file() else None,
+        "tiktok": f"/media/{TV_ID}/final-tiktok.mp4" if TV_TIKTOK.is_file() else None,
+        "youtube": f"/media/{TV_ID}/final-youtube.mp4" if TV_YOUTUBE.is_file() else None,
+    }
+
+
+def _copy_tv_cache() -> bool:
+    source = tv_portal.YOUTUBE if tv_portal.YOUTUBE.is_file() else tv_portal.OUTPUT
+    if not source.is_file():
+        return False
+    TV_DIR.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(source, TV_VIDEO)
+    if tv_portal.TIKTOK.is_file():
+        shutil.copy2(tv_portal.TIKTOK, TV_TIKTOK)
+    if tv_portal.YOUTUBE.is_file():
+        shutil.copy2(tv_portal.YOUTUBE, TV_YOUTUBE)
+    tv_portal.frame_at(10.5).save(TV_THUMB, quality=92)
+    contact = tv_portal.make_contact_sheet()
+    if contact.is_file():
+        shutil.copy2(contact, TV_CONTACT)
+    srt = tv_portal.PROJECT / "voice" / "captions.srt"
+    if srt.is_file():
+        shutil.copy2(srt, TV_SRT)
+    meta = {
+        "id": TV_ID,
+        "title": "Ralle – Durch die Mattscheibe",
+        "duration": 24.0,
+        "size": [1080, 1920],
+        "fps": 24,
+        "format": "9:16",
+        "notes": "Lokale CPU-Produktion; realistische Platte 07 nur als Übergang, Cartoon-Welt aus freigegebener Couch-Zeichnung 06.",
+    }
+    (TV_DIR / "project.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
+    return True
+
+
+def _start_tv_portal_job(force: bool = False) -> str:
+    global ACTIVE_JOB
+    with ACTIVE_LOCK:
+        if ACTIVE_JOB:
+            raise ProjectError("Es läuft bereits eine Produktion. Bitte kurz warten.")
+        job_id = uuid.uuid4().hex[:12]
+        ACTIVE_JOB = job_id
+        cached = (not force) and _copy_tv_cache()
+        result = {
+            "id": TV_ID,
+            "video": f"/media/{TV_ID}/final.mp4",
+            "duration": 24.0,
+            "size": [1080, 1920],
+        }
+        JOBS[job_id] = {
+            "id": job_id, "project": TV_ID, "status": "done" if cached else "queued",
+            "progress": 1.0 if cached else 0.0,
+            "message": "Vorhandene TV-Portal-Szene" if cached else "In der Warteschlange",
+            "started": time.time(), "result": result if cached else None,
+            "finished": time.time() if cached else None,
+        }
+        if cached:
+            ACTIVE_JOB = None
+            return job_id
+
+    def worker() -> None:
+        global ACTIVE_JOB
+        job = JOBS[job_id]
+        try:
+            job.update(status="running", message="TV-Portal wird gerendert")
+            def progress(pct: float, msg: str) -> None:
+                with JOBS_LOCK:
+                    job.update(progress=min(0.98, pct), message=msg, status="running")
+            tv_portal.render_video(force=True, progress=progress)
+            job.update(progress=0.96, message="TikTok- und YouTube-Fassung")
+            tv_portal.export_profiles(progress=progress)
+            _copy_tv_cache()
+            result = {
+                "id": TV_ID,
+                "video": f"/media/{TV_ID}/final.mp4",
+                "duration": 24.0,
+                "size": [1080, 1920],
+            }
+            with JOBS_LOCK:
+                job.update(status="done", progress=1.0, message="TV-Portal fertig", result=result,
+                           finished=time.time())
+        except Exception as exc:
+            with JOBS_LOCK:
+                job.update(status="error", message=str(exc), error=traceback.format_exc()[-3000:],
+                           finished=time.time())
+        finally:
+            with ACTIVE_LOCK:
+                ACTIVE_JOB = None
+
+    threading.Thread(target=worker, daemon=True).start()
+    return job_id
+
+
 def _project_list() -> list[dict]:
     ensure_dirs()
     result = []
@@ -215,6 +435,7 @@ def _project_list() -> list[dict]:
             video = directory / "final.mp4"
             branded = directory / "final-branded.mp4"
             thumb = directory / "thumbnail.jpg"
+            captions = directory / "captions.srt"
             result.append({
                 "id": data.get("id", directory.name),
                 "title": data.get("title", directory.name),
@@ -223,6 +444,9 @@ def _project_list() -> list[dict]:
                 "video": f"/media/{directory.name}/final.mp4" if video.is_file() else None,
                 "branded": f"/media/{directory.name}/final-branded.mp4" if branded.is_file() else None,
                 "thumbnail": f"/media/{directory.name}/thumbnail.jpg" if thumb.is_file() else None,
+                "captions": f"/media/{directory.name}/captions.srt" if captions.is_file() else None,
+                "tiktok": f"/media/{directory.name}/final-tiktok.mp4" if (directory / "final-tiktok.mp4").is_file() else None,
+                "youtube": f"/media/{directory.name}/final-youtube.mp4" if (directory / "final-youtube.mp4").is_file() else None,
             })
         except Exception:
             continue
@@ -452,7 +676,7 @@ class StudioHandler(BaseHTTPRequestHandler):
                 return
             if path == "/api/status":
                 self._json({"ok": True, "ffmpeg": environment_status().get("ffmpeg"),
-                            "projects": _project_list()})
+                            "projects": _project_list(), "couch": _couch_status(), "tv_portal": _tv_status()})
                 return
             if path.startswith("/api/projects/"):
                 project_id = path.split("/")[3]
@@ -516,6 +740,16 @@ class StudioHandler(BaseHTTPRequestHandler):
                                                   timeline_path=timeline, duration=15.0)
                 job = _start_job(project.id)
                 self._json({"id": project.id, "job": job}, 201)
+                return
+            if path == "/api/tv-portal":
+                force = query.get("force", ["0"])[0] == "1"
+                job = _start_tv_portal_job(force=force)
+                self._json({"id": TV_ID, "job": job}, 201)
+                return
+            if path == "/api/test-couch":
+                force = query.get("force", ["0"])[0] == "1"
+                job = _start_couch_job(force=force)
+                self._json({"id": COUCH_ID, "job": job}, 201)
                 return
             if path == "/api/test":
                 duration = float(query.get("duration", ["15"])[0])

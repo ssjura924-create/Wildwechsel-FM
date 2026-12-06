@@ -1,2 +1,6 @@
 Pillow>=10.0
 numpy>=1.26
+opencv-python-headless>=4.10
+# Local CPU voice; model is not committed (see docs/ralle-tv-portal.md)
+piper-tts>=1.2
+onnxruntime>=1.18

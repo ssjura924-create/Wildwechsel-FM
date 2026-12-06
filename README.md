@@ -103,6 +103,34 @@ Drei lokale Stimmproben ohne Dialog:
 Technischer Real→Cartoon-Übergang (nicht final, realistische Figur nicht
 freigegeben): `output/ralle-welt-zeichentrick-uebergang-3s.mp4`.
 
+## TV-Portal · „Durch die Mattscheibe“ (24 Sekunden)
+
+Die aktuelle Szene liegt in `ralle_anim/tv_portal.py` und
+`productions/ralle-tv-portal/`. Ralle sitzt zunächst in der realistischen
+Couch-Platte, wird vom Fernseher angesogen, landet im Cartoon-Wohnzimmer und
+kommentiert den Vorfall auf Deutsch. Enthalten sind Schreck-Insert,
+Sog-/Portal-Übergang, Aufprall, Aufstehen, gezeichnete Viseme, lokale
+Piper-Stimme, eigener Score, prozedurale SFX und ein 9:16-Master.
+
+```bash
+export PATH="$HOME/.local/bin:$PATH"
+python3 -m ralle_anim.tv_portal
+python3 -m ralle_anim.tv_portal --profiles   # TikTok + YouTube
+python3 -m ralle_anim.tv_portal --contact
+python3 -m unittest tests.test_tv_portal -v
+```
+
+Ergebnis: `output/wildwechsel-ralle-tv-portal-24s.mp4` (Master),
+`...-tiktok.mp4` (18 MB, 6,0 Mbit/s), `...-youtube.mp4` (35 MB,
+12,0 Mbit/s), Kontaktbogen und SRT. In der mobilen Oberfläche gibt es dafür
+den Knopf **TV-Portal starten** unter „Techniktest“; unter **Folgen** stehen
+Video, MP4-Download, TikTok-/YouTube-Fassung und Untertitel bereit.
+
+Wichtig: Die realistische Platte `07` und der Kopf aus `09` werden hier nur für
+die Übergangs-/Schrecksekunde verwendet, nicht als Cartoon-Referenz. Die
+Cartoon-Welt bleibt vollständig bei der freigegebenen Couch-Zeichnung `06`.
+Details und Lizenzprüfung: `docs/ralle-tv-portal.md`.
+
 ## Mobile Oberfläche und lokales Studio
 
 ```bash
@@ -145,8 +173,8 @@ bewusst keine neue Demo mit erfundenem Dialog. Details: `docs/lipsync.md`.
    `wave`/`point` sind die Hände am Panelrand beschnitten.
 5. Fortlaufende Handlung und Figurengedächtnis als Episodenarchiv ausbauen.
 6. TikTok-/YouTube-Exportprofile und Untertitelprüfung ergänzen.
-7. Realistischen Ralle (`07–09`) erst nach ausdrücklicher Freigabe für einen
-   späteren Real→Cartoon-Übergang verwenden.
+7. Realistischen Ralle (`07–09`) nur für die ausdrücklich beauftragte
+   Real→Cartoon-Übergangsszene verwenden; nicht als Cartoon-Referenz.
 
 ## Ältere Tests und Archive
 

@@ -162,6 +162,16 @@
 
   <section class="panel" id="panel-test">
     <div class="card">
+      <h2>TV-Portal · 24 Sekunden</h2>
+      <p class="hint">Ralle wird vom Fernseher durch die Mattscheibe gezogen: realistische Couch-Platte, Sog, Cartoon-Aufprall, Aufstehen, deutscher Dialog, gezeichnete Lippen und lokaler Sound. Der Render läuft auf diesem Rechner und kann einige Minuten dauern.</p>
+      <div class="actions"><button class="primary" id="tv-button" type="button">TV-Portal starten</button></div>
+    </div>
+    <div class="card">
+      <h2>Couch-Szene · 15 Sekunden</h2>
+      <p class="hint">Die freigegebene Couch-Szene mit Ralle, Chipstüte, Fernbedienung, TV-Insert, Mimik und lokalem Sound. Kein Dialog, keine eingebrannten Untertitel, keine neuen Figuren. Wenn die Szene bereits gerendert ist, wird sie sofort verlinkt; sonst startet der lokale Render (mehrere Minuten).</p>
+      <div class="actions"><button class="primary" id="couch-button" type="button">Couch-Szene starten</button></div>
+    </div>
+    <div class="card">
       <h2>Layer-Import-Test</h2>
       <p class="hint">Der Test importiert die originale Ralle-Referenz als Zeichnung, die offiziellen Pose-Keyframes, einen vorhandenen Hintergrund und einen synthetischen, dialogfreien Testton. Er prüft den Layer-Import, organische Bewegung, filmische Kamera, Tonmischung und MP4-Export. Kein Couch-Set, kein Dialog, keine eingebrannten Untertitel, keine Veröffentlichung.</p>
       <div class="note">Erwartet: 1080 × 1920, 24 fps, H.264 + AAC. Das Ergebnis erscheint unten und unter „Folgen“.</div>
@@ -174,13 +184,13 @@
     </div>
     <div class="card">
       <h2>Drei Stimmproben</h2>
-      <p class="hint">Dieselben freigegebenen Zeilen, lokal erzeugt. Bitte anhören und eine Richtung wählen; die Auswahl wird noch nicht automatisch gesperrt.</p>
+      <p class="hint">Lokale technische Stimmproben, kein Dialog. Bitte anhören und eine Richtung wählen; die Auswahl wird noch nicht automatisch gesperrt.</p>
       <p><strong>1 · Warm &amp; rau</strong></p>
-      <audio controls preload="metadata" src="/media/voice-samples/sample-1-warm.mp3"></audio>
+      <audio controls preload="metadata" src="/media/voice-samples-v2/ralle-stimme-warm-rau.mp3"></audio>
       <p><strong>2 · Trocken &amp; schnoddrig</strong></p>
-      <audio controls preload="metadata" src="/media/voice-samples/sample-2-schnoddrig.mp3"></audio>
-      <p><strong>3 · Hell &amp; frech</strong></p>
-      <audio controls preload="metadata" src="/media/voice-samples/sample-3-frech.mp3"></audio>
+      <audio controls preload="metadata" src="/media/voice-samples-v2/ralle-stimme-trocken-schnoddrig.mp3"></audio>
+      <p><strong>3 · Frech &amp; hell</strong></p>
+      <audio controls preload="metadata" src="/media/voice-samples-v2/ralle-stimme-frech-hell.mp3"></audio>
     </div>
     <div class="card"><h2>Was der Test nicht ist</h2><p class="hint">Kein fertiger Sketch. Die Stimme ist eine lokale Teststimme, keine endgültige Besetzung. Echte Folgen brauchen eine freigegebene Stimme und ein geprüftes Drehbuch.</p></div>
   </section>
@@ -226,13 +236,21 @@ async function refreshProjects() {
   try {
     const s = await api('/api/status');
     const box = $('#projects');
-    if (!s.projects.length) { box.innerHTML = '<p class="empty">Noch keine Folge produziert.</p>'; return; }
-    box.innerHTML = s.projects.map(p => `
+    const couch = s.couch ? `
+      <div class="card" style="background:rgba(0,0,0,.13);padding:12px;margin:10px 0">
+        <div class="project">
+          <img src="${esc(s.couch.thumbnail || '')}" alt="" onerror="this.style.opacity=.15">
+          <div><h3>${esc(s.couch.title)}</h3><div class="meta">${esc(s.couch.id)} · ${s.couch.duration} s · 1080 × 1920</div>
+          <div class="links"><a href="${esc(s.couch.video)}" target="_blank" rel="noopener">Video öffnen</a>${s.couch.branded ? `<a href="${esc(s.couch.branded)}" target="_blank" rel="noopener">Mit Intro &amp; Abspann</a>` : ''}${s.couch.tiktok ? `<a href="${esc(s.couch.tiktok)}" target="_blank" rel="noopener">TikTok-Fassung</a>` : ''}${s.couch.youtube ? `<a href="${esc(s.couch.youtube)}" target="_blank" rel="noopener">YouTube-Fassung</a>` : ''}${s.couch.contact ? `<a href="${esc(s.couch.contact)}" target="_blank" rel="noopener">Kontaktbogen</a>` : ''}</div></div>
+        </div>
+      </div>` : '';
+    if (!s.projects.length && !s.couch) { box.innerHTML = '<p class="empty">Noch keine Folge produziert.</p>'; return; }
+    box.innerHTML = couch + s.projects.map(p => `
       <div class="card" style="background:rgba(0,0,0,.13);padding:12px;margin:10px 0">
         <div class="project">
           <img src="${esc(p.thumbnail || '')}" alt="" onerror="this.style.opacity=.15">
           <div><h3>${esc(p.title)}</h3><div class="meta">${esc(p.id)} · ${p.duration ? p.duration + ' s' : ''} · ${p.size ? p.size.join(' × ') : ''}</div>
-          <div class="links">${p.video ? `<a href="${esc(p.video)}" target="_blank" rel="noopener">Video öffnen</a><a href="/download/${encodeURIComponent(p.id)}/final.mp4">MP4 laden</a>` : '<span class="small">noch kein MP4</span>'}${p.branded ? `<a href="${esc(p.branded)}" target="_blank" rel="noopener">Mit Intro &amp; Abspann</a>` : ''}</div></div>
+          <div class="links">${p.video ? `<a href="${esc(p.video)}" target="_blank" rel="noopener">Video öffnen</a><a href="/download/${encodeURIComponent(p.id)}/final.mp4">MP4 laden</a>` : '<span class="small">noch kein MP4</span>'}${p.branded ? `<a href="${esc(p.branded)}" target="_blank" rel="noopener">Mit Intro &amp; Abspann</a>` : ''}${p.tiktok ? `<a href="${esc(p.tiktok)}" target="_blank" rel="noopener">TikTok-Fassung</a>` : ''}${p.youtube ? `<a href="${esc(p.youtube)}" target="_blank" rel="noopener">YouTube-Fassung</a>` : ''}${p.captions ? `<a href="${esc(p.captions)}" target="_blank" rel="noopener">Untertitel (.srt)</a>` : ''}</div></div>
         </div>
         <div class="actions"><button class="ghost" type="button" onclick="previewProject('${esc(p.id)}')">Vorschau</button>${p.video ? '' : `<button class="ghost" type="button" onclick="produceProject('${esc(p.id)}')">Produzieren</button>`}</div>
       </div>`).join('');
@@ -301,6 +319,24 @@ $('#test-button').addEventListener('click', async () => {
     showTab('test');
   } catch (e) { toast(e.message); }
   finally { b.disabled = false; b.textContent = 'Layer-Test starten'; }
+});
+$('#tv-button').addEventListener('click', async () => {
+  const b = $('#tv-button'); b.disabled = true; b.textContent = 'TV-Portal startet…';
+  try {
+    const res = await api('/api/tv-portal', {method:'POST'});
+    watchJob(res.job);
+    showTab('test');
+  } catch (e) { toast(e.message); }
+  finally { b.disabled = false; b.textContent = 'TV-Portal starten'; }
+});
+$('#couch-button').addEventListener('click', async () => {
+  const b = $('#couch-button'); b.disabled = true; b.textContent = 'Couch-Szene startet…';
+  try {
+    const res = await api('/api/test-couch', {method:'POST'});
+    watchJob(res.job);
+    showTab('test');
+  } catch (e) { toast(e.message); }
+  finally { b.disabled = false; b.textContent = 'Couch-Szene starten'; }
 });
 $('#lipsync-button').addEventListener('click', async () => {
   const b = $('#lipsync-button'); b.disabled = true; b.textContent = 'Lipsync-Test startet…';
