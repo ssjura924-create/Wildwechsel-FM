@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "rigby2d": {
+      "command": "node",
+      "args": [
+        "/tmp/rigby2d-check/src/mcp/server.js",
+        "--root",
+        "/workspace/project/Wildwechsel-FM/rigby2d"
+      ]
+    }
+  }
+}
