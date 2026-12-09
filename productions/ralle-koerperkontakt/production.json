@@ -1,0 +1,50 @@
+{
+  "title": "Körperkontakt",
+  "series": "Wildwechsel FM",
+  "created": "2026-12-09",
+  "duration_seconds": 22.0,
+  "test_seconds": 5.0,
+  "fps": 24,
+  "size": [
+    1080,
+    1920
+  ],
+  "real_source": "01_Original_Master/Original_Ralle_Wohnzimmer.mp4",
+  "cartoon_source": "assets/ralle/ (approved raster drawings)",
+  "voice": "Piper local models/voice.onnx",
+  "language": "de",
+  "line": "Was ist das hier? Unterhaltung mit Körperkontakt?",
+  "outputs": {
+    "test_5s": {
+      "path": "output/wildwechsel-ralle-koerperkontakt-test-5s.mp4",
+      "sha256": "a759b6b1a7b0dd250fdecf60ce89912ce3ff1cb5cfbaba9f64afb74d3c0e877a",
+      "bytes": 7266397
+    },
+    "film_22s": {
+      "path": "output/wildwechsel-ralle-koerperkontakt-22s-delivery.mp4",
+      "sha256": "8f3ec80b557f001b77b52f7ba63cdc72a7a60a5ff495b905b7d8960224006ae2",
+      "bytes": 28853152
+    },
+    "film_22s_softsub": {
+      "path": "output/wildwechsel-ralle-koerperkontakt-22s-softsub.mp4",
+      "sha256": "379b074d79336ddae222b1c4daa19c8c6bc7b46c3d34722a3052fa43440be913",
+      "bytes": 28853828
+    },
+    "subtitles": {
+      "path": "output/wildwechsel-ralle-koerperkontakt-22s.srt",
+      "sha256": "c38dc4764dd0daa9052f810bc6237760895ef2f178ee729f00aa3470aa1f22b4",
+      "bytes": 83
+    },
+    "contact": {
+      "path": "output/wildwechsel-ralle-koerperkontakt-contact.jpg",
+      "sha256": "6f963199363f252888c9ee6a1196750c33bb07b70f47ce012432f6ae900d14cf",
+      "bytes": 763628
+    },
+    "test_contact": {
+      "path": "output/wildwechsel-ralle-koerperkontakt-test-5s-contact.jpg",
+      "sha256": "6ec1420afa6be1e32709d4b4af46a1f4a08846286b8037b3577fdf62e91e5a82",
+      "bytes": 412977
+    }
+  },
+  "notes": "Continuous image warp for the realistic suction; mesh-deformed cartoon Ralle; no paid API or cloud render."
+}
