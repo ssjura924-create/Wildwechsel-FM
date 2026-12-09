@@ -1,0 +1,3 @@
+OPTIONAL: lossless original video restoration. Upload and extract both original-video ZIPs into the same project folder. Run from that folder:
+python3 -c "from pathlib import Path; import hashlib; p=Path('01_Original_Master'); b=(p/'Original_Ralle_Wohnzimmer.mp4.part01').read_bytes()+(p/'Original_Ralle_Wohnzimmer.mp4.part02').read_bytes(); assert hashlib.sha256(b).hexdigest()=='fd6999edcdcdb9eb204a376549cddb65efbbfa8413fb23c8a852e204b5f32bf8'; (p/'Original_Ralle_Wohnzimmer.mp4').write_bytes(b); print('Original verified')"
+The reconstructed MP4 is byte-identical to the source. Never concatenate compressed MP4s or re-render the source.

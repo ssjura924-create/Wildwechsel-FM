@@ -1,0 +1,7 @@
+1
+00:00:00,050 --> 00:00:01,550
+Na wunderbar.
+
+2
+00:00:02,300 --> 00:00:04,500
+Wieder den gleichen Kontostand wie gestern.

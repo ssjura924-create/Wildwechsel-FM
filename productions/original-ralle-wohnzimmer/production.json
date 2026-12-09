@@ -1,0 +1,96 @@
+{
+  "id": "original-ralle-wohnzimmer",
+  "title": "Original Ralle · Wohnzimmer",
+  "created": "2026-12-09",
+  "branch": "feature/original-ralle-restore",
+  "source": {
+    "restored_file": "01_Original_Master/Original_Ralle_Wohnzimmer.mp4",
+    "sha256": "fd6999edcdcdb9eb204a376549cddb65efbbfa8413fb23c8a852e204b5f32bf8",
+    "duration_seconds": 7.93,
+    "video": "H.264 High, 910x512, 30 fps, yuv420p, bt709",
+    "audio": "AAC LC, 48000 Hz, stereo, 139 kbit/s",
+    "parts": [
+      {
+        "file": "01_Original_Master/Original_Ralle_Wohnzimmer.mp4.part01",
+        "sha256": "cfca6152cf998fe3ae05ae029dc511f13aaf8bf12f2a0aceb7baddbd3a4668b3"
+      },
+      {
+        "file": "01_Original_Master/Original_Ralle_Wohnzimmer.mp4.part02",
+        "sha256": "9d1e194fbdd903019dd775873251d087ce3f4a11c8e2a7c74fcc714e3f948170"
+      }
+    ],
+    "restore_method": "byte concatenation; no MP4 concatenation, no re-render",
+    "verified": true
+  },
+  "constraints": {
+    "preserve_original_ralle": true,
+    "preserve_original_apartment": true,
+    "replacement_character": false,
+    "generated_video": false,
+    "paid_services": false,
+    "cloud_services": false
+  },
+  "transcript": {
+    "language": "de",
+    "tool": "faster-whisper small, CPU int8",
+    "lines": [
+      {
+        "start": 0.05,
+        "end": 1.55,
+        "text": "Na wunderbar."
+      },
+      {
+        "start": 2.3,
+        "end": 4.5,
+        "text": "Wieder den gleichen Kontostand wie gestern."
+      }
+    ]
+  },
+  "outputs": [
+    {
+      "file": "output/original-ralle-wohnzimmer-master.mp4",
+      "role": "byte-identical original master",
+      "sha256": "fd6999edcdcdb9eb204a376549cddb65efbbfa8413fb23c8a852e204b5f32bf8",
+      "width": 910,
+      "height": 512,
+      "fps": 30,
+      "duration_seconds": 7.93
+    },
+    {
+      "file": "output/original-ralle-wohnzimmer-16x9.mp4",
+      "role": "YouTube delivery; full frame upscaled",
+      "sha256": "aaa690fa5c26691f6e325d4b0fa3a641b0dc52e12da2b0e39b9312803f8623b6",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "duration_seconds": 7.93
+    },
+    {
+      "file": "output/original-ralle-wohnzimmer-9x16.mp4",
+      "role": "TikTok/Reels delivery; full frame with blurred original background",
+      "sha256": "dd6ae9422d19b56bcdfebdcf49ea447c530d0a55c3362f6f74739bb24c141025",
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "duration_seconds": 7.93
+    },
+    {
+      "file": "output/original-ralle-wohnzimmer.srt",
+      "role": "German subtitles, not burned in",
+      "sha256": "929896b8d6d29255e1a0d5e2f5fa54354dac164d9ec4e7e5e80d18ead65696e7"
+    },
+    {
+      "file": "output/original-ralle-wohnzimmer-contact.jpg",
+      "role": "contact sheet"
+    },
+    {
+      "file": "output/original-ralle-wohnzimmer-thumbnail.jpg",
+      "role": "thumbnail"
+    }
+  ],
+  "notes": [
+    "Only two original-video ZIPs were present; the restore instructions name exactly these two parts.",
+    "No intro/outro was added because the existing intro/outro contains the rejected vector Ralle.",
+    "The original master is preserved byte-for-byte; delivery versions only scale and pad the original pixels."
+  ]
+}
