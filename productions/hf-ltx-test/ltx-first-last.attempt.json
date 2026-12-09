@@ -1,0 +1,18 @@
+{
+  "status": "blocked",
+  "created": "2026-12-09T12:40:00Z",
+  "space": "linoyts/LTX-2-3-First-Last-Frame",
+  "api": "/generate_video",
+  "inputs": {
+    "first_frame": "orig_0.0.png",
+    "last_frame": "orig_7.5.png",
+    "duration_seconds": 4.0,
+    "width": 768,
+    "height": 512,
+    "seed": 42,
+    "enhance_prompt": false
+  },
+  "first_attempt_result": "(None, 42)",
+  "second_attempt_error": "AppError: You have exceeded your ZeroGPU quota (150s requested vs. 61s left). Try again in 23:57:21. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens",
+  "note": "No HF token used. No paid service. Missing approved start/end keyframes for the startle/cling/pull beats."
+}

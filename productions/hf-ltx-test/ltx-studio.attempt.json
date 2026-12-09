@@ -1,0 +1,13 @@
+{
+  "status": "blocked",
+  "created": "2026-12-09T12:44:00Z",
+  "space": "techfreakworm/LTX2.3-Studio",
+  "api": "/handler_4",
+  "preset": "Fast",
+  "duration_seconds": 3,
+  "width": 768,
+  "height": 512,
+  "fps": 24,
+  "seed": 42,
+  "error": "More GPU time than your account allows. signed-out visitors get too little GPU time to run this app. Authenticate with a Hugging Face token for more quota."
+}

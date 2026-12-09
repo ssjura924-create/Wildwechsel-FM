@@ -1,0 +1,41 @@
+{
+  "status": "rejected",
+  "reason": "Identity drift, deformed face/limbs, no believable couch grip or TV pull",
+  "created": "2026-12-09T12:42:00Z",
+  "space": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
+  "api": "/generate_video",
+  "license": "Wan2.2 Apache-2.0",
+  "inputs": {
+    "first_frame": "productions/hf-ltx-test/input/orig_0.0.png",
+    "first_frame_sha256": "95c08c4406bedb38af93ad878a9a4ed71f3c781dfd76394e1d27d226b505a21e",
+    "prompt": "Same realistic raccoon Ralle, same orange couch, same blue tracksuit, same living room. Locked camera. The television flickers; Ralle flinches, grips the couch cushion with both hands, braces his feet, then is pulled sideways toward the television. Natural weight shift, fur and fabric deform, continuous motion. No style change, no new character, no flying furniture, no tornado, no lightning.",
+    "steps": 6,
+    "duration_seconds": 3.5,
+    "guidance_scale": 1.0,
+    "guidance_scale_2": 1.0,
+    "seed": 42,
+    "randomize_seed": false
+  },
+  "output": {
+    "path": "output/wildwechsel-hf-wan-startle-preview.mp4",
+    "sha256": "f00a2c70f154c00aa6b750a9d83e3efce897aa9ff298a933a65ecc1f32c02f3e",
+    "bytes": 466377,
+    "duration_seconds": 3.56,
+    "width": 832,
+    "height": 480,
+    "fps": 16,
+    "contact_sheet": "productions/hf-ltx-test/wan-startle-contact.jpg",
+    "contact_sha256": "4f854b41a2bcaaa4ce7a34ccd578259ae82a499cf87dbcbebfda4d7dbecdfa50"
+  },
+  "visual_review": {
+    "real_motion": true,
+    "same_room": true,
+    "same_clothing_partial": true,
+    "same_face": false,
+    "couch_grip": false,
+    "pulled_to_tv": false,
+    "tv_passage": false,
+    "couch_landing": false,
+    "approved": false
+  }
+}
