@@ -2,6 +2,38 @@
 
 Repository memory for *Wildwechsel FM*.
 
+## Current production gate (2026-12-10; scoped override)
+
+This branch is for the next realistic Ralle test, not a new studio rewrite.
+The historical pixel-only/no-cloud rules below remain binding for the local
+legacy renderer; for the new experimental video workflow only, the owner
+authorizes free ZeroGPU use within normal provider quotas. No paid calls,
+purchases, rentals, credentials in Git, automatic publication or merge to main.
+
+- **Input check:** Run `python3 tools/check_keyframes_delivery.py` (or pass the
+  actual ZIP path). If missing, report the exact missing file and stop. A
+  successful check is not visual approval.
+- **Character QA:** Original real anchor is
+  `productions/hf-ltx-test/input/orig_7.5.png` (from the actual original clip).
+  Cartoon identity is `assets/ralle/source/01_Cartoon_Original.jpg`; couch
+  reference is `assets/ralle/source/06_Cartoon_Couchszene.jpg`.
+  New pose drafts are experimental and unapproved; do not silently substitute
+  them for either character. Compare head, markings, outfit, hands, room and camera.
+- **Animation:** after explicit visual approval, one 2–3 second startle-only
+  clip, fixed camera, no TV suction yet. Use a supported free image-to-video
+  model and the existing adapter. Prefer end-frame control when available.
+  If quota is unavailable, stop and report. Do not retry blindly.
+- **Review:** independent visual review of actual frames AND playback if
+  accessible; reject identity changes, bad anatomy, incorrect motion.
+  Deliver actual MP4, contact sheet and manifest. Technical success alone
+  never means creative approval.
+- **Coordinator:** perform these workstreams separately, use real independent
+  agents only when supported by the host. Do not claim agents were spawned
+  unless they actually ran. No additional feature work or pipeline rewrite.
+- GitHub contains the existing original video and cartoon references, not
+  the new ZIP. Do not claim the ZIP was transferred to this repository.
+  It is public; do not commit additional private assets or tokens without approval.
+
 ## Project
 
 German-language animated shorts with Ralle the raccoon. Python + Pillow +
