@@ -1,0 +1,85 @@
+{
+  "project": "Wildwechsel FM",
+  "scene": "S02 - Ralle sitzt auf der Couch und erschrickt durch eine Störung am Fernseher",
+  "created": "2026-12-11",
+  "status": "provisional_accept_pending_owner_review",
+  "budget": {
+    "currency": "EUR",
+    "spent": 0,
+    "service": "Hugging Face ZeroGPU free anonymous quota"
+  },
+  "reference": {
+    "original_video": "01_Original_Master/Original_Ralle_Wohnzimmer.mp4",
+    "analysis": "docs/flow-free-startle-2026-12-11.md",
+    "original_contact_sheet": "productions/flow-reference/analysis/original-contact.jpg"
+  },
+  "start_frame": {
+    "path": "productions/flow-free-ralle-startle/input/start-7.5.png",
+    "sha256": "8fab014879326970d82b8b410c4aa4f478b03bbf3a857a1e76f4b953d61a3011",
+    "source": "01_Original_Master/Original_Ralle_Wohnzimmer.mp4 at 7.5 s"
+  },
+  "prompt": {
+    "path": "productions/flow-free-ralle-startle/prompt-startle.txt",
+    "sha256": "c993b20ef0ebbb617266d5f85f6e8467dcd22373484125c6d430bb9fd7987b6a"
+  },
+  "model": {
+    "space": "Lightricks/LTX-2-3",
+    "api": "/generate_video",
+    "name": "LTX-2.3 Distilled 22B",
+    "license": "LTX-2.x Community License",
+    "license_url": "https://github.com/Lightricks/LTX-2",
+    "gpu": "ZeroGPU (free quota)"
+  },
+  "parameters": {
+    "duration_requested_s": 2.5,
+    "height": 512,
+    "width": 896,
+    "seed": 31415,
+    "randomize_seed": false,
+    "enhance_prompt": false
+  },
+  "attempts": [
+    {
+      "id": "v1",
+      "path": "productions/flow-free-ralle-startle/attempts/ltx23-3s.mp4",
+      "sha256": "b6f787ca0c91e343b24156576622805afc6b4d6c40c4dddb27f65ab92230233f",
+      "start_frame": "productions/keyframes-v3/00_Original/Original_Ralle_Anschlussbild.png",
+      "decision": "rejected",
+      "reason": "Model interpreted the lowered gaze as tiredness and generated a yawn, not a startle."
+    },
+    {
+      "id": "v2",
+      "path": "productions/flow-free-ralle-startle/attempts/ltx23-startle-2.5s.mp4",
+      "sha256": "18928cbde01842251a9c5024470dfbd9c8529a49afa88d69d7c54caf93bfa28a",
+      "start_frame": "productions/flow-free-ralle-startle/input/start-7.5.png",
+      "decision": "accepted_source",
+      "reason": "Visible startle, consistent identity, outfit, room, TV and fixed camera. Trimmed before recovery."
+    }
+  ],
+  "selected": {
+    "path": "productions/flow-free-ralle-startle/ralle-startle-2.1s.mp4",
+    "sha256": "b4757a7b1b97a99d7118f77f2df72c84e3e214ab55128e70bd183838a66fafde",
+    "duration_s": 2.13,
+    "resolution": "896x512",
+    "fps": 24,
+    "video_codec": "H.264",
+    "audio_codec": "AAC 48 kHz stereo",
+    "container": "MP4 +faststart",
+    "contact_sheet": "productions/flow-free-ralle-startle/analysis/contact-startle.jpg",
+    "comparison": "productions/flow-free-ralle-startle/analysis/comparison-original-peak.jpg"
+  },
+  "review": {
+    "identity": "pass",
+    "outfit": "pass",
+    "room_and_tv": "pass",
+    "camera": "pass_fixed",
+    "motion": "pass_natural_startle",
+    "forbidden_suction_or_transformation": "absent",
+    "remaining_risks": [
+      "Face is slightly wider at the startle peak than in the original.",
+      "Generated audio was not semantically verified.",
+      "Output is 896x512 instead of the original 910x512."
+    ],
+    "owner_approval": false
+  }
+}

@@ -17,6 +17,20 @@ output/*
 
 # Local studio productions (large, machine-specific; UI/API keeps them)
 productions/*
+!productions/flow-free-ralle-startle/
+!productions/flow-free-ralle-startle/README.md
+!productions/flow-free-ralle-startle/manifest.json
+!productions/flow-free-ralle-startle/prompt*.txt
+!productions/flow-free-ralle-startle/input/
+!productions/flow-free-ralle-startle/input/start-7.5.png
+!productions/flow-free-ralle-startle/ralle-startle-2.1s.mp4
+!productions/flow-free-ralle-startle/attempts/
+!productions/flow-free-ralle-startle/attempts/*.mp4
+!productions/flow-free-ralle-startle/analysis/
+!productions/flow-free-ralle-startle/analysis/*.jpg
+!productions/flow-reference/
+!productions/flow-reference/analysis/
+!productions/flow-reference/analysis/original-contact.jpg
 !productions/ralle-tv-portal-film/
 productions/ralle-tv-portal-film/*
 !productions/ralle-tv-portal-film/project.json
