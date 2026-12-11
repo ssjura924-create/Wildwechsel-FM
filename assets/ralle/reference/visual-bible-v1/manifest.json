@@ -1,0 +1,146 @@
+{
+  "id": "ralle-visual-bible-v1",
+  "status": "binding_until_superseded",
+  "created": "2026-12-11",
+  "project": "Wildwechsel FM",
+  "source_originals": [
+    {
+      "path": "01_Original_Master/Original_Ralle_Wohnzimmer.mp4",
+      "role": "realistic master, 7.93 s, 910x512, 30 fps",
+      "sha256": "fd6999edcdcdb9eb204a376549cddb65efbbfa8413fb23c8a852e204b5f32bf8",
+      "bytes": 5043662
+    },
+    {
+      "path": "assets/ralle/source/01_Cartoon_Original.jpg",
+      "role": "approved cartoon character sheet",
+      "sha256": "6fe8e58930941f679d47abf0162aa322b7e53c923ca125b03a6e104a5c17d471",
+      "bytes": 187686
+    },
+    {
+      "path": "assets/ralle/source/06_Cartoon_Couchszene.jpg",
+      "role": "approved cartoon couch scene",
+      "sha256": "a9cfd9ebc12e3e2f91e27975b3cc4eaa14c624c2a540f900a8dfee56ae669dee",
+      "bytes": 317203
+    },
+    {
+      "path": "assets/ralle/source/02_Cartoon_Ansichten_Posen.jpg",
+      "role": "approved cartoon views and poses",
+      "sha256": "05cd8d16b57f69a4f66dcc5e2a67ca13a869dcdb15016caebafc38b249fa5d4b",
+      "bytes": 315360
+    },
+    {
+      "path": "assets/intro/intro-9x16-v8-safe.mp4",
+      "role": "existing intro card",
+      "sha256": "cbd3904ac9ee117f98b256560537c4aa13c42948706815b77c39304e7ac56404",
+      "bytes": 1053795
+    },
+    {
+      "path": "assets/intro/outro-9x16-v8-safe.mp4",
+      "role": "existing outro card",
+      "sha256": "cee100600c8292f68fa08d8354c95e654bb6e842027b638233c54e3e0f22b979",
+      "bytes": 1077622
+    },
+    {
+      "path": "output/wildwechsel-ralle-couch-episode-01-15s.mp4",
+      "role": "wordless cartoon couch scene",
+      "sha256": "32390164fe5b99c1ba3f1b0819e382b28e2c045dbccc5f0f25ab03e8120d2ba2",
+      "bytes": 31506133
+    },
+    {
+      "path": "productions/flow-free-ralle-startle/ralle-startle-2.1s.mp4",
+      "role": "accepted free LTX-2.3 startle take",
+      "sha256": "b4757a7b1b97a99d7118f77f2df72c84e3e214ab55128e70bd183838a66fafde",
+      "bytes": 334102
+    }
+  ],
+  "boards": [
+    {
+      "path": "assets/ralle/reference/visual-bible-v1/01_ralle-real-reference.jpg",
+      "role": "realistic Ralle key frames",
+      "sha256": "f53b2b16553d61af14b20175d6e721d9223d978ad823ed8ef5889db79cabe3e5",
+      "bytes": 265502
+    },
+    {
+      "path": "assets/ralle/reference/visual-bible-v1/02_wohnung-reference.jpg",
+      "role": "apartment and material crops",
+      "sha256": "e75b7d736178bfc4ca8607a7e4e5491cc6bde2604ea850c4fe15e7a959d3334a",
+      "bytes": 231201
+    },
+    {
+      "path": "assets/ralle/reference/visual-bible-v1/03_licht-farbpalette.jpg",
+      "role": "lighting and colour palette",
+      "sha256": "1817e3700e451289907570a8bc5f0589a982a091290684ff7b6a30aa86b8136f",
+      "bytes": 237643
+    },
+    {
+      "path": "assets/ralle/reference/visual-bible-v1/04_grundriss-tv-couch.jpg",
+      "role": "floor plan: TV opposite couch",
+      "sha256": "67f8019eba6dd7d33e574abfae3ad2eb253297088ca8f55288c9cb1ebfd3bea7",
+      "bytes": 118735
+    },
+    {
+      "path": "assets/ralle/reference/visual-bible-v1/05_cartoon-90s-reference.jpg",
+      "role": "approved 90s cartoon world",
+      "sha256": "a3ee649852f4bbf2f53058f1adb12127371de61dbf6ac2f4e7394cf7532f7a17",
+      "bytes": 251059
+    },
+    {
+      "path": "assets/ralle/reference/visual-bible-v1/06_storyboard-real-to-cartoon-v1.jpg",
+      "role": "real-to-cartoon storyboard",
+      "sha256": "de557af1377836fac7dd46120b594e9354ac3c2cf4a88092dc8db1e791d9708a",
+      "bytes": 293181
+    }
+  ],
+  "rules": {
+    "character_real": {
+      "name": "Ralle (realistic)",
+      "fur": "grey-brown with dark bandit mask and cream muzzle",
+      "eyes": "amber-brown",
+      "outfit": "blue tracksuit, yellow chest band, red/blue arm stripes, yellow trouser stripes, white zip",
+      "headwear": "none in the realistic master",
+      "forbidden": "no new fur pattern, no new cap, no costume replacement, no human body"
+    },
+    "character_cartoon": {
+      "name": "Ralle (approved 90s cartoon)",
+      "outfit": "blue tracksuit with pink and teal panels, yellow zip, purple cap",
+      "use": "only the approved sheet and the approved couch scene",
+      "forbidden": "do not blend realistic fur/outfit into the cartoon design; do not invent a third design"
+    },
+    "room": {
+      "couch": "orange/rust velvet, west side",
+      "tv": "dark wood CRT on a low table, east side, directly opposite the couch",
+      "window": "north side behind the couch; warm key light",
+      "camera": "south/south-west, eye level, fixed 35 mm feel",
+      "forbidden": "no new rooms, no moved window, no extra characters"
+    },
+    "light": {
+      "key": "warm golden window light from left/behind",
+      "fill": "warm brown bounce",
+      "accent": "cold blue-white TV light from right/front",
+      "shadow": "warm dark brown, never neutral black"
+    },
+    "palette": {
+      "window_highlight": "#e9d7b8",
+      "fur_wood": "#b08958",
+      "couch_orange": "#804120",
+      "couch_shadow": "#633e25",
+      "suit_shadow": "#2f343c",
+      "ink": "#110705",
+      "suit_blue_use": "#2e5f82",
+      "stripe_yellow_use": "#d8a33a",
+      "cartoon_pink": "#c0326b",
+      "tv_cold_blue": "#2a6f9e",
+      "cartoon_blue": "#1f4f8b"
+    },
+    "transition": {
+      "method": "hard match cut through a drawn TV static insert",
+      "forbidden": [
+        "lightning",
+        "white flash",
+        "morphing",
+        "AI cross-dissolve of faces",
+        "new character design"
+      ]
+    }
+  }
+}

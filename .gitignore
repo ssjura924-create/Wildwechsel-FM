@@ -83,3 +83,22 @@ productions/ralle-tv-portal-directors-cut/*
 !productions/ralle-tv-portal-directors-cut/project.json
 !productions/ralle-tv-portal-directors-cut/thumbnail.jpg
 !productions/ralle-tv-portal-directors-cut/contact.jpg
+
+# Film V1: small editorial deliverables only; parts stay local
+!productions/film-v1/
+!productions/film-v1/README.md
+!productions/film-v1/manifest.json
+!productions/film-v1/thumbnail.jpg
+!productions/film-v1/wildwechsel-ralle-durch-die-mattscheibe-17s.mp4
+!productions/film-v1/wildwechsel-ralle-mattscheibe-test-15s.mp4
+!productions/film-v1/analysis/
+!productions/film-v1/analysis/film-contact-1fps.jpg
+!productions/film-v1/analysis/film-transition-contact-2fps.jpg
+!productions/film-v1/analysis/test-15s-contact-1fps.jpg
+productions/film-v1/parts/
+productions/film-v1/film-v1-joined.mp4
+productions/film-v1/analysis/*
+!productions/film-v1/analysis/film-contact-1fps.jpg
+!productions/film-v1/analysis/film-transition-contact-2fps.jpg
+!productions/film-v1/analysis/test-15s-contact-1fps.jpg
+!productions/film-v1/analysis/original-4fps-contact.jpg

@@ -1,0 +1,133 @@
+{
+  "id": "film-durch-die-mattscheibe-v1",
+  "title": "Wildwechsel FM – Durch die Mattscheibe",
+  "created": "2026-12-11",
+  "status": "publishable_candidate_pending_owner_review",
+  "budget": {
+    "currency": "EUR",
+    "spent": 0,
+    "paid_apis": 0,
+    "note": "existing footage + one already accepted free ZeroGPU shot"
+  },
+  "format": {
+    "resolution": "1080x1920",
+    "aspect": "9:16",
+    "fps": 24,
+    "video": "H.264 High yuv420p",
+    "audio": "AAC 48 kHz stereo",
+    "duration_s": 17.21,
+    "faststart": true
+  },
+  "output": {
+    "path": "productions/film-v1/wildwechsel-ralle-durch-die-mattscheibe-17s.mp4",
+    "role": "final short film",
+    "sha256": "28065da98d6d7c01980321d090439c5d405206b8e5b0ce53f7cb14955998f7e1",
+    "bytes": 15703442
+  },
+  "story": {
+    "logline": "Ralle döst vor dem Fernseher, eine Störung erschreckt ihn, und die Störung zieht ihn in die gezeichnete 90er-Welt.",
+    "transition": "hard match cut through a drawn TV static insert; no lightning, no flash, no face morphing",
+    "tv_position": "east side, directly opposite the orange couch (see visual bible floor plan)"
+  },
+  "segments": [
+    {
+      "path": "assets/intro/intro-9x16-v8-safe.mp4",
+      "role": "intro card",
+      "sha256": "cbd3904ac9ee117f98b256560537c4aa13c42948706815b77c39304e7ac56404",
+      "bytes": 1053795,
+      "source_start_s": 0,
+      "source_duration_s": 2.6
+    },
+    {
+      "path": "01_Original_Master/Original_Ralle_Wohnzimmer.mp4",
+      "role": "realistic Ralle, 9:16 crop",
+      "sha256": "fd6999edcdcdb9eb204a376549cddb65efbbfa8413fb23c8a852e204b5f32bf8",
+      "bytes": 5043662,
+      "source_start_s": 0,
+      "source_duration_s": 7.5
+    },
+    {
+      "path": "productions/flow-free-ralle-startle/ralle-startle-2.1s.mp4",
+      "role": "accepted startle shot",
+      "sha256": "b4757a7b1b97a99d7118f77f2df72c84e3e214ab55128e70bd183838a66fafde",
+      "bytes": 334102,
+      "source_start_s": 0,
+      "source_duration_s": 2.13
+    },
+    {
+      "path": "productions/flow-free-ralle-startle/ralle-startle-2.1s.mp4",
+      "role": "TV insert crop",
+      "sha256": "b4757a7b1b97a99d7118f77f2df72c84e3e214ab55128e70bd183838a66fafde",
+      "bytes": 334102,
+      "source_start_s": 1.8,
+      "source_duration_s": 0.3
+    },
+    {
+      "path": "output/wildwechsel-ralle-couch-episode-01-15s.mp4",
+      "role": "drawn TV static",
+      "sha256": "32390164fe5b99c1ba3f1b0819e382b28e2c045dbccc5f0f25ab03e8120d2ba2",
+      "bytes": 31506133,
+      "source_start_s": 11.3,
+      "source_duration_s": 0.3
+    },
+    {
+      "path": "output/wildwechsel-ralle-couch-episode-01-15s.mp4",
+      "role": "drawn surprise",
+      "sha256": "32390164fe5b99c1ba3f1b0819e382b28e2c045dbccc5f0f25ab03e8120d2ba2",
+      "bytes": 31506133,
+      "source_start_s": 9.35,
+      "source_duration_s": 0.65
+    },
+    {
+      "path": "output/wildwechsel-ralle-couch-episode-01-15s.mp4",
+      "role": "drawn laugh",
+      "sha256": "32390164fe5b99c1ba3f1b0819e382b28e2c045dbccc5f0f25ab03e8120d2ba2",
+      "bytes": 31506133,
+      "source_start_s": 10.0,
+      "source_duration_s": 0.8
+    },
+    {
+      "path": "assets/intro/outro-9x16-v8-safe.mp4",
+      "role": "outro card",
+      "sha256": "cee100600c8292f68fa08d8354c95e654bb6e842027b638233c54e3e0f22b979",
+      "bytes": 1077622,
+      "source_start_s": 0,
+      "source_duration_s": 2.71
+    }
+  ],
+  "visual_bible": {
+    "path": "assets/ralle/reference/visual-bible-v1/manifest.json",
+    "sha256": "c41c859d7439f11667ce5014207622b79672a77bfcd538febd9e9e0ff207e86b"
+  },
+  "qc": {
+    "identity_realistic": "pass: original face, fur, blue/yellow tracksuit, no redesign",
+    "identity_cartoon": "pass: approved 90s sheet only",
+    "tv_couch": "pass: TV east, couch west, window north; see floor plan",
+    "transition": "pass: hard cut with drawn TV static; no lightning, no morph",
+    "suction_or_portal": "absent",
+    "cuts": "hard cuts at TV signal; no dissolve between faces",
+    "audio": "source diegetic audio, loudness-normalised; not semantically transcript-checked",
+    "contact_sheet": "productions/film-v1/analysis/film-contact-1fps.jpg",
+    "transition_contact": "productions/film-v1/analysis/film-transition-contact-2fps.jpg",
+    "thumbnail": "productions/film-v1/thumbnail.jpg",
+    "limitations": [
+      "The realistic 9:16 version is a vertical crop; the extreme left/right edge of the 16:9 master is outside frame.",
+      "The approved cartoon Ralle uses the established blue/pink/teal 90s outfit, not the realistic blue/yellow outfit.",
+      "No dialogue and no new lip-sync; the short is a visual transition film.",
+      "Owner approval and final platform upload are still open."
+    ],
+    "test_contact": "productions/film-v1/analysis/test-15s-contact-1fps.jpg",
+    "technical_test": "pass: exact 15.00 s, 1080x1920, H.264/AAC, faststart, no black frames in contact sheet"
+  },
+  "technical_test": {
+    "path": "productions/film-v1/wildwechsel-ralle-mattscheibe-test-15s.mp4",
+    "status": "export_passed",
+    "duration_s": 15.0,
+    "resolution": "1080x1920",
+    "fps": 24,
+    "sha256": "3e335486dc1c9b810a77af95d3e772f78515bd22b74b27b19595063aebdb6e00",
+    "bytes": 13237777,
+    "note": "same timeline with 5.5 s realistic segment; final trim to exactly 15.00 s",
+    "contact_sheet": "productions/film-v1/analysis/test-15s-contact-1fps.jpg"
+  }
+}

@@ -159,6 +159,23 @@ Die Dateien sind in der mobilen Oberfläche unter **Downloads** verlinkt.
 Details, Zeitplan, Tonmessung und offene Punkte:
 `docs/film-durch-die-mattscheibe.md`.
 
+## Originalmaterial-Kurzfilm V1 · „Durch die Mattscheibe“
+
+Unabhängiger 17,2-s-Schnitt aus dem realistischen Originalmaster, dem bereits
+abgenommenen kostenlosen LTX-2.3-Schreck und der freigegebenen Couch-Szene.
+Der 15,00-s-Exporttest liegt daneben. Keine neuen Figuren, keine Blitze, kein
+Morphing, TV gegenüber der Couch.
+
+- Film:
+  `productions/film-v1/wildwechsel-ralle-durch-die-mattscheibe-17s.mp4`
+- 15-s-Test:
+  `productions/film-v1/wildwechsel-ralle-mattscheibe-test-15s.mp4`
+- Thumbnail und Kontaktbögen: `productions/film-v1/`
+- Verbindliche Referenz: `docs/ralle-visual-bible-v1.md`
+- Übergangs-Storyboard: `docs/storyboard-real-to-cartoon-v1.md`
+- Fertigungsdoku: `docs/film-durch-die-mattscheibe-v1.md`
+- Kostenlose OSS-Prüfung: `docs/oss-tools-free-2026-12-11.md`
+
 ## Alter-Ego-Studio (18 Sekunden)
 
 Sechs freigegebene Alter-Ego-Panels werden als Casting-Karten eingesetzt; der
